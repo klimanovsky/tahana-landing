@@ -1,0 +1,351 @@
+# Implementation plan
+
+Stages run in order. Each takes about 1–2 hours and ends with a working site
+deployed to `https://klimanovsky.github.io/tahana-landing/`.
+
+**Every stage follows the same loop** (from CLAUDE.md):
+1. Write the failing tests listed under "Tests first".
+2. Write the minimum code that makes them pass.
+3. CI is green: Vitest, build, Playwright, Lighthouse (mobile perf ≥ 90,
+   SEO ≥ 95). Deploy runs only after that.
+4. Tick the stage's boxes here and commit.
+
+Placeholders for unanswered open questions are marked `TODO` in the copy and
+config. `pnpm test:launch` fails while any `TODO` remains; it becomes part of
+CI in stage 9.
+
+### Inputs needed from you
+- [ ] Before stage 1: OK to enable GitHub Pages (source: GitHub Actions).
+- [ ] After stage 2: review the facts, sources and Hebrew copy.
+- [ ] During stage 3: pick the font pair and accent from 2–3 options.
+- [ ] Before stage 4: create a GoatCounter site and send its code.
+- [ ] Before stage 5: confirm the Hatahana photo permission; your own photos,
+      if any.
+- [ ] Before stage 9: group name, contact email, final slogan and hero ask
+      (SPEC open questions 1–2), and the canonical 16,000 paragraph (question 3).
+
+### Suggested calendar
+| Date | Stages |
+|---|---|
+| 30 Nov | 1, 2 |
+| 1 Dec | 3 |
+| 2 Dec | 4 |
+| 3 Dec | 5 |
+| 4 Dec | 6, 7 |
+| 5 Dec | 8 |
+| 6 Dec | 9: launch |
+
+---
+
+## Stage 1. Skeleton and deploy
+
+**What we do**
+- [ ] Astro 6 project (pnpm, TypeScript strict), Tailwind CSS v4 through its
+      Vite plugin.
+- [ ] `astro.config.mjs`: `site`, `base: '/tahana-landing'`, built-in i18n
+      (`he` default without a prefix, `en` at `/en/`).
+- [ ] `src/config.ts`: the petition URL, the GoatCounter code (`TODO`), and the
+      upcoming dates as structured values (an exact date for the 16 Dec meeting,
+      "end of December 2026" for the committee, "H1 2027" for the demolition).
+- [ ] A base layout with `lang`/`dir`, `<title>` and `<meta description>`.
+      Two pages, `/` and `/en/`, each with an `h1` placeholder.
+- [ ] Vitest, Playwright (projects: mobile 360×640, desktop 1440×900, reduced
+      motion, JS disabled) and Lighthouse CI (`@lhci/cli`) running against
+      `astro preview` with the base path.
+- [ ] GitHub Actions: a `check` job (Vitest → build → Playwright → Lighthouse)
+      on every push and PR; a `deploy` job (upload-pages-artifact →
+      deploy-pages) on `main` only, after `check` passes.
+- [ ] Enable Pages with the GitHub Actions source (after your OK).
+
+**Tests first**
+- [ ] Vitest `config.test.ts`: the petition URL is `https://atzuma.co.il/…`
+      with no query string; dates are valid and in chronological order.
+- [ ] Playwright: `/` has `lang="he" dir="rtl"`, `/en/` has `lang="en"
+      dir="ltr"`; each page has exactly one `h1`; no horizontal overflow at
+      360 px (a shared helper reused in later stages).
+- [ ] Lighthouse CI assertions: performance ≥ 0.9, SEO ≥ 0.95 for both URLs.
+
+**Done when**
+- [ ] CI is green and the deploy job publishes both URLs over HTTPS.
+- [ ] A red test or a failed Lighthouse run blocks the deploy (checked once on
+      purpose in a branch).
+
+**You check by eye**
+- [ ] Both URLs open on your phone; the Hebrew page reads right to left.
+- [ ] The Actions tab shows check → deploy.
+
+## Stage 2. Copy and translations
+
+**What we do**
+- [ ] `src/i18n/he.ts` and `src/i18n/en.ts` with the same key structure
+      (typed, so a missing key is a type error too).
+- [ ] Copy for blocks 1, 2, 3, 4, 7 and 8, drafted from the petition PDFs and
+      public sources: slogan, hero ask, 3 facts, 5 demands, timeline entries,
+      closing slogan, footer.
+- [ ] `src/data/sources.ts`: a list of sources (title, URL, date accessed).
+      Each fact and timeline entry refers to source ids.
+- [ ] A date-formatting helper that turns config dates into he/en phrases
+      ("16 December 2026", "end of December 2026", "first half of 2027").
+- [ ] Pages render the copy as plain semantic HTML (sections, `h2`s, lists),
+      with no styling yet. Sources are listed in the footer.
+
+**Tests first**
+- [ ] Vitest: he and en have identical keys and no empty strings.
+- [ ] Vitest: length limits from SPEC §5 (hero ask ≤ 20 words, fact ≤ 35,
+      demand title ≤ 6 plus line ≤ 20, timeline entry ≤ 30).
+- [ ] Vitest: every fact and timeline entry has at least one source id, and
+      every id exists in `sources.ts`.
+- [ ] Vitest: the date helper's output for each config date in both languages.
+- [ ] Vitest: no copy string contains a hard-coded upcoming date or the
+      petition URL (they must come from config).
+- [ ] `test:launch` script: fails on any `TODO` (not yet in CI).
+
+**Done when**
+- [ ] Both pages show the full MVP copy in the right order; CI is green.
+
+**You check by eye**
+- [ ] Read both pages: facts, numbers, dates, sources, Hebrew wording.
+      Corrections go into a follow-up commit within this stage.
+
+## Stage 3. MVP layout
+
+**What we do**
+- [ ] Design tokens in Tailwind `@theme`: cream `#F1EADA`, ink `#101010`,
+      accent (`TODO` until you choose), hairline grid rules.
+- [ ] Show you 2–3 font pairs (a condensed heavy display face with Hebrew and
+      Latin, plus a calm grotesque) and 2–3 accent colours as screenshots; you
+      pick. Self-host the fonts (Astro Fonts API or Fontsource), subset to
+      Hebrew and Latin, `font-display: swap`, preload the display face.
+- [ ] Components: `Header` (language switch עב / EN), `Hero` (a neutral
+      placeholder in place of the photo), `PetitionBrief`, `SignBlock`,
+      `Timeline` (static), `FinalSign`, `Footer`. Sign buttons are plain `<a>`.
+- [ ] Mobile-first layout from 360 px, logical properties only, `<bdi>` around
+      mixed-direction fragments.
+
+**Tests first**
+- [ ] Vitest: contrast ≥ 4.5:1 for text on background and for the button
+      label on the accent.
+- [ ] Vitest: a guard that fails on `ml-`/`mr-`/`pl-`/`pr-`, `left-`/`right-`,
+      `text-left`/`text-right` or physical `left`/`right` CSS in `src/`.
+- [ ] Playwright FR-3: the hero Sign button is fully inside the first screen
+      at 360×640, in both languages.
+- [ ] Playwright FR-7: the language switch links to the same page in the other
+      language (base path included).
+- [ ] Playwright: `header`, `main` and `footer` landmarks; one `h1`; no
+      overflow at 360 px; every link and button has a visible focus ring.
+
+**Done when**
+- [ ] All blocks are laid out on mobile and desktop in both directions; the
+      Lighthouse thresholds still hold with the web fonts.
+
+**You check by eye**
+- [ ] Phone (360 px and your own) and desktop, he and en: rhythm, type sizes,
+      mirroring, nothing cut off.
+
+## Stage 4. Sign button and analytics
+
+**What we do**
+- [ ] `SignButton` component with a `position` prop (`hero`, `petition`,
+      `final`, `sticky`): `href` from config, same tab, no `target`.
+      Block 3 also links to the full petition text on atzuma.
+- [ ] Sticky Sign (FR-2): a bottom bar on mobile; on desktop the header
+      scrolls away and a compact top bar with Sign slides in. Shown once the
+      hero button has left the viewport, hidden while any inline Sign button
+      is visible. One small IntersectionObserver script; without JS the bar
+      simply never appears.
+- [ ] English hint (FR-5): CSS only, inside `@media (hover: hover) and
+      (pointer: fine)`, on `:hover` and `:focus-visible`, linked with
+      `aria-describedby`. Rendered only on `/en/`.
+- [ ] GoatCounter (FR-15): the async script; a click handler that sends a
+      `sign-click/<position>/<lang>` event and never calls `preventDefault`
+      (FR-16). UTM campaigns are recorded by GoatCounter from the page URL.
+- [ ] A JS budget check after the build: total gzip of shipped JS ≤ 30 KB
+      (excluding analytics).
+
+**Tests first**
+- [ ] Vitest: the event-path helper for every position and language.
+- [ ] Playwright FR-1: exactly 3 inline Sign links per page, each with the
+      exact config URL and no `target`.
+- [ ] Playwright FR-4: opened with `?utm_source=x`, the links still have no
+      query string.
+- [ ] Playwright FR-2: the sticky bar is hidden at the top, visible between
+      blocks, and hidden while block 3 or block 7 is on screen; on mobile and
+      on desktop.
+- [ ] Playwright FR-5: the hint appears on hover and on keyboard focus on
+      desktop `/en/`; it is absent on `/` and on the touch project.
+- [ ] Playwright FR-15/16 (the atzuma and GoatCounter hosts are stubbed by
+      routing): a click sends one event with the right path, and the
+      navigation to atzuma happens even when the analytics endpoint hangs or
+      is blocked.
+- [ ] Playwright, JS disabled: every inline Sign link navigates.
+
+**Done when**
+- [ ] All the tests above are green; the JS budget check passes.
+
+**You check by eye**
+- [ ] On your phone: scroll the page and watch the bar appear and disappear;
+      tap Sign and land on atzuma in the same tab.
+- [ ] On desktop `/en/`: hover over and tab to a Sign button and read the hint.
+- [ ] The GoatCounter dashboard shows your page view and a `sign-click` event.
+
+## Stage 5. Photos
+
+**What we do**
+- [ ] Collect the CC photos from the petition's credit list (PikiWiki: Shaula
+      Haitner, Lizzy Shaanan; Wikimedia Commons: JRodSilva, Chezki Mozes) and,
+      with permission, Hatahana. Check each licence on its source page.
+- [ ] Grade them once (slightly desaturated, cool concrete tone) with a small
+      script using sharp; commit the graded masters to `src/assets/photos/`.
+- [ ] `src/data/images.ts`: file, author, licence, licence URL, source URL, alt
+      text in he and en.
+- [ ] Hero photo through `astro:assets` `<Picture>`: AVIF/WebP, responsive
+      `sizes`, `fetchpriority="high"`, ≤ 200 KB. Other photos lazy-load with
+      fixed dimensions (no layout shift).
+- [ ] The footer lists credits from the registry, in both languages.
+
+**Tests first**
+- [ ] Vitest: every registry entry has every field filled in, both alt texts
+      are present, and the licence is in an allowed list; every file in
+      `src/assets/photos/` is in the registry.
+- [ ] Playwright: every `<img>` has a non-empty `alt`; each image on the page
+      has a matching credit in the footer.
+- [ ] Playwright (mobile): the hero image response is ≤ 200 KB and is AVIF or
+      WebP.
+- [ ] Lighthouse CI: add assertions LCP ≤ 2500 ms and CLS ≤ 0.1.
+
+**Done when**
+- [ ] Real photos on both pages, credits complete, all thresholds green.
+
+**You check by eye**
+- [ ] The hero photo and its crop on phone and desktop; the colour grading;
+      the credits are correct.
+
+## Stage 6. Effects: hero sheet and block reveal
+
+**What we do**
+- [ ] FR-10: the hero photo is `position: sticky`; the cream sheet with the
+      slogan, ask, deadline and Sign scrolls up over it. CSS only. On mobile
+      the sheet starts inside the first screen.
+- [ ] FR-11: blocks and photos fade and slide in once (≤ 400 ms) via a tiny
+      IntersectionObserver script. The hidden starting state applies only when
+      JS is running and motion is allowed, so text is always readable.
+
+**Tests first**
+- [ ] Playwright: the hero media is computed `position: sticky`; after one
+      screen of scrolling the sheet covers the photo; FR-3 still holds.
+- [ ] Playwright: a block below the fold gets its revealed state after it is
+      scrolled into view; its transition is ≤ 400 ms.
+- [ ] Playwright, reduced motion and JS disabled: every block is fully visible
+      (opacity 1, no transform) from the start, and no transitions run.
+
+**Done when**
+- [ ] The effects work on mobile and desktop; Lighthouse and the JS budget are
+      still green.
+
+**You check by eye**
+- [ ] Scroll the hero on a phone: smooth and without jumps. With reduced
+      motion turned on in the OS, everything is static.
+
+## Stage 7. Effects: timeline and hand-drawn marks
+
+**What we do**
+- [ ] FR-12: a vertical line on the inline-start side fills as you scroll;
+      the entry nearest the centre of the screen is highlighted. Mirrored
+      automatically in RTL through logical properties.
+- [ ] Hand-drawn marks as inline SVG: an arrow towards the hero Sign button
+      and a circle around "16,000". They "draw" themselves once
+      (`stroke-dashoffset`) and are mirrored in RTL.
+
+**Tests first**
+- [ ] Playwright: scrolling entry N to the centre marks it active (and only
+      it); the line's fill grows as you scroll down.
+- [ ] Playwright: the line is on the right side on `/` and on the left on
+      `/en/`; the arrow points at the hero button in both languages (bounding
+      boxes).
+- [ ] Playwright, reduced motion: the marks are drawn, the timeline is static
+      and fully readable.
+
+**Done when**
+- [ ] Both effects work in both directions; CI is green.
+
+**You check by eye**
+- [ ] The timeline on a phone and on desktop, in he and en; the marks look
+      hand-made and point the right way.
+
+## Stage 8. SEO and social previews
+
+**What we do**
+- [ ] A unique title and description per language; the description includes
+      the deadline from config.
+- [ ] Canonical URL plus `hreflang` he, en and x-default (Hebrew), as absolute
+      URLs with the base path (FR-8).
+- [ ] `@astrojs/sitemap` with both pages; `robots.txt` pointing at the sitemap.
+      Note: on a GitHub Pages project site, `robots.txt` is not at the domain
+      root, so the sitemap is submitted in Google Search Console.
+- [ ] OG / Twitter cards per language (FR-14): a 1200×630 image with the
+      station photo and that language's slogan, `og:locale` he_IL / en_US.
+      The images are generated by a script that screenshots an internal
+      template page with Playwright (this renders Hebrew correctly) and
+      commits static files.
+
+**Tests first**
+- [ ] Vitest: the helper that builds canonical and alternate URLs (base-aware).
+- [ ] Playwright: each page has exactly one canonical, the hreflang trio, and
+      `og:title`, `og:description`, `og:image`, `og:locale` and
+      `twitter:card`; the `og:image` URL returns 200 and is 1200×630; the
+      description contains the formatted deadline.
+- [ ] Build test: `sitemap-index.xml` lists `/` and `/en/` with the base path.
+
+**Done when**
+- [ ] Lighthouse SEO ≥ 95 and all tests are green on the deployed site.
+
+**You check by eye**
+- [ ] Paste both URLs into WhatsApp, the Facebook Sharing Debugger, X and
+      Telegram: right image, title and description per language.
+
+## Stage 9. Polish and launch
+
+**What we do**
+- [ ] Replace every `TODO` with your answers; add `test:launch` to CI.
+- [ ] Walk through SPEC §8 acceptance criteria 1–10, one by one.
+- [ ] Real devices: Safari iOS and Chrome Android; desktop Chrome, Firefox,
+      Safari and Edge. Keyboard-only pass. `<bdi>` audit of mixed fragments.
+- [ ] Final Lighthouse numbers and JS size recorded in this file.
+- [ ] Update SPEC open questions with the decisions made.
+
+**Tests first**
+- [ ] `test:launch` in CI fails on any remaining `TODO`.
+- [ ] Any bug found in the device pass gets a regression test before its fix.
+
+**Done when**
+- [ ] All acceptance criteria hold on the live site; CI is green including
+      `test:launch`.
+
+**You check by eye**
+- [ ] The full page on your phone in both languages, from the first screen to
+      the footer, ending with a real signature on atzuma.
+
+---
+
+## After launch
+
+## Stage 10. Then / now gallery (block 5)
+- [ ] Find archival photos and check their licences (SPEC open question 5);
+      add them to the image registry.
+- [ ] Tests first: registry and alt-text tests cover the new images; pairs
+      render in order in both languages; no overflow at 360 px.
+- [ ] Done when: the gallery is live and every image has a credit.
+- [ ] You check: the pairing and captions.
+
+## Stage 11. The future and the video focus (block 6, FR-13)
+- [ ] Reuse ideas, precedents (Preston, Mäusebunker, the fish-market building)
+      with sources.
+- [ ] One muted video with a poster, lazy-loaded. When it reaches the centre of
+      the viewport (IntersectionObserver), the background darkens and the video
+      goes from tinted to full colour. Paused under reduced motion.
+- [ ] Tests first: the focus state turns on and off with scroll position;
+      under reduced motion the video does not play; the video is not fetched
+      before it nears the viewport.
+- [ ] Done when: the block is live; Lighthouse and the JS budget are still
+      green.
+- [ ] You check: the effect on a phone and on desktop.
