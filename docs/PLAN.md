@@ -68,7 +68,7 @@ CI in stage 9.
 - [x] Lighthouse CI assertions: performance ≥ 0.9, SEO ≥ 0.95 for both URLs.
 
 **Done when**
-- [ ] CI is green and the deploy job publishes both URLs over HTTPS.
+- [x] CI is green and the deploy job publishes both URLs over HTTPS.
 - [ ] A red test or a failed Lighthouse run blocks the deploy (checked once on
       purpose in a branch).
 
