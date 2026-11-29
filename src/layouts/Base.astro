@@ -1,0 +1,32 @@
+---
+import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import { languages, type Lang } from '../i18n';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { dict, dir } = languages[lang];
+const alternates = [
+  ...Object.keys(languages).map((l) => ({ hreflang: l, href: getAbsoluteLocaleUrl(l) })),
+  { hreflang: 'x-default', href: getAbsoluteLocaleUrl('he') },
+];
+---
+
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{dict.meta.title}</title>
+    <meta name="description" content={dict.meta.description} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+  </head>
+  <body class="min-h-dvh bg-stone-100 text-neutral-950 antialiased">
+    <main class="mx-auto max-w-3xl px-4 py-16">
+      <slot />
+    </main>
+  </body>
+</html>

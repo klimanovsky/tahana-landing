@@ -52,3 +52,17 @@
   and alt text in both languages.
 
 ## Project commands
+- `pnpm install` — install dependencies (Node ≥ 22.12, pnpm 10).
+- `pnpm exec playwright install chromium` — one-off, the browser for e2e tests.
+- `pnpm dev` — dev server at http://localhost:4321/tahana-landing/.
+- `pnpm test` — Vitest unit tests (`tests/unit/`).
+- `pnpm build` — `astro check` (types) + static build into `dist/`.
+- `pnpm preview` — serve `dist/` at http://localhost:4321/tahana-landing/.
+- `pnpm test:e2e` — Playwright (`tests/e2e/`) against `pnpm preview`; run
+  `pnpm build` first. Projects: mobile 360×640, desktop 1440×900,
+  reduced-motion, no-js. One project: `pnpm test:e2e --project=mobile`.
+- `pnpm lhci` — Lighthouse CI on both pages (perf ≥ 0.9, SEO ≥ 0.95); needs
+  a build. Reports go to `.lighthouseci/reports/`.
+- `pnpm verify` — the whole CI chain locally: test → build → e2e → Lighthouse.
+- CI: `.github/workflows/ci.yml` runs the `check` job on every push and PR;
+  on `main` the `deploy` job publishes `dist/` to GitHub Pages after it.

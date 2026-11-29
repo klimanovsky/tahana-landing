@@ -1,0 +1,14 @@
+import type { EventDate } from './lib/dates';
+
+/** The only place the petition URL lives (FR-4). UTM parameters are never appended. */
+export const PETITION_URL = 'https://atzuma.co.il/sign/15BI0I-1';
+
+/** GoatCounter site code (FR-15), set in stage 4. */
+export const GOATCOUNTER_CODE = 'TODO';
+
+/** Upcoming milestones, in chronological order. */
+export const milestones = {
+  publicMeeting: { kind: 'day', date: '2026-12-16' },
+  committee: { kind: 'month-end', year: 2026, month: 12 },
+  rampsDemolition: { kind: 'half', year: 2027, half: 1 },
+} as const satisfies Record<string, EventDate>;

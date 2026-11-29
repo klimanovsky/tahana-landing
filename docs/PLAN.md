@@ -15,7 +15,7 @@ config. `pnpm test:launch` fails while any `TODO` remains; it becomes part of
 CI in stage 9.
 
 ### Inputs needed from you
-- [ ] Before stage 1: OK to enable GitHub Pages (source: GitHub Actions).
+- [x] Before stage 1: OK to enable GitHub Pages (source: GitHub Actions).
 - [ ] After stage 2: review the facts, sources and Hebrew copy.
 - [ ] During stage 3: pick the font pair and accent from 2–3 options.
 - [ ] Before stage 4: create a GoatCounter site and send its code.
@@ -40,30 +40,32 @@ CI in stage 9.
 ## Stage 1. Skeleton and deploy
 
 **What we do**
-- [ ] Astro 6 project (pnpm, TypeScript strict), Tailwind CSS v4 through its
+- [x] Astro 6 project (pnpm, TypeScript strict), Tailwind CSS v4 through its
       Vite plugin.
-- [ ] `astro.config.mjs`: `site`, `base: '/tahana-landing'`, built-in i18n
+- [x] `astro.config.mjs`: `site`, `base: '/tahana-landing'`, built-in i18n
       (`he` default without a prefix, `en` at `/en/`).
-- [ ] `src/config.ts`: the petition URL, the GoatCounter code (`TODO`), and the
+- [x] `src/config.ts`: the petition URL, the GoatCounter code (`TODO`), and the
       upcoming dates as structured values (an exact date for the 16 Dec meeting,
       "end of December 2026" for the committee, "H1 2027" for the demolition).
-- [ ] A base layout with `lang`/`dir`, `<title>` and `<meta description>`.
+- [x] A base layout with `lang`/`dir`, `<title>` and `<meta description>`.
       Two pages, `/` and `/en/`, each with an `h1` placeholder.
-- [ ] Vitest, Playwright (projects: mobile 360×640, desktop 1440×900, reduced
+- [x] Vitest, Playwright (projects: mobile 360×640, desktop 1440×900, reduced
       motion, JS disabled) and Lighthouse CI (`@lhci/cli`) running against
       `astro preview` with the base path.
-- [ ] GitHub Actions: a `check` job (Vitest → build → Playwright → Lighthouse)
+- [x] GitHub Actions: a `check` job (Vitest → build → Playwright → Lighthouse)
       on every push and PR; a `deploy` job (upload-pages-artifact →
       deploy-pages) on `main` only, after `check` passes.
-- [ ] Enable Pages with the GitHub Actions source (after your OK).
+- [x] Enable Pages with the GitHub Actions source (after your OK).
 
 **Tests first**
-- [ ] Vitest `config.test.ts`: the petition URL is `https://atzuma.co.il/…`
+- [x] Vitest `config.test.ts`: the petition URL is `https://atzuma.co.il/…`
       with no query string; dates are valid and in chronological order.
-- [ ] Playwright: `/` has `lang="he" dir="rtl"`, `/en/` has `lang="en"
+- [x] Playwright: `/` has `lang="he" dir="rtl"`, `/en/` has `lang="en"
       dir="ltr"`; each page has exactly one `h1`; no horizontal overflow at
-      360 px (a shared helper reused in later stages).
-- [ ] Lighthouse CI assertions: performance ≥ 0.9, SEO ≥ 0.95 for both URLs.
+      360 px and 375 px (a shared helper reused in later stages); hreflang
+      he, en and x-default point at the absolute URLs; no axe violations
+      (skipped in the JS-disabled project, since axe is an injected script).
+- [x] Lighthouse CI assertions: performance ≥ 0.9, SEO ≥ 0.95 for both URLs.
 
 **Done when**
 - [ ] CI is green and the deploy job publishes both URLs over HTTPS.
@@ -278,7 +280,8 @@ CI in stage 9.
 - [ ] A unique title and description per language; the description includes
       the deadline from config.
 - [ ] Canonical URL plus `hreflang` he, en and x-default (Hebrew), as absolute
-      URLs with the base path (FR-8).
+      URLs with the base path (FR-8). The hreflang links and their test exist
+      since stage 1.
 - [ ] `@astrojs/sitemap` with both pages; `robots.txt` pointing at the sitemap.
       Note: on a GitHub Pages project site, `robots.txt` is not at the domain
       root, so the sitemap is submitted in Google Search Console.

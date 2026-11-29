@@ -131,8 +131,9 @@ every effect is off and the content is shown in its final state.
 - **Accessibility (basic minimum):** semantic HTML and landmarks; text contrast
   AA; alt text on every meaningful image; every button reachable and visible
   by keyboard with a focus ring; reduced motion respected; correct
-  `lang`/`dir`. There are no automated axe gates and no accessibility statement
-  in the MVP (see open questions).
+  `lang`/`dir`. Playwright runs axe on every page and fails on any violation
+  (decided 2026-11-29). There is no accessibility statement in the MVP (see
+  open questions).
 - **RTL:** Tailwind logical utilities only (`ms-`/`me-`, `ps-`/`pe-`,
   `start`/`end`; no `left`/`right`). Arrows, hand-drawn marks and the timeline
   are mirrored. Mixed Hebrew and English strings (names, numbers, dates) render
@@ -195,7 +196,7 @@ video focus effect).
 5. Archival photos: sources and licences. Whether the user's own photos and
    video are ready, and when.
 6. Accessibility: Israeli regulations (IS 5568 / WCAG AA) may apply to public
-   websites. Confirm whether the basic minimum is enough, or whether to add axe
-   checks and an accessibility statement.
+   websites. Axe checks are in (2026-11-29); confirm whether an accessibility
+   statement is needed.
 7. Whether to add a custom domain later.
 8. What the site becomes after the petition closes.
