@@ -67,8 +67,8 @@ Status: draft v1, 2026-11-29. Launch target: **6 December 2026**.
   whenever any inline Sign button is visible.
 - FR-3. On a phone, the hero button is visible on the first screen without
   scrolling (viewports 360×640 and larger).
-- FR-4. The atzuma URL is defined once in config. UTM parameters are **not**
-  forwarded to atzuma.
+- FR-4. The atzuma URL, `https://atzuma.co.il/sign/15BI0I-1`, is defined once
+  in config. UTM parameters are **not** forwarded to atzuma.
 - FR-5. **English only, desktop only:** hovering over a Sign button, or focusing
   it with the keyboard, shows a hint: "The form is in Hebrew: enter your full
   name (שם מלא), then your email (כתובת אימייל), then press «חתימה על העצומה»."
@@ -84,8 +84,9 @@ Status: draft v1, 2026-11-29. Launch target: **6 December 2026**.
   in the other language.
 - FR-8. Every page has `hreflang` links for he, en and x-default (Hebrew), plus
   a canonical URL.
-- FR-9. The MVP is hosted at `https://<user>.github.io/<repo>/`. All links and
-  assets respect the Astro `base` path. A custom domain can be added later
+- FR-9. The MVP is hosted at `https://klimanovsky.github.io/tahana-landing/`
+  (Astro `base: '/tahana-landing'`). All links and assets respect the base
+  path. A custom domain can be added later
   without code changes beyond config.
 
 ### 6.3 Scroll effects
@@ -184,19 +185,17 @@ video focus effect).
 - What happens to the site after the petition closes (not considered for now).
 
 ## 10. Open questions
-1. The atzuma petition URL. The user will provide it; it **blocks launch**.
-2. The initiative group's name and contact email for the footer.
-3. The final slogan and hero ask in Hebrew and English.
-4. `petition-en.pdf` has the "A shelter for 16,000 people" paragraph twice, in
+1. The initiative group's name and contact email for the footer.
+2. The final slogan and hero ask in Hebrew and English.
+3. `petition-en.pdf` has the "A shelter for 16,000 people" paragraph twice, in
    two versions. Which one is canonical (and does the Hebrew PDF have the same
    duplication)?
-5. The accent colour and the font pair: a display face with Hebrew and Latin,
+4. The accent colour and the font pair: a display face with Hebrew and Latin,
    and a licence that allows self-hosting.
-6. Archival photos: sources and licences. Whether the user's own photos and
+5. Archival photos: sources and licences. Whether the user's own photos and
    video are ready, and when.
-7. Accessibility: Israeli regulations (IS 5568 / WCAG AA) may apply to public
+6. Accessibility: Israeli regulations (IS 5568 / WCAG AA) may apply to public
    websites. Confirm whether the basic minimum is enough, or whether to add axe
    checks and an accessibility statement.
-8. The repository name (it sets the github.io base path), and whether to add a
-   custom domain later.
-9. What the site becomes after the petition closes.
+7. Whether to add a custom domain later.
+8. What the site becomes after the petition closes.
