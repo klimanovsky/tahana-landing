@@ -79,28 +79,28 @@ CI in stage 9.
 ## Stage 2. Copy and translations
 
 **What we do**
-- [ ] `src/i18n/he.ts` and `src/i18n/en.ts` with the same key structure
+- [x] `src/i18n/he.ts` and `src/i18n/en.ts` with the same key structure
       (typed, so a missing key is a type error too).
-- [ ] Copy for blocks 1, 2, 3, 4, 7 and 8, drafted from the petition PDFs and
+- [x] Copy for blocks 1, 2, 3, 4, 7 and 8, drafted from the petition PDFs and
       public sources: slogan, hero ask, 3 facts, 5 demands, timeline entries,
       closing slogan, footer.
-- [ ] `src/data/sources.ts`: a list of sources (title, URL, date accessed).
+- [x] `src/data/sources.ts`: a list of sources (title, URL, date accessed).
       Each fact and timeline entry refers to source ids.
-- [ ] A date-formatting helper that turns config dates into he/en phrases
+- [x] A date-formatting helper that turns config dates into he/en phrases
       ("16 December 2026", "end of December 2026", "first half of 2027").
 - [ ] Pages render the copy as plain semantic HTML (sections, `h2`s, lists),
       with no styling yet. Sources are listed in the footer.
 
 **Tests first**
-- [ ] Vitest: he and en have identical keys and no empty strings.
-- [ ] Vitest: length limits from SPEC §5 (hero ask ≤ 20 words, fact ≤ 35,
+- [x] Vitest: he and en have identical keys and no empty strings.
+- [x] Vitest: length limits from SPEC §5 (hero ask ≤ 20 words, fact ≤ 35,
       demand title ≤ 6 plus line ≤ 20, timeline entry ≤ 30).
-- [ ] Vitest: every fact and timeline entry has at least one source id, and
+- [x] Vitest: every fact and timeline entry has at least one source id, and
       every id exists in `sources.ts`.
-- [ ] Vitest: the date helper's output for each config date in both languages.
-- [ ] Vitest: no copy string contains a hard-coded upcoming date or the
+- [x] Vitest: the date helper's output for each config date in both languages.
+- [x] Vitest: no copy string contains a hard-coded upcoming date or the
       petition URL (they must come from config).
-- [ ] `test:launch` script: fails on any `TODO` (not yet in CI).
+- [x] `test:launch` script: fails on any `TODO` (not yet in CI).
 
 **Done when**
 - [ ] Both pages show the full MVP copy in the right order; CI is green.

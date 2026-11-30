@@ -13,7 +13,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "lhci": "lhci autorun",
-    "verify": "pnpm test && pnpm build && pnpm test:e2e && pnpm lhci"
+    "verify": "pnpm test && pnpm build && pnpm test:e2e && pnpm lhci",
+    "test:launch": "! grep -rn TODO src"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
