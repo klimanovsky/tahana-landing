@@ -24,7 +24,7 @@ const entries = timeline.map((e) => {
 ---
 
 <section id="timeline" aria-labelledby="timeline-title" class="mx-auto max-w-3xl px-4 py-16 md:py-24">
-  <h2 id="timeline-title" class="text-3xl font-black md:text-5xl">{t.timeline.title}</h2>
+  <h2 id="timeline-title" class="text-4xl font-display md:text-6xl">{t.timeline.title}</h2>
   <ol class="mt-10 border-s-2 border-ink">
     {
       entries.map((e) => (
@@ -33,10 +33,10 @@ const entries = timeline.map((e) => {
             aria-hidden="true"
             class:list={[
               'absolute -start-[9px] top-1.5 size-4 rounded-full border-2 border-ink',
-              e.upcoming ? 'bg-cream' : 'bg-ink',
+              e.upcoming ? 'bg-accent' : 'bg-ink',
             ]}
           />
-          <p class="text-xl font-black">
+          <p class="text-2xl font-display">
             <time datetime={e.datetime}>{e.label}</time>
           </p>
           <p class="mt-1">

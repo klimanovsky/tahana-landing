@@ -13,3 +13,9 @@ export function leaves(node: unknown, path = ''): [string, string][] {
   if (typeof node === 'string') return [[path, node]];
   return Object.entries(node as object).flatMap(([k, v]) => leaves(v, path ? `${path}.${k}` : k));
 }
+
+/** `[before, fragment, after]` around the first occurrence; `[text, '', '']` if absent. */
+export function splitAround(text: string, fragment: string): [string, string, string] {
+  const i = text.indexOf(fragment);
+  return i < 0 ? [text, '', ''] : [text.slice(0, i), fragment, text.slice(i + fragment.length)];
+}
