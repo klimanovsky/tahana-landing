@@ -3,7 +3,7 @@ import { milestones } from '../config';
 import { dictFor, type Lang } from '../i18n';
 import { formatEventDate } from '../lib/dates';
 import { fill } from '../lib/text';
-import Placeholder from './Placeholder.astro';
+import Photo from './Photo.astro';
 import SignButton from './SignButton.astro';
 
 interface Props {
@@ -18,7 +18,15 @@ const deadline = fill(t.hero.deadline, {
 ---
 
 <section id="hero" aria-labelledby="hero-title">
-  <Placeholder class="aspect-video w-full md:aspect-[21/9] md:max-h-[62vh]" />
+  <Photo
+    id="station-aerial"
+    lang={lang}
+    priority
+    quality={45}
+    widths={[640, 960, 1200, 1440]}
+    sizes="100vw"
+    class="aspect-video w-full object-cover object-[50%_55%] md:aspect-[21/9] md:max-h-[62vh]"
+  />
   <div class="relative mx-auto -mt-8 max-w-4xl bg-cream px-4 pt-4 md:-mt-28 md:px-10 md:pt-8">
     <h1 id="hero-title" class="text-sm font-bold md:text-base">{t.hero.title}</h1>
     <p class="mt-1 text-5xl font-display text-balance md:text-8xl">{t.hero.slogan}</p>

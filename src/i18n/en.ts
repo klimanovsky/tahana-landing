@@ -111,6 +111,15 @@ export const en = {
     sourceRef: 'Source {n}',
     photosTitle: 'Photos',
     accessed: 'accessed {date}',
+    via: 'via {site}',
+  },
+
+  /** Alt texts, keyed by id in src/data/images.ts. */
+  photos: {
+    'station-aerial':
+      'Aerial view of the New Central Bus Station: long curved roofs over the bus platforms, buses on the ramps, and the low houses of south Tel Aviv around it.',
+    'atrium-ramps':
+      'Inside the station: curved concrete balconies, escalators and stairs rising through a multi-storey atrium above the shops.',
   },
 
   /** Source labels, keyed by id in src/data/sources.ts. */

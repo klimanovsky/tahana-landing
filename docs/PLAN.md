@@ -211,30 +211,34 @@ fonts and accent:
 ## Stage 5. Photos
 
 **What we do**
-- [ ] Collect the CC photos from the petition's credit list (PikiWiki: Shaula
+- [x] Collect the CC photos from the petition's credit list (PikiWiki: Shaula
       Haitner, Lizzy Shaanan; Wikimedia Commons: JRodSilva, Chezki Mozes) and,
       with permission, Hatahana. Check each licence on its source page.
-- [ ] Grade them once (slightly desaturated, cool concrete tone) with a small
+      MVP uses two: the hero (Chezki Mozes) and block 2 (Shaula Haitner).
+      Hatahana photos wait for the permission.
+- [x] Grade them once (slightly desaturated, cool concrete tone) with a small
       script using sharp; commit the graded masters to `src/assets/photos/`.
-- [ ] `src/data/images.ts`: file, author, licence, licence URL, source URL, alt
-      text in he and en.
-- [ ] Hero photo through `astro:assets` `<Picture>`: AVIF/WebP, responsive
+- [x] `src/data/images.ts`: file, author, licence, licence URL, source URL, alt
+      text in he and en. The alt texts live in the translation files under
+      `photos.<id>` (CLAUDE.md: no copy outside them), like source labels.
+- [x] Hero photo through `astro:assets` `<Picture>`: AVIF/WebP, responsive
       `sizes`, `fetchpriority="high"`, ≤ 200 KB. Other photos lazy-load with
-      fixed dimensions (no layout shift).
-- [ ] The footer lists credits from the registry, in both languages.
+      fixed dimensions (no layout shift). The hero tops out at 1440 w,
+      quality 45 (the detailed aerial shot is 224 KB at 1920 w).
+- [x] The footer lists credits from the registry, in both languages.
 
 **Tests first**
-- [ ] Vitest: every registry entry has every field filled in, both alt texts
+- [x] Vitest: every registry entry has every field filled in, both alt texts
       are present, and the licence is in an allowed list; every file in
       `src/assets/photos/` is in the registry.
-- [ ] Playwright: every `<img>` has a non-empty `alt`; each image on the page
+- [x] Playwright: every `<img>` has a non-empty `alt`; each image on the page
       has a matching credit in the footer.
-- [ ] Playwright (mobile): the hero image response is ≤ 200 KB and is AVIF or
+- [x] Playwright (mobile): the hero image response is ≤ 200 KB and is AVIF or
       WebP.
-- [ ] Lighthouse CI: add assertions LCP ≤ 2500 ms and CLS ≤ 0.1.
+- [x] Lighthouse CI: add assertions LCP ≤ 2500 ms and CLS ≤ 0.1.
 
 **Done when**
-- [ ] Real photos on both pages, credits complete, all thresholds green.
+- [x] Real photos on both pages, credits complete, all thresholds green.
 
 **You check by eye**
 - [ ] The hero photo and its crop on phone and desktop; the colour grading;
