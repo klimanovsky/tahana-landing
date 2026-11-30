@@ -24,11 +24,11 @@ const entries = timeline.map((e) => {
 ---
 
 <section id="timeline" aria-labelledby="timeline-title" class="mx-auto max-w-3xl px-4 py-16 md:py-24">
-  <h2 id="timeline-title" class="text-4xl font-display md:text-6xl">{t.timeline.title}</h2>
+  <h2 id="timeline-title" data-reveal class="text-4xl font-display md:text-6xl">{t.timeline.title}</h2>
   <ol class="mt-10 border-s-2 border-ink">
     {
       entries.map((e) => (
-        <li class="relative pb-8 ps-6 last:pb-0">
+        <li data-reveal class="relative pb-8 ps-6 last:pb-0">
           <span
             aria-hidden="true"
             class:list={[

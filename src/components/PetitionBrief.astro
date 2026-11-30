@@ -15,22 +15,24 @@ const highlight = (text: string) => splitAround(text, '16,000');
 ---
 
 <section id="petition" aria-labelledby="petition-title" class="mx-auto max-w-6xl px-4 py-16 md:py-24">
-  <h2 id="petition-title" class="text-4xl font-display md:text-6xl">{t.brief.title}</h2>
+  <h2 id="petition-title" data-reveal class="text-4xl font-display md:text-6xl">{t.brief.title}</h2>
   <div class="mt-6 grid items-start gap-8 md:grid-cols-2">
-    <p class="text-lg md:text-xl">{t.brief.lead}</p>
-    <Photo
-      id="atrium-ramps"
-      lang={lang}
-      widths={[480, 720, 960, 1200]}
-      sizes="(min-width: 72rem) 36rem, (min-width: 48rem) 50vw, 100vw"
-      class="aspect-[3/2] w-full object-cover"
-    />
+    <p data-reveal class="text-lg md:text-xl">{t.brief.lead}</p>
+    <div data-reveal>
+      <Photo
+        id="atrium-ramps"
+        lang={lang}
+        widths={[480, 720, 960, 1200]}
+        sizes="(min-width: 72rem) 36rem, (min-width: 48rem) 50vw, 100vw"
+        class="aspect-[3/2] w-full object-cover"
+      />
+    </div>
   </div>
 
   <ul class="mt-12 grid gap-8 md:grid-cols-3">
     {
       facts.map((f) => (
-        <li class="border-t-2 border-ink pt-4">
+        <li data-reveal class="border-t-2 border-ink pt-4">
           <h3 class="text-xl font-bold">
             {(() => {
               const [before, mark, after] = highlight(t.facts[f.id].title);
@@ -54,11 +56,11 @@ const highlight = (text: string) => splitAround(text, '16,000');
     }
   </ul>
 
-  <h3 class="mt-16 text-3xl font-display md:text-4xl">{t.demands.title}</h3>
+  <h3 data-reveal class="mt-16 text-3xl font-display md:text-4xl">{t.demands.title}</h3>
   <ol class="mt-6 grid gap-6 md:grid-cols-2">
     {
       demands.map((id, i) => (
-        <li class="flex gap-4">
+        <li data-reveal class="flex gap-4">
           <span aria-hidden="true" class="text-4xl font-display">
             {i + 1}
           </span>
