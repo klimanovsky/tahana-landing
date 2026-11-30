@@ -164,42 +164,43 @@ fonts and accent:
 ## Stage 4. Sign button and analytics
 
 **What we do**
-- [ ] `SignButton` component with a `position` prop (`hero`, `petition`,
+- [x] `SignButton` component with a `position` prop (`hero`, `petition`,
       `final`, `sticky`): `href` from config, same tab, no `target`.
       Block 3 also links to the full petition text on atzuma.
-- [ ] Sticky Sign (FR-2): a bottom bar on mobile; on desktop the header
+- [x] Sticky Sign (FR-2): a bottom bar on mobile; on desktop the header
       scrolls away and a compact top bar with Sign slides in. Shown once the
       hero button has left the viewport, hidden while any inline Sign button
       is visible. One small IntersectionObserver script; without JS the bar
       simply never appears.
-- [ ] English hint (FR-5): CSS only, inside `@media (hover: hover) and
+- [x] English hint (FR-5): CSS only, inside `@media (hover: hover) and
       (pointer: fine)`, on `:hover` and `:focus-visible`, linked with
       `aria-describedby`. Rendered only on `/en/`.
-- [ ] GoatCounter (FR-15): the async script; a click handler that sends a
+- [x] GoatCounter (FR-15): the async script; a click handler that sends a
       `sign-click/<position>/<lang>` event and never calls `preventDefault`
       (FR-16). UTM campaigns are recorded by GoatCounter from the page URL.
-- [ ] A JS budget check after the build: total gzip of shipped JS ≤ 30 KB
+      The site code is still `TODO` in `src/config.ts` until you send it.
+- [x] A JS budget check after the build: total gzip of shipped JS ≤ 30 KB
       (excluding analytics).
 
 **Tests first**
-- [ ] Vitest: the event-path helper for every position and language.
+- [x] Vitest: the event-path helper for every position and language.
 - [x] Playwright FR-1: exactly 3 inline Sign links per page, each with the
       exact config URL and no `target` (written in stage 2).
-- [ ] Playwright FR-4: opened with `?utm_source=x`, the links still have no
+- [x] Playwright FR-4: opened with `?utm_source=x`, the links still have no
       query string.
-- [ ] Playwright FR-2: the sticky bar is hidden at the top, visible between
+- [x] Playwright FR-2: the sticky bar is hidden at the top, visible between
       blocks, and hidden while block 3 or block 7 is on screen; on mobile and
       on desktop.
-- [ ] Playwright FR-5: the hint appears on hover and on keyboard focus on
+- [x] Playwright FR-5: the hint appears on hover and on keyboard focus on
       desktop `/en/`; it is absent on `/` and on the touch project.
-- [ ] Playwright FR-15/16 (the atzuma and GoatCounter hosts are stubbed by
+- [x] Playwright FR-15/16 (the atzuma and GoatCounter hosts are stubbed by
       routing): a click sends one event with the right path, and the
       navigation to atzuma happens even when the analytics endpoint hangs or
       is blocked.
-- [ ] Playwright, JS disabled: every inline Sign link navigates.
+- [x] Playwright, JS disabled: every inline Sign link navigates.
 
 **Done when**
-- [ ] All the tests above are green; the JS budget check passes.
+- [x] All the tests above are green; the JS budget check passes.
 
 **You check by eye**
 - [ ] On your phone: scroll the page and watch the bar appear and disappear;

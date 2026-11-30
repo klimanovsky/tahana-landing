@@ -1,0 +1,24 @@
+---
+import { GOATCOUNTER_CODE } from '../config';
+---
+
+<!-- FR-15: cookieless GoatCounter; page views, referrers and UTM come from the page URL. -->
+<script
+  is:inline
+  async
+  data-goatcounter={`https://${GOATCOUNTER_CODE}.goatcounter.com/count`}
+  src="https://gc.zgo.at/count.js"></script>
+
+<script>
+  import type { Lang } from '../i18n';
+  import { signEventPath, type SignPosition } from '../lib/analytics';
+
+  // FR-16: fire-and-forget (count.js uses sendBeacon); never preventDefault,
+  // and a missing or blocked script simply means no event.
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-sign]');
+    if (!a) return;
+    const lang = document.documentElement.lang as Lang;
+    window.goatcounter?.count?.({ path: signEventPath(a.dataset.sign as SignPosition, lang), event: true });
+  });
+</script>

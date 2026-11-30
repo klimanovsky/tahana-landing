@@ -1,7 +1,9 @@
 ---
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
+import Analytics from '../components/Analytics.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import StickySign from '../components/StickySign.astro';
 import { languages, type Lang } from '../i18n';
 import '@fontsource-variable/noto-sans-hebrew/wdth.css';
 import hebrewFont from '@fontsource-variable/noto-sans-hebrew/files/noto-sans-hebrew-hebrew-wdth-normal.woff2?url';
@@ -31,12 +33,14 @@ const alternates = [
     <title>{dict.meta.title}</title>
     <meta name="description" content={dict.meta.description} />
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    <Analytics />
   </head>
-  <body class="min-h-dvh bg-cream text-ink antialiased">
+  <body class="min-h-dvh bg-cream pb-16 text-ink antialiased md:pb-0">
     <Header lang={lang} />
     <main>
       <slot />
     </main>
     <Footer lang={lang} />
+    <StickySign lang={lang} />
   </body>
 </html>

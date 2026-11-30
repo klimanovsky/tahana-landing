@@ -13,6 +13,6 @@ const t = dictFor(Astro.props.lang);
     {t.final.slogan}
   </h2>
   <p class="mt-5 text-xl md:text-2xl">{t.final.tagline}</p>
-  <div class="mt-8"><SignButton position="final" label={t.sign.label} /></div>
+  <div class="mt-8"><SignButton position="final" lang={Astro.props.lang} /></div>
   <p class="mt-5 text-muted">{t.final.share}</p>
 </section>
