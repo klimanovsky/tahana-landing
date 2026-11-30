@@ -1,13 +1,21 @@
 @import 'tailwindcss';
 
 @theme {
+  --font-sans: 'Noto Sans Hebrew Variable', system-ui, sans-serif;
+
   --color-cream: #f1eada;
   --color-ink: #101010;
   --color-muted: #4a463f;
-  /* TODO: the accent colour (SPEC open question 4). Ink until it is chosen. */
-  --color-accent: #101010;
-  --color-on-accent: #f1eada;
+  --color-accent: #ff5a1f;
+  --color-on-accent: #101010;
   --color-placeholder: #d6cdb9;
+}
+
+/* Slogans and headings: the extra-condensed black cut of the same variable font. */
+@utility font-display {
+  font-weight: 900;
+  font-stretch: 62.5%;
+  line-height: 0.95;
 }
 
 @layer base {
@@ -19,5 +27,13 @@
   :focus-visible {
     outline: 3px solid var(--color-ink);
     outline-offset: 3px;
+  }
+
+  /* Highlighter mark (SPEC §3). */
+  mark {
+    background: none;
+    color: inherit;
+    padding-inline: 0.1em;
+    box-shadow: inset 0 -0.45em 0 var(--color-accent);
   }
 }

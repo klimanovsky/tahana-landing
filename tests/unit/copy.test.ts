@@ -4,7 +4,7 @@ import { demands, facts, timeline } from '../../src/data/content';
 import { sources } from '../../src/data/sources';
 import { languages, type Lang } from '../../src/i18n';
 import { formatEventDate } from '../../src/lib/dates';
-import { fill, leaves, wordCount } from '../../src/lib/text';
+import { fill, leaves, splitAround, wordCount } from '../../src/lib/text';
 
 const langs = Object.keys(languages) as Lang[];
 const dict = (lang: Lang) => languages[lang].dict;
@@ -139,5 +139,12 @@ describe('text helpers', () => {
   it('wordCount splits on whitespace', () => {
     expect(wordCount('  one two\nthree  ')).toBe(3);
     expect(wordCount('כ־230 אלף מ"ר')).toBe(3);
+  });
+});
+
+describe('splitAround', () => {
+  it('splits a string around the first occurrence of a fragment', () => {
+    expect(splitAround('מקלט ל־16,000 איש', '16,000')).toEqual(['מקלט ל־', '16,000', ' איש']);
+    expect(splitAround('no match', '16,000')).toEqual(['no match', '', '']);
   });
 });

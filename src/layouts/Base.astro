@@ -3,6 +3,9 @@ import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { languages, type Lang } from '../i18n';
+import '@fontsource-variable/noto-sans-hebrew/wdth.css';
+import hebrewFont from '@fontsource-variable/noto-sans-hebrew/files/noto-sans-hebrew-hebrew-wdth-normal.woff2?url';
+import latinFont from '@fontsource-variable/noto-sans-hebrew/files/noto-sans-hebrew-latin-wdth-normal.woff2?url';
 import '../styles/global.css';
 
 interface Props {
@@ -11,6 +14,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const { dict, dir } = languages[lang];
+// Preload the subset the first screen needs; the other one loads on demand via unicode-range.
+const preloadFont = lang === 'he' ? hebrewFont : latinFont;
 const alternates = [
   ...Object.keys(languages).map((l) => ({ hreflang: l, href: getAbsoluteLocaleUrl(l) })),
   { hreflang: 'x-default', href: getAbsoluteLocaleUrl('he') },
@@ -22,6 +27,7 @@ const alternates = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={preloadFont} as="font" type="font/woff2" crossorigin />
     <title>{dict.meta.title}</title>
     <meta name="description" content={dict.meta.description} />
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}

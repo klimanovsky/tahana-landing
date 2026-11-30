@@ -127,14 +127,17 @@ CI in stage 9.
 ## Stage 3. MVP layout
 
 **What we do**
-- [ ] Design tokens in Tailwind `@theme` (moved to stage 2): cream `#F1EADA`,
-      ink `#101010`; here: the chosen accent and hairline grid rules.
-- [ ] Show you 2–3 font pairs (a condensed heavy display face with Hebrew and
+- [x] Design tokens in Tailwind `@theme` (moved to stage 2): cream `#F1EADA`,
+      ink `#101010`; here: the chosen accent `#FF5A1F`.
+- [ ] Hairline grid rules.
+- [x] Show you 2–3 font pairs (a condensed heavy display face with Hebrew and
       Latin, plus a calm grotesque) and 2–3 accent colours as screenshots; you
       pick. Self-host the fonts (Astro Fonts API or Fontsource), subset to
       Hebrew and Latin, `font-display: swap`, preload the display face.
-- [ ] Components and mobile-first layout: moved to stage 2. Here: restyle them
-      with the chosen fonts and accent.
+      Chosen: Noto Sans Hebrew (variable, `wdth` 62.5–100) and `#FF5A1F`.
+- [x] Components and mobile-first layout: moved to stage 2. Here: restyle them
+      with the chosen fonts and accent (Sign buttons, the «16,000» highlighter,
+      upcoming timeline markers).
 
 **Tests first**
 The tests below were written in stage 2 and must stay green with the new
@@ -151,7 +154,7 @@ fonts and accent:
       overflow at 360 px; every link and button has a visible focus ring.
 
 **Done when**
-- [ ] All blocks are laid out on mobile and desktop in both directions; the
+- [x] All blocks are laid out on mobile and desktop in both directions; the
       Lighthouse thresholds still hold with the web fonts.
 
 **You check by eye**

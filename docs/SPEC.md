@@ -22,11 +22,13 @@ Status: draft v1, 2026-11-29. Launch target: **6 December 2026**.
 - **Tone:** calm and documentary. Facts, numbers and dates with sources. The
   call to action appears only in the slogan and on the buttons.
 - **Palette:** cream `#F1EADA` background, near-black `#101010` text, one strong
-  accent for buttons and highlighter marks. The exact accent colour is an open
-  question. Text contrast is at least 4.5:1.
+  accent for buttons and highlighter marks: signal orange `#FF5A1F` with an ink
+  label (6.1:1), decided 2026-11-30. Text contrast is at least 4.5:1.
 - **Type:** a heavy condensed display face for slogans and headings, with a
   matching Hebrew design; a calm grotesque at large reading size for text. Both
-  are self-hosted.
+  are self-hosted. Decided 2026-11-30: Noto Sans Hebrew (OFL, Fontsource
+  variable font with width and weight axes): ExtraCondensed Black for display,
+  regular width for text, one family for Hebrew and Latin.
 - **Imagery:** muted, slightly desaturated concrete photos; archival photos in
   black-and-white or sepia; thin grid rules; a few hand-drawn marks (an arrow
   towards the button, a circled "16,000").
@@ -191,8 +193,8 @@ video focus effect).
 3. `petition-en.pdf` has the "A shelter for 16,000 people" paragraph twice, in
    two versions. Which one is canonical (and does the Hebrew PDF have the same
    duplication)?
-4. The accent colour and the font pair: a display face with Hebrew and Latin,
-   and a licence that allows self-hosting.
+4. ~~The accent colour and the font pair.~~ Decided 2026-11-30: Noto Sans
+   Hebrew (ExtraCondensed Black + regular) and signal orange `#FF5A1F` (see §3).
 5. Archival photos: sources and licences. Whether the user's own photos and
    video are ready, and when.
 6. Accessibility: Israeli regulations (IS 5568 / WCAG AA) may apply to public
