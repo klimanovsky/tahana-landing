@@ -1,1 +1,23 @@
 @import 'tailwindcss';
+
+@theme {
+  --color-cream: #f1eada;
+  --color-ink: #101010;
+  --color-muted: #4a463f;
+  /* TODO: the accent colour (SPEC open question 4). Ink until it is chosen. */
+  --color-accent: #101010;
+  --color-on-accent: #f1eada;
+  --color-placeholder: #d6cdb9;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}

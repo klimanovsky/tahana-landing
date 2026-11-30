@@ -1,0 +1,15 @@
+---
+/** A neutral stand-in for a photo, in the photo's final proportions (stage 5 swaps in real images). */
+interface Props {
+  class?: string;
+}
+---
+
+<div
+  aria-hidden="true"
+  class:list={[
+    'bg-placeholder bg-[repeating-linear-gradient(135deg,transparent_0_14px,rgb(16_16_16/0.07)_14px_15px)]',
+    Astro.props.class,
+  ]}
+>
+</div>

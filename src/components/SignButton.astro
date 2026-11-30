@@ -1,0 +1,18 @@
+---
+import { PETITION_URL } from '../config';
+
+/** An inline Sign link: a plain same-tab `<a>` to the petition (FR-1). */
+interface Props {
+  position: 'hero' | 'petition' | 'final';
+  label: string;
+}
+const { position, label } = Astro.props;
+---
+
+<a
+  href={PETITION_URL}
+  data-sign={position}
+  class="inline-flex min-h-12 items-center justify-center bg-accent px-7 py-3 text-lg font-bold text-on-accent transition-opacity hover:opacity-85 motion-reduce:transition-none"
+>
+  {label}
+</a>

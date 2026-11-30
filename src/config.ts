@@ -12,3 +12,6 @@ export const milestones = {
   committee: { kind: 'month-end', year: 2026, month: 12 },
   rampsDemolition: { kind: 'half', year: 2027, half: 1 },
 } as const satisfies Record<string, EventDate>;
+
+/** Contact email for the footer (SPEC open question 1). */
+export const CONTACT_EMAIL = 'TODO';

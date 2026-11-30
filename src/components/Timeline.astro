@@ -1,0 +1,50 @@
+---
+import { milestones } from '../config';
+import { timeline } from '../data/content';
+import { dictFor, type Lang } from '../i18n';
+import { formatEventDate } from '../lib/dates';
+import SourceRefs from './SourceRefs.astro';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = dictFor(lang);
+
+const entries = timeline.map((e) => {
+  if (typeof e.when === 'number') return { ...e, label: String(e.when), datetime: String(e.when), upcoming: false };
+  const m = milestones[e.when];
+  return {
+    ...e,
+    label: formatEventDate(m, lang, 'label'),
+    datetime: m.kind === 'day' ? m.date : undefined,
+    upcoming: true,
+  };
+});
+---
+
+<section id="timeline" aria-labelledby="timeline-title" class="mx-auto max-w-3xl px-4 py-16 md:py-24">
+  <h2 id="timeline-title" class="text-3xl font-black md:text-5xl">{t.timeline.title}</h2>
+  <ol class="mt-10 border-s-2 border-ink">
+    {
+      entries.map((e) => (
+        <li class="relative pb-8 ps-6 last:pb-0">
+          <span
+            aria-hidden="true"
+            class:list={[
+              'absolute -start-[9px] top-1.5 size-4 rounded-full border-2 border-ink',
+              e.upcoming ? 'bg-cream' : 'bg-ink',
+            ]}
+          />
+          <p class="text-xl font-black">
+            <time datetime={e.datetime}>{e.label}</time>
+          </p>
+          <p class="mt-1">
+            {t.timeline.entries[e.id]}
+            <SourceRefs ids={e.sources} lang={lang} />
+          </p>
+        </li>
+      ))
+    }
+  </ol>
+</section>

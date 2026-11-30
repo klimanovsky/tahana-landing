@@ -1,3 +1,5 @@
+import type { Lang } from '../i18n';
+
 /** A date as precise as we know it: an exact day, the end of a month, or a half-year. */
 export type EventDate =
   | { kind: 'day'; date: string } // ISO YYYY-MM-DD
@@ -28,5 +30,37 @@ export function toRange(d: EventDate): [Date, Date] {
       return d.half === 1
         ? [utc(d.year, 1, 1), utc(d.year, 6, 30)]
         : [utc(d.year, 7, 1), utc(d.year, 12, 31)];
+  }
+}
+
+/**
+ * `label` stands alone ("End of December 2026"); `when` fits mid-sentence
+ * ("at the end of December 2026", "בסוף דצמבר 2026").
+ */
+export function formatEventDate(d: EventDate, lang: Lang, form: 'label' | 'when'): string {
+  const [start] = toRange(d);
+  const fmt = (opts: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(lang === 'he' ? 'he' : 'en-GB', { ...opts, timeZone: 'UTC' }).format(start);
+  const year = start.getUTCFullYear();
+
+  if (lang === 'he') {
+    switch (d.kind) {
+      case 'day':
+        return (form === 'when' ? 'ב־' : '') + fmt({ day: 'numeric', month: 'long', year: 'numeric' });
+      case 'month-end':
+        return `${form === 'when' ? 'ב' : ''}סוף ${fmt({ month: 'long' })} ${year}`;
+      case 'half':
+        return `${form === 'when' ? 'ב' : 'ה'}מחצית ה${d.half === 1 ? 'ראשונה' : 'שנייה'} של ${year}`;
+    }
+  }
+  switch (d.kind) {
+    case 'day':
+      return (form === 'when' ? 'on ' : '') + fmt({ day: 'numeric', month: 'long', year: 'numeric' });
+    case 'month-end':
+      return `${form === 'when' ? 'at the end' : 'End'} of ${fmt({ month: 'long' })} ${year}`;
+    case 'half': {
+      const half = `${d.half === 1 ? 'first' : 'second'} half of ${year}`;
+      return form === 'when' ? `in the ${half}` : half[0].toUpperCase() + half.slice(1);
+    }
   }
 }

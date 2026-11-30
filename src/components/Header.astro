@@ -1,0 +1,12 @@
+---
+import type { Lang } from '../i18n';
+import LangSwitch from './LangSwitch.astro';
+
+interface Props {
+  lang: Lang;
+}
+---
+
+<header class="mx-auto flex max-w-6xl justify-end px-4 py-2">
+  <LangSwitch lang={Astro.props.lang} />
+</header>
