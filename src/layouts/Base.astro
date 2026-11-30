@@ -3,6 +3,7 @@ import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import Analytics from '../components/Analytics.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import Reveal from '../components/Reveal.astro';
 import StickySign from '../components/StickySign.astro';
 import { languages, type Lang } from '../i18n';
 import '@fontsource-variable/noto-sans-hebrew/wdth.css';
@@ -42,5 +43,6 @@ const alternates = [
     </main>
     <Footer lang={lang} />
     <StickySign lang={lang} />
+    <Reveal />
   </body>
 </html>

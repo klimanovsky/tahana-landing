@@ -247,23 +247,27 @@ fonts and accent:
 ## Stage 6. Effects: hero sheet and block reveal
 
 **What we do**
-- [ ] FR-10: the hero photo is `position: sticky`; the cream sheet with the
+- [x] FR-10: the hero photo is `position: sticky`; the cream sheet with the
       slogan, ask, deadline and Sign scrolls up over it. CSS only. On mobile
       the sheet starts inside the first screen.
-- [ ] FR-11: blocks and photos fade and slide in once (≤ 400 ms) via a tiny
+- [x] FR-11: blocks and photos fade and slide in once (≤ 400 ms) via a tiny
       IntersectionObserver script. The hidden starting state applies only when
       JS is running and motion is allowed, so text is always readable.
+      The script hides only elements below the first screen, so there is no
+      flash, and nothing is hidden if the script never runs. The sticky photo is
+      also off under reduced motion.
 
 **Tests first**
-- [ ] Playwright: the hero media is computed `position: sticky`; after one
-      screen of scrolling the sheet covers the photo; FR-3 still holds.
-- [ ] Playwright: a block below the fold gets its revealed state after it is
+- [x] Playwright: the hero media is computed `position: sticky`; scrolled by
+      half the photo, it stays pinned and the sheet covers its centre; FR-3
+      still holds.
+- [x] Playwright: a block below the fold gets its revealed state after it is
       scrolled into view; its transition is ≤ 400 ms.
-- [ ] Playwright, reduced motion and JS disabled: every block is fully visible
+- [x] Playwright, reduced motion and JS disabled: every block is fully visible
       (opacity 1, no transform) from the start, and no transitions run.
 
 **Done when**
-- [ ] The effects work on mobile and desktop; Lighthouse and the JS budget are
+- [x] The effects work on mobile and desktop; Lighthouse and the JS budget are
       still green.
 
 **You check by eye**

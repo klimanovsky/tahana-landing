@@ -9,10 +9,10 @@ const t = dictFor(Astro.props.lang);
 ---
 
 <section id="final" aria-labelledby="final-title" class="bg-placeholder px-4 py-20 text-center md:py-28">
-  <h2 id="final-title" class="mx-auto max-w-4xl text-5xl font-display text-balance md:text-8xl">
+  <h2 id="final-title" data-reveal class="mx-auto max-w-4xl text-5xl font-display text-balance md:text-8xl">
     {t.final.slogan}
   </h2>
-  <p class="mt-5 text-xl md:text-2xl">{t.final.tagline}</p>
-  <div class="mt-8"><SignButton position="final" lang={Astro.props.lang} /></div>
+  <p data-reveal class="mt-5 text-xl md:text-2xl">{t.final.tagline}</p>
+  <div data-reveal class="mt-8"><SignButton position="final" lang={Astro.props.lang} /></div>
   <p class="mt-5 text-muted">{t.final.share}</p>
 </section>

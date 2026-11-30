@@ -1,0 +1,40 @@
+---
+/**
+ * FR-11: elements marked `data-reveal` fade and slide in once on entering the
+ * viewport. Only this script hides them, and only below the first screen with
+ * motion allowed, so without JS or under reduced motion they are never hidden.
+ */
+---
+
+<style is:global>
+  /* Hiding is instant; only the reveal is animated. */
+  [data-reveal='shown'] {
+    transition:
+      opacity 400ms ease-out,
+      transform 400ms ease-out;
+  }
+  [data-reveal='hidden'] {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+</style>
+
+<script>
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.setAttribute('data-reveal', 'shown');
+          io.unobserve(e.target);
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    );
+    for (const el of document.querySelectorAll('[data-reveal]')) {
+      if (el.getBoundingClientRect().top < innerHeight) continue;
+      el.setAttribute('data-reveal', 'hidden');
+      io.observe(el);
+    }
+  }
+</script>
