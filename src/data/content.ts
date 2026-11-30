@@ -1,5 +1,6 @@
 import type { milestones } from '../config';
-import type { SourceId } from './sources';
+import { citationOrder } from '../lib/citations';
+import { sources, type SourceId } from './sources';
 
 /**
  * Language-neutral structure of the page: order, years and sources.
@@ -38,3 +39,9 @@ export const timeline = [
   when: number | keyof typeof milestones;
   sources: readonly SourceId[];
 }[];
+
+/** Source ids in the order their numbers are assigned: facts, then the timeline (page order). */
+export const sourceOrder = citationOrder(
+  [...facts.map((f) => f.sources), ...timeline.map((e) => e.sources)],
+  Object.keys(sources) as SourceId[],
+);
