@@ -23,7 +23,7 @@ const deadline = fill(t.hero.deadline, {
     <h1 id="hero-title" class="text-sm font-bold md:text-base">{t.hero.title}</h1>
     <p class="mt-1 text-5xl font-display text-balance md:text-8xl">{t.hero.slogan}</p>
     <p class="mt-3 text-lg leading-snug md:mt-5 md:text-2xl">{t.hero.ask}</p>
-    <div class="mt-4 md:mt-6"><SignButton position="hero" label={t.sign.label} /></div>
+    <div class="mt-4 md:mt-6"><SignButton position="hero" lang={lang} /></div>
     <p class="mt-4 text-sm text-muted md:text-base">{deadline}</p>
   </div>
 </section>

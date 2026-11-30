@@ -1,18 +1,63 @@
 ---
 import { PETITION_URL } from '../config';
+import { dictFor, type Lang } from '../i18n';
+import type { SignPosition } from '../lib/analytics';
+import { splitHebrew } from '../lib/text';
 
-/** An inline Sign link: a plain same-tab `<a>` to the petition (FR-1). */
+/** A Sign link: a plain same-tab `<a>` to the petition (FR-1). On /en/ it carries the FR-5 hint. */
 interface Props {
-  position: 'hero' | 'petition' | 'final';
-  label: string;
+  position: SignPosition;
+  lang: Lang;
+  class?: string;
 }
-const { position, label } = Astro.props;
+const { position, lang, class: className } = Astro.props;
+const t = dictFor(lang);
+const hintId = lang === 'en' ? `sign-hint-${position}` : undefined;
 ---
 
-<a
-  href={PETITION_URL}
-  data-sign={position}
-  class="inline-flex min-h-12 items-center justify-center bg-accent px-7 py-3 text-lg font-bold text-on-accent transition-opacity hover:opacity-85 motion-reduce:transition-none"
->
-  {label}
-</a>
+<span class:list={['relative inline-block', className]}>
+  <a
+    href={PETITION_URL}
+    data-sign={position}
+    aria-describedby={hintId}
+    class="inline-flex min-h-12 w-full items-center justify-center bg-accent px-7 py-3 text-lg font-bold text-on-accent transition-opacity hover:opacity-85 motion-reduce:transition-none"
+  >
+    {t.sign.label}
+  </a>
+  {
+    hintId && (
+      <span id={hintId} role="tooltip" class="sign-hint">
+        {splitHebrew(t.sign.hint).map((s) => (s.he ? <bdi lang="he">{s.text}</bdi> : s.text))}
+      </span>
+    )
+  }
+</span>
+
+<style>
+  /* FR-5: only where the pointer can hover; touch devices never see it. */
+  .sign-hint {
+    display: none;
+    position: absolute;
+    z-index: 10;
+    inset-block-start: calc(100% + 0.5rem);
+    inset-inline-start: 0;
+    width: max-content;
+    max-width: min(22rem, calc(100vw - 2rem));
+    padding: 0.5rem 0.75rem;
+    background: var(--color-ink);
+    color: var(--color-cream);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: start;
+  }
+  /* Keep each Hebrew field name on one line so it is not split by the bidi reorder. */
+  .sign-hint bdi {
+    white-space: nowrap;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover + .sign-hint,
+    a:focus-visible + .sign-hint {
+      display: block;
+    }
+  }
+</style>

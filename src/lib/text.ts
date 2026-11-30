@@ -19,3 +19,11 @@ export function splitAround(text: string, fragment: string): [string, string, st
   const i = text.indexOf(fragment);
   return i < 0 ? [text, '', ''] : [text.slice(0, i), fragment, text.slice(i + fragment.length)];
 }
+
+/** Hebrew runs (with inner spaces and «» around them) vs other text, for `<bdi lang="he">`. */
+export function splitHebrew(text: string): { text: string; he: boolean }[] {
+  return text
+    .split(/(«?[֐-׿]+(?:\s+[֐-׿]+)*»?)/)
+    .filter(Boolean)
+    .map((t) => ({ text: t, he: /[֐-׿]/.test(t) }));
+}

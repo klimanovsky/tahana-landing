@@ -59,7 +59,7 @@ for (const { path, lang } of pages) {
     });
 
     test('has exactly 3 inline Sign links to the config URL, same tab', async ({ page }) => {
-      const signs = page.locator('a[data-sign]');
+      const signs = page.locator('main a[data-sign]');
       await expect(signs).toHaveCount(3);
       expect(await signs.evaluateAll((els) => els.map((e) => e.getAttribute('data-sign')))).toEqual([
         'hero',
@@ -106,7 +106,8 @@ for (const { path, lang } of pages) {
     });
 
     test('every link shows a visible focus ring when tabbed to', async ({ page }) => {
-      const count = await page.locator('a[href], button').count();
+      // Counted at the top of the page, so the hidden sticky bar is left out.
+      const count = await page.locator('a[href]:visible, button:visible').count();
       for (let i = 0; i < count; i++) {
         await page.keyboard.press('Tab');
         const ring = await page.evaluate(() => {

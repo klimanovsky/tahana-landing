@@ -1,0 +1,136 @@
+import { expect, test, type Page } from '@playwright/test';
+import { PETITION_URL } from '../../src/config';
+import { languages } from '../../src/i18n';
+import { pages } from './helpers';
+
+const ATZUMA = `${new URL(PETITION_URL).origin}/**`;
+const COUNT = /goatcounter\.com\/count/;
+const INLINE = ['hero', 'petition', 'final'] as const;
+
+/** Atzuma is stubbed so a click lands on a local page instead of the real form. */
+const stubAtzuma = (page: Page) =>
+  page.route(ATZUMA, (r) => r.fulfill({ contentType: 'text/html', body: '<title>atzuma</title>' }));
+
+/** Puts the element's centre at the centre of the viewport. */
+const centre = (page: Page, sel: string) =>
+  page.locator(sel).first().evaluate((el) => el.scrollIntoView({ block: 'center' }));
+
+for (const { path, lang } of pages) {
+  const t = languages[lang].dict;
+
+  test.describe(`Sign /${path === './' ? '' : path} (${lang})`, () => {
+    test('FR-4: with UTM parameters in the page URL, the links still have none', async ({ page }) => {
+      await page.goto(`${path}?utm_source=x&utm_campaign=y`);
+      const hrefs = await page.locator('a[data-sign]').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+      expect(hrefs.length).toBeGreaterThanOrEqual(3);
+      for (const href of hrefs) expect(href).toBe(PETITION_URL);
+    });
+
+    test('FR-2: the sticky bar shows between blocks, hides near inline buttons', async ({ page }, info) => {
+      test.skip(info.project.name === 'no-js', 'needs JS');
+      await page.goto(path);
+      const bar = page.locator('a[data-sign="sticky"]');
+      await expect(bar).toHaveAttribute('href', PETITION_URL);
+      await expect(bar).toHaveText(t.sign.label);
+      await expect(bar).toBeHidden();
+
+      await centre(page, '#timeline li:nth-child(5)');
+      await expect(bar).toBeVisible();
+      const box = (await bar.boundingBox())!;
+      const vp = page.viewportSize()!;
+      if (vp.width < 768) expect(box.y + box.height).toBeGreaterThan(vp.height - 80); // bottom bar
+      else expect(box.y).toBeLessThan(80); // top bar
+
+      await centre(page, 'a[data-sign="petition"]');
+      await expect(bar).toBeHidden();
+      await centre(page, '#timeline li:last-child');
+      await expect(bar).toBeVisible();
+      await centre(page, 'a[data-sign="final"]');
+      await expect(bar).toBeHidden();
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await expect(bar).toBeHidden();
+    });
+
+    test('FR-2: without JS the sticky bar never appears', async ({ page }, info) => {
+      test.skip(info.project.name !== 'no-js', 'no-js project only');
+      await page.goto(path);
+      await centre(page, '#timeline li:nth-child(5)');
+      await expect(page.locator('a[data-sign="sticky"]')).toBeHidden();
+    });
+
+    test('FR-5: the English hint shows on hover and keyboard focus, desktop only', async ({ page }, info) => {
+      await page.goto(path);
+      const hints = page.locator('[role="tooltip"]');
+      if (lang === 'he') {
+        await expect(hints).toHaveCount(0);
+        return;
+      }
+      const hero = page.locator('a[data-sign="hero"]');
+      const id = await hero.getAttribute('aria-describedby');
+      expect(id).toBeTruthy();
+      const hint = page.locator(`#${id}`);
+      await expect(hint).toHaveRole('tooltip');
+      await expect(hint).toHaveText(t.sign.hint);
+      await expect(hint.locator('bdi[lang="he"]').first()).toBeAttached();
+      await expect(hint).toBeHidden();
+
+      if (info.project.name === 'mobile') {
+        await hero.tap();
+        await expect(hint).toBeHidden();
+        return;
+      }
+      test.skip(info.project.name !== 'desktop', 'desktop pointer only');
+      await hero.hover();
+      await expect(hint).toBeVisible();
+      await page.mouse.move(0, 0);
+      await expect(hint).toBeHidden();
+      await hero.focus();
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Tab');
+      await expect(hint).toBeVisible();
+    });
+
+    test('FR-15/16: a click sends one sign-click event and navigates', async ({ page }, info) => {
+      test.skip(info.project.name === 'no-js', 'needs JS');
+      await page.addInitScript(() => ((window as any).goatcounter = { allow_local: true }));
+      await stubAtzuma(page);
+      const events: string[] = [];
+      await page.route(COUNT, (r) => {
+        const url = new URL(r.request().url());
+        if (url.searchParams.get('e') === 'true') events.push(url.searchParams.get('p')!);
+        return r.fulfill({ status: 200, body: '' });
+      });
+      await page.goto(path);
+      await page.waitForFunction(() => typeof (window as any).goatcounter?.count === 'function');
+      await page.locator('a[data-sign="hero"]').click();
+      await page.waitForURL(PETITION_URL);
+      await expect.poll(() => events).toEqual([`sign-click/hero/${lang}`]);
+    });
+
+    for (const mode of ['hangs', 'is blocked', 'script is blocked'] as const) {
+      test(`FR-16: navigation happens when analytics ${mode}`, async ({ page }, info) => {
+        test.skip(info.project.name === 'no-js', 'needs JS');
+        await page.addInitScript(() => ((window as any).goatcounter = { allow_local: true }));
+        await stubAtzuma(page);
+        if (mode === 'hangs') await page.route(COUNT, () => {}); // never answers
+        if (mode === 'is blocked') await page.route(COUNT, (r) => r.abort());
+        if (mode === 'script is blocked') await page.route(/gc\.zgo\.at/, (r) => r.abort());
+        await page.goto(path);
+        if (mode !== 'script is blocked') {
+          await page.waitForFunction(() => typeof (window as any).goatcounter?.count === 'function');
+        }
+        await page.locator('a[data-sign="final"]').click();
+        await page.waitForURL(PETITION_URL, { timeout: 3000 });
+      });
+    }
+
+    for (const position of INLINE) {
+      test(`every inline Sign link navigates: ${position}`, async ({ page }) => {
+        await stubAtzuma(page);
+        await page.goto(path);
+        await page.locator(`a[data-sign="${position}"]`).click();
+        await page.waitForURL(PETITION_URL);
+      });
+    }
+  });
+}
