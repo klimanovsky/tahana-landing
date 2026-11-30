@@ -110,6 +110,7 @@ export const he = {
     group: 'TODO',
     contact: 'יצירת קשר',
     sourcesTitle: 'מקורות',
+    sourceRef: 'מקור {n}',
     photosTitle: 'צילומים',
     accessed: 'נבדק ב־{date}',
   },

@@ -1,0 +1,18 @@
+---
+import { PETITION_URL } from '../config';
+import { dictFor, type Lang } from '../i18n';
+import SignButton from './SignButton.astro';
+
+interface Props {
+  lang: Lang;
+}
+const t = dictFor(Astro.props.lang);
+---
+
+<section id="sign" aria-label={t.sign.label} class="border-y-2 border-ink">
+  <div class="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 py-10 md:flex-row md:items-center md:gap-8">
+    <SignButton position="petition" label={t.sign.label} />
+    <p>{t.sign.note}</p>
+    <a href={PETITION_URL} class="underline underline-offset-4 md:ms-auto">{t.sign.fullText}</a>
+  </div>
+</section>

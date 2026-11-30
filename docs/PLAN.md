@@ -88,8 +88,15 @@ CI in stage 9.
       Each fact and timeline entry refers to source ids.
 - [x] A date-formatting helper that turns config dates into he/en phrases
       ("16 December 2026", "end of December 2026", "first half of 2027").
-- [ ] Pages render the copy as plain semantic HTML (sections, `h2`s, lists),
-      with no styling yet. Sources are listed in the footer.
+- [x] Layout of blocks 1, 2, 3, 4, 7 and 8 with photo placeholders in their
+      final proportions (moved here from stage 3): design tokens in Tailwind
+      `@theme` (cream, ink, accent `TODO`), system fonts for now; components
+      `Header` (language switch עב / EN), `Hero`, `PetitionBrief`, `SignBlock`,
+      `Timeline` (static), `FinalSign`, `Footer`; Sign buttons are plain `<a>`
+      to the config URL. Mobile-first from 360 px, logical properties only,
+      `<bdi>` around mixed-direction fragments. Sources are listed in the
+      footer, and facts and timeline entries link to them.
+- [x] Screenshots of he and en at 360, 375 and 1440 px for your review.
 
 **Tests first**
 - [x] Vitest: he and en have identical keys and no empty strings.
@@ -101,6 +108,14 @@ CI in stage 9.
 - [x] Vitest: no copy string contains a hard-coded upcoming date or the
       petition URL (they must come from config).
 - [x] `test:launch` script: fails on any `TODO` (not yet in CI).
+- [x] Playwright: blocks 1, 2, 3, 4, 7 and 8 are on both pages, in SPEC §4
+      order.
+- [x] Playwright: a page shows no text in the other language (no string from
+      the other dictionary; on `/en/` no Hebrew letters outside `lang="he"`).
+- [x] Playwright: exactly 3 inline Sign links per page, each with the exact
+      config URL and no `target`; the footer links every source.
+- [x] Moved from stage 3: the contrast and logical-properties Vitest guards;
+      Playwright FR-3, FR-7, landmarks and focus ring (see stage 3).
 
 **Done when**
 - [ ] Both pages show the full MVP copy in the right order; CI is green.
@@ -112,28 +127,27 @@ CI in stage 9.
 ## Stage 3. MVP layout
 
 **What we do**
-- [ ] Design tokens in Tailwind `@theme`: cream `#F1EADA`, ink `#101010`,
-      accent (`TODO` until you choose), hairline grid rules.
+- [ ] Design tokens in Tailwind `@theme` (moved to stage 2): cream `#F1EADA`,
+      ink `#101010`; here: the chosen accent and hairline grid rules.
 - [ ] Show you 2–3 font pairs (a condensed heavy display face with Hebrew and
       Latin, plus a calm grotesque) and 2–3 accent colours as screenshots; you
       pick. Self-host the fonts (Astro Fonts API or Fontsource), subset to
       Hebrew and Latin, `font-display: swap`, preload the display face.
-- [ ] Components: `Header` (language switch עב / EN), `Hero` (a neutral
-      placeholder in place of the photo), `PetitionBrief`, `SignBlock`,
-      `Timeline` (static), `FinalSign`, `Footer`. Sign buttons are plain `<a>`.
-- [ ] Mobile-first layout from 360 px, logical properties only, `<bdi>` around
-      mixed-direction fragments.
+- [ ] Components and mobile-first layout: moved to stage 2. Here: restyle them
+      with the chosen fonts and accent.
 
 **Tests first**
-- [ ] Vitest: contrast ≥ 4.5:1 for text on background and for the button
+The tests below were written in stage 2 and must stay green with the new
+fonts and accent:
+- [x] Vitest: contrast ≥ 4.5:1 for text on background and for the button
       label on the accent.
-- [ ] Vitest: a guard that fails on `ml-`/`mr-`/`pl-`/`pr-`, `left-`/`right-`,
+- [x] Vitest: a guard that fails on `ml-`/`mr-`/`pl-`/`pr-`, `left-`/`right-`,
       `text-left`/`text-right` or physical `left`/`right` CSS in `src/`.
-- [ ] Playwright FR-3: the hero Sign button is fully inside the first screen
+- [x] Playwright FR-3: the hero Sign button is fully inside the first screen
       at 360×640, in both languages.
-- [ ] Playwright FR-7: the language switch links to the same page in the other
+- [x] Playwright FR-7: the language switch links to the same page in the other
       language (base path included).
-- [ ] Playwright: `header`, `main` and `footer` landmarks; one `h1`; no
+- [x] Playwright: `header`, `main` and `footer` landmarks; one `h1`; no
       overflow at 360 px; every link and button has a visible focus ring.
 
 **Done when**
@@ -166,8 +180,8 @@ CI in stage 9.
 
 **Tests first**
 - [ ] Vitest: the event-path helper for every position and language.
-- [ ] Playwright FR-1: exactly 3 inline Sign links per page, each with the
-      exact config URL and no `target`.
+- [x] Playwright FR-1: exactly 3 inline Sign links per page, each with the
+      exact config URL and no `target` (written in stage 2).
 - [ ] Playwright FR-4: opened with `?utm_source=x`, the links still have no
       query string.
 - [ ] Playwright FR-2: the sticky bar is hidden at the top, visible between

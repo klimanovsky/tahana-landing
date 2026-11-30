@@ -7,3 +7,9 @@ export function fill(template: string, vars: Record<string, string>): string {
 }
 
 export const wordCount = (s: string): number => s.split(/\s+/).filter(Boolean).length;
+
+/** Every leaf string of a nested dictionary, with its dotted path. */
+export function leaves(node: unknown, path = ''): [string, string][] {
+  if (typeof node === 'string') return [[path, node]];
+  return Object.entries(node as object).flatMap(([k, v]) => leaves(v, path ? `${path}.${k}` : k));
+}

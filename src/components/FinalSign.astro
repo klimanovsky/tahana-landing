@@ -1,0 +1,18 @@
+---
+import { dictFor, type Lang } from '../i18n';
+import SignButton from './SignButton.astro';
+
+interface Props {
+  lang: Lang;
+}
+const t = dictFor(Astro.props.lang);
+---
+
+<section id="final" aria-labelledby="final-title" class="bg-placeholder px-4 py-20 text-center md:py-28">
+  <h2 id="final-title" class="mx-auto max-w-4xl text-4xl leading-none font-black text-balance md:text-7xl">
+    {t.final.slogan}
+  </h2>
+  <p class="mt-5 text-xl md:text-2xl">{t.final.tagline}</p>
+  <div class="mt-8"><SignButton position="final" label={t.sign.label} /></div>
+  <p class="mt-5 text-muted">{t.final.share}</p>
+</section>

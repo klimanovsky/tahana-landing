@@ -1,0 +1,19 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { dictFor, otherLang, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const other = otherLang(Astro.props.lang);
+const { lang: label } = dictFor(other);
+---
+
+<a
+  href={getRelativeLocaleUrl(other)}
+  hreflang={other}
+  lang={other}
+  class="inline-flex min-h-11 min-w-11 items-center justify-center border border-ink px-3 text-sm font-bold hover:bg-ink hover:text-cream"
+>
+  <span aria-hidden="true">{label.short}</span><span class="sr-only">{label.name}</span>
+</a>

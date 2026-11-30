@@ -4,16 +4,10 @@ import { demands, facts, timeline } from '../../src/data/content';
 import { sources } from '../../src/data/sources';
 import { languages, type Lang } from '../../src/i18n';
 import { formatEventDate } from '../../src/lib/dates';
-import { fill, wordCount } from '../../src/lib/text';
+import { fill, leaves, wordCount } from '../../src/lib/text';
 
 const langs = Object.keys(languages) as Lang[];
 const dict = (lang: Lang) => languages[lang].dict;
-
-/** Every leaf string with its dotted path. */
-function leaves(node: unknown, path = ''): [string, string][] {
-  if (typeof node === 'string') return [[path, node]];
-  return Object.entries(node as object).flatMap(([k, v]) => leaves(v, path ? `${path}.${k}` : k));
-}
 
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 

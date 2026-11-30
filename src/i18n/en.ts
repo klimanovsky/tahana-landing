@@ -108,6 +108,7 @@ export const en = {
     group: 'TODO',
     contact: 'Contact',
     sourcesTitle: 'Sources',
+    sourceRef: 'Source {n}',
     photosTitle: 'Photos',
     accessed: 'accessed {date}',
   },

@@ -1,0 +1,27 @@
+---
+import { dictFor, type Lang } from '../i18n';
+import { sources, type SourceId } from '../data/sources';
+import { fill } from '../lib/text';
+
+/** Numbered citations that jump to the source list in the footer. */
+interface Props {
+  ids: readonly SourceId[];
+  lang: Lang;
+}
+const { ids, lang } = Astro.props;
+const t = dictFor(lang);
+const order = Object.keys(sources);
+---
+
+{
+  ids.map((id) => {
+    const n = String(order.indexOf(id) + 1);
+    return (
+      <sup class="ms-0.5">
+        <a href={`#src-${id}`} aria-label={fill(t.footer.sourceRef, { n })} class="text-muted hover:underline">
+          [{n}]
+        </a>
+      </sup>
+    );
+  })
+}
