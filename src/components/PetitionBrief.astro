@@ -2,7 +2,7 @@
 import { demands, facts } from '../data/content';
 import { dictFor, type Lang } from '../i18n';
 import { splitAround } from '../lib/text';
-import Placeholder from './Placeholder.astro';
+import Photo from './Photo.astro';
 import SourceRefs from './SourceRefs.astro';
 
 interface Props {
@@ -18,7 +18,13 @@ const highlight = (text: string) => splitAround(text, '16,000');
   <h2 id="petition-title" class="text-4xl font-display md:text-6xl">{t.brief.title}</h2>
   <div class="mt-6 grid items-start gap-8 md:grid-cols-2">
     <p class="text-lg md:text-xl">{t.brief.lead}</p>
-    <Placeholder class="aspect-[3/2] w-full" />
+    <Photo
+      id="atrium-ramps"
+      lang={lang}
+      widths={[480, 720, 960, 1200]}
+      sizes="(min-width: 72rem) 36rem, (min-width: 48rem) 50vw, 100vw"
+      class="aspect-[3/2] w-full object-cover"
+    />
   </div>
 
   <ul class="mt-12 grid gap-8 md:grid-cols-3">

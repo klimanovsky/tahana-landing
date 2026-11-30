@@ -113,6 +113,15 @@ export const he = {
     sourceRef: 'מקור {n}',
     photosTitle: 'צילומים',
     accessed: 'נבדק ב־{date}',
+    via: 'דרך {site}',
+  },
+
+  /** Alt texts, keyed by id in src/data/images.ts. */
+  photos: {
+    'station-aerial':
+      'התחנה המרכזית החדשה ממבט אווירי: גגות מקושתים ארוכים מעל רציפי האוטובוסים, אוטובוסים על הרמפות ובתים נמוכים של דרום תל אביב מסביב.',
+    'atrium-ramps':
+      'בתוך התחנה: מרפסות בטון מעוגלות, מדרגות נעות וגרמי מדרגות שעולים באטריום רב־קומתי מעל החנויות.',
   },
 
   /** Source labels, keyed by id in src/data/sources.ts. */
