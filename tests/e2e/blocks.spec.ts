@@ -30,6 +30,26 @@ for (const { path, lang } of pages) {
       await expect(page.locator('body > footer')).toContainText(t.footer.sourcesTitle);
     });
 
+    test('demands run down the columns: 1-2-3, then 4-5', async ({ page }, { project }) => {
+      const boxes = await page
+        .locator('#petition ol > li')
+        .evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map(({ x, y }) => ({ x, y })));
+      expect(boxes).toHaveLength(5);
+      // DOM order is petition order on every viewport.
+      if (project.name !== 'desktop') {
+        for (let i = 1; i < boxes.length; i++) expect(boxes[i].y).toBeGreaterThan(boxes[i - 1].y);
+        return;
+      }
+      const [a, b, c, d, e] = boxes;
+      for (const p of [b, c]) expect(p.x).toBeCloseTo(a.x, 0);
+      expect(e.x).toBeCloseTo(d.x, 0);
+      expect(d.x).not.toBeCloseTo(a.x, 0);
+      expect(a.y).toBeLessThan(b.y);
+      expect(b.y).toBeLessThan(c.y);
+      expect(d.y).toBeCloseTo(a.y, 0);
+      expect(d.y).toBeLessThan(e.y);
+    });
+
     test('has header, main and footer landmarks', async ({ page }) => {
       for (const sel of ['body > header', 'body > main', 'body > footer']) await expect(page.locator(sel)).toHaveCount(1);
     });
