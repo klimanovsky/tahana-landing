@@ -1,7 +1,8 @@
 ---
 import { CONTACT_EMAIL } from '../config';
 import { photos, type PhotoId } from '../data/images';
-import { sources, type SourceId } from '../data/sources';
+import { sourceOrder } from '../data/content';
+import { sources } from '../data/sources';
 import { dictFor, type Lang } from '../i18n';
 import { formatEventDate } from '../lib/dates';
 import { fill, splitAround } from '../lib/text';
@@ -12,7 +13,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = dictFor(lang);
-const list = Object.entries(sources) as [SourceId, (typeof sources)[SourceId]][];
+const list = sourceOrder.map((id) => [id, sources[id]] as const);
 const credits = Object.entries(photos) as [PhotoId, (typeof photos)[PhotoId]][];
 ---
 

@@ -105,6 +105,27 @@ for (const { path, lang } of pages) {
       await expect(page.locator('#timeline a[href^="#src-"]').first()).toBeAttached();
     });
 
+    test('citations are numbered in reading order, ascending within each group', async ({ page }) => {
+      const groups = await page
+        .locator('#petition li p, #timeline li')
+        .evaluateAll((els) =>
+          els
+            .map((el) => [...el.querySelectorAll('a[href^="#src-"]')].map((a) => Number(a.textContent!.replace(/\D/g, ''))))
+            .filter((g) => g.length),
+        );
+      let max = 0;
+      for (const g of groups) {
+        expect(g).toEqual([...g].sort((a, b) => a - b));
+        for (const n of g) {
+          expect(n).toBeLessThanOrEqual(max + 1);
+          max = Math.max(max, n);
+        }
+      }
+      const footerIds = await page.locator('body > footer li[id^="src-"]').evaluateAll((els) => els.map((e) => `#${e.id}`));
+      const first = await page.locator('#petition a[href^="#src-"]').first().getAttribute('href');
+      expect(footerIds[0]).toBe(first);
+    });
+
     test('FR-3: the hero Sign button is inside the first screen at 360×640', async ({ page }) => {
       await page.setViewportSize({ width: 360, height: 640 });
       await page.reload();
