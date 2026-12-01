@@ -6,7 +6,7 @@ export const en = {
     title: 'Tel Aviv New Central Bus Station: petition',
     description:
       'Keep Tel Aviv\'s New Central Bus Station, Ram Karmi\'s megastructure, and turn it into a place for culture. Sign before the public briefing {meeting}.',
-    ogImageAlt: 'An aerial photo of the New Central Bus Station with the slogan: Buses out. Building stays.',
+    ogImageAlt: 'An aerial photo of the New Central Bus Station with the slogan: {slogan}',
     // On the OG card itself (CC BY-SA attribution).
     ogCredit: 'Photo: {author}, {licence}',
   },

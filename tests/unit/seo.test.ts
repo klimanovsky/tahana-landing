@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { milestones } from '../../src/config';
+import { dictFor } from '../../src/i18n';
 import { formatEventDate } from '../../src/lib/dates';
-import { metaDescription, pageUrls } from '../../src/lib/seo';
+import { metaDescription, ogImageAlt, pageUrls } from '../../src/lib/seo';
 
 const SITE = 'https://klimanovsky.github.io';
 
@@ -36,6 +37,16 @@ describe('metaDescription (FR-14)', () => {
       expect(d).not.toMatch(/\{\w+\}/);
       // Search results cut longer descriptions, and the date is at the end.
       expect(d.length).toBeLessThanOrEqual(160);
+    });
+  }
+});
+
+describe('ogImageAlt (FR-14)', () => {
+  for (const lang of ['he', 'en'] as const) {
+    it(`${lang}: quotes the hero slogan from the dictionary`, () => {
+      const alt = ogImageAlt(lang);
+      expect(alt).toContain(dictFor(lang).hero.slogan);
+      expect(alt).not.toMatch(/\{\w+\}/);
     });
   }
 });
