@@ -81,27 +81,31 @@ const entries = timeline.map((e) => {
     let queued = false;
     const update = () => {
       queued = false;
+      // All layout reads first, then the writes: no forced style recalc per frame.
       const mid = innerHeight / 2;
       const r = fill.parentElement!.getBoundingClientRect();
+      let next: Element | undefined;
+      if (r.bottom > 0 && r.top < innerHeight) {
+        let best = Infinity;
+        for (const e of entries) {
+          const b = e.getBoundingClientRect();
+          const d = Math.abs(b.top + b.height / 2 - mid);
+          if (d < best) [best, next] = [d, e];
+        }
+      }
       fill.style.setProperty('--fill', String(Math.min(Math.max((mid - r.top) / r.height, 0), 1)));
-      const dist = (e: Element) => {
-        const b = e.getBoundingClientRect();
-        return Math.abs(b.top + b.height / 2 - mid);
-      };
-      const next = r.bottom > 0 && r.top < innerHeight ? entries.reduce((a, b) => (dist(b) < dist(a) ? b : a)) : undefined;
       if (next === active) return;
       active?.removeAttribute('data-active');
       next?.setAttribute('data-active', '');
       active = next;
     };
-    addEventListener(
-      'scroll',
-      () => {
-        if (!queued) requestAnimationFrame(update);
-        queued = true;
-      },
-      { passive: true },
-    );
+    const schedule = () => {
+      if (!queued) requestAnimationFrame(update);
+      queued = true;
+    };
+    // Resize too: rotation, a viewport change or a late font swap moves the centre without a scroll.
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', schedule, { passive: true });
     update();
   }
 </script>

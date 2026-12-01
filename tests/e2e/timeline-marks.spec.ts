@@ -65,6 +65,21 @@ for (const { path, lang } of pages) {
       await expect.poll(() => fillHeight(page)).toBeGreaterThan(early);
     });
 
+    test('FR-12: a resize without scrolling re-picks the active entry and the fill', async ({ page }, info) => {
+      // On desktop the hero photo is capped at 62vh, so a resize moves the timeline as well as the centre.
+      test.skip(info.project.name !== 'mobile', 'needs JS, motion and a vh-independent layout');
+      const entries = page.locator(ENTRIES);
+      await centre(entries.nth(1));
+      await expect.poll(() => activeIndexes(page)).toEqual([1]);
+      const before = await fillHeight(page);
+      // Grow the viewport so its new centre falls on entry 2; scrollY stays the same.
+      const next = (await entries.nth(2).boundingBox())!;
+      const { width } = page.viewportSize()!;
+      await page.setViewportSize({ width, height: Math.round(2 * (next.y + next.height / 2)) });
+      await expect.poll(() => activeIndexes(page)).toEqual([2]);
+      await expect.poll(() => fillHeight(page)).toBeGreaterThan(before);
+    });
+
     test('FR-12: the line is on the inline-start side', async ({ page }) => {
       const list = page.locator(LIST);
       const border = await list.evaluate((e) => {

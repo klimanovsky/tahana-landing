@@ -39,14 +39,15 @@ const highlight = (text: string) => splitAround(text, '16,000');
               return mark ? (
                 <>
                   {before}
-                  {/* No whitespace inside <mark>: it would show up in the text. */}
+                  {/* No whitespace inside <mark>: it would show up in the text.
+                      Explicit size: engines differ on stretching an abs-pos replaced <svg> between insets. */}
                   <mark>{mark}<svg
                       data-mark="circle"
                       aria-hidden="true"
                       viewBox="0 0 120 50"
                       preserveAspectRatio="none"
                       stroke-width="3"
-                      class="absolute -inset-x-[0.35em] -inset-y-[0.4em]"
+                      class="absolute -start-[0.35em] -top-[0.4em] h-[calc(100%+0.8em)] w-[calc(100%+0.7em)]"
                     ><path
                         pathLength="1"
                         d="M20 11 C 42 2, 98 2, 113 17 C 123 31, 97 46, 58 47 C 22 48, 2 38, 5 24 C 8 13, 30 6, 64 5"
