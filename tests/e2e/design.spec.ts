@@ -53,11 +53,11 @@ for (const { path, lang } of pages) {
       }
     });
 
-    test('"16,000" is highlighted with the accent', async ({ page }) => {
+    test('"16,000" is circled with the accent', async ({ page }) => {
       const mark = page.locator('#petition mark');
       await expect(mark).toHaveText('16,000');
-      const shadow = await mark.evaluate((el) => getComputedStyle(el).boxShadow);
-      expect(shadow).toContain(ACCENT);
+      const stroke = await mark.locator('[data-mark="circle"]').evaluate((el) => getComputedStyle(el).stroke);
+      expect(stroke).toBe(ACCENT);
     });
 
     test('upcoming timeline entries have accent markers, past ones ink', async ({ page }) => {

@@ -277,24 +277,27 @@ fonts and accent:
 ## Stage 7. Effects: timeline and hand-drawn marks
 
 **What we do**
-- [ ] FR-12: a vertical line on the inline-start side fills as you scroll;
+- [x] FR-12: a vertical line on the inline-start side fills as you scroll;
       the entry nearest the centre of the screen is highlighted. Mirrored
       automatically in RTL through logical properties.
-- [ ] Hand-drawn marks as inline SVG: an arrow towards the hero Sign button
+- [x] Hand-drawn marks as inline SVG: an arrow towards the hero Sign button
       and a circle around "16,000". They "draw" themselves once
-      (`stroke-dashoffset`) and are mirrored in RTL.
+      (`stroke-dashoffset`) and are mirrored in RTL. The circle replaces the
+      «16,000» highlighter; the active timeline date gets the highlighter
+      instead. Both marks are drawn from the start under reduced motion and
+      without JS; the timeline script does not run under reduced motion.
 
 **Tests first**
-- [ ] Playwright: scrolling entry N to the centre marks it active (and only
+- [x] Playwright: scrolling entry N to the centre marks it active (and only
       it); the line's fill grows as you scroll down.
-- [ ] Playwright: the line is on the right side on `/` and on the left on
+- [x] Playwright: the line is on the right side on `/` and on the left on
       `/en/`; the arrow points at the hero button in both languages (bounding
       boxes).
-- [ ] Playwright, reduced motion: the marks are drawn, the timeline is static
+- [x] Playwright, reduced motion: the marks are drawn, the timeline is static
       and fully readable.
 
 **Done when**
-- [ ] Both effects work in both directions; CI is green.
+- [x] Both effects work in both directions; CI is green.
 
 **You check by eye**
 - [ ] The timeline on a phone and on desktop, in he and en; the marks look
