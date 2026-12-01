@@ -65,6 +65,11 @@ describe('content structure and sources', () => {
     }
   });
 
+  it('every source is cited at least once', () => {
+    const cited = new Set([...facts, ...timeline].flatMap((item) => item.sources));
+    expect(sourceIds.filter((id) => !cited.has(id as never))).toEqual([]);
+  });
+
   it('every source has an https URL and a label in each language', () => {
     for (const [id, s] of Object.entries(sources)) {
       expect(new URL(s.url).protocol, id).toBe('https:');

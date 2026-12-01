@@ -44,7 +44,7 @@ Status: draft v1, 2026-11-29. Launch target: **6 December 2026**.
 | 5 | Then / now gallery | Archival and current photos in pairs | After launch |
 | 6 | The future | Reuse ideas (student proposals), precedents (Preston, Mäusebunker, the Tel Aviv fish-market building), one video with the "focus" effect | After launch |
 | 7 | **Sign** (3rd) | Closing slogan and button | MVP |
-| 8 | Footer | Initiative group name and contact email, photo credits (CC attribution), sources, language switch | MVP |
+| 8 | Footer | Photo credits (CC attribution), sources, language switch | MVP |
 
 ## 5. Content rules
 - **Petition text:** ultra-short on the page (block 2). The full text lives on
@@ -120,6 +120,8 @@ every effect is off and the content is shown in its final state.
   is the alternative). No consent banner. It tracks page views, referrers, UTM
   campaigns, and a `sign-click` event labelled with the button's position
   (`hero`, `petition`, `final`, `sticky`) and the language.
+  At launch analytics is off: no GoatCounter site exists yet, so no script
+  is rendered until `GOATCOUNTER_CODE` is set in `src/config.ts`.
 - FR-16. Analytics must never delay or block navigation to atzuma.
 
 ## 7. Non-functional requirements
@@ -165,6 +167,7 @@ every effect is off and the content is shown in its final state.
    previews show the right image and text per language in WhatsApp and
    Facebook.
 7. Analytics records page views and `sign-click` events with their position.
+   Deferred at launch (2026-12-01) until the GoatCounter site code exists.
 8. Lighthouse mobile: performance ≥ 90 and SEO ≥ 95. No horizontal overflow at
    360 px.
 9. The CI pipeline runs Vitest, Playwright and Lighthouse, and deploys only when
@@ -188,11 +191,13 @@ video focus effect).
 - What happens to the site after the petition closes (not considered for now).
 
 ## 10. Open questions
-1. The initiative group's name and contact email for the footer.
-2. The final slogan and hero ask in Hebrew and English.
-3. `petition-en.pdf` has the "A shelter for 16,000 people" paragraph twice, in
-   two versions. Which one is canonical (and does the Hebrew PDF have the same
-   duplication)?
+1. ~~The initiative group's name and contact email for the footer.~~ Decided
+   2026-12-01: neither; the footer has no group name and no contact link.
+2. ~~The final slogan and hero ask in Hebrew and English.~~ Decided
+   2026-12-01: the current copy in `src/i18n/` is final.
+3. ~~`petition-en.pdf` has the "A shelter for 16,000 people" paragraph twice,
+   in two versions. Which one is canonical?~~ Decided 2026-12-01: the current
+   `facts.shelter` text on the site is canonical.
 4. ~~The accent colour and the font pair.~~ Decided 2026-11-30: Noto Sans
    Hebrew (ExtraCondensed Black + regular) and signal orange `#FF5A1F` (see §3).
 5. Archival photos: sources and licences. Whether the user's own photos and

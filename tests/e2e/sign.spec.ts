@@ -1,11 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
-import { PETITION_URL } from '../../src/config';
+import { GOATCOUNTER_CODE, PETITION_URL } from '../../src/config';
 import { languages } from '../../src/i18n';
 import { pages } from './helpers';
 
 const ATZUMA = `${new URL(PETITION_URL).origin}/**`;
 const COUNT = /goatcounter\.com\/count/;
 const INLINE = ['hero', 'petition', 'final'] as const;
+const ANALYTICS_OFF = 'analytics is off until GOATCOUNTER_CODE is set';
 
 /** Atzuma is stubbed so a click lands on a local page instead of the real form. */
 const stubAtzuma = (page: Page) =>
@@ -90,7 +91,20 @@ for (const { path, lang } of pages) {
       await expect(hint).toBeVisible();
     });
 
+    test('FR-15: without a site code no analytics is loaded or called', async ({ page }) => {
+      test.skip(!!GOATCOUNTER_CODE, 'analytics is on');
+      const calls: string[] = [];
+      page.on('request', (r) => {
+        if (/gc\.zgo\.at|goatcounter\.com/.test(r.url())) calls.push(r.url());
+      });
+      await page.goto(path);
+      await expect(page.locator('script[data-goatcounter]')).toHaveCount(0);
+      await page.locator('a[data-sign]').first().scrollIntoViewIfNeeded();
+      expect(calls).toEqual([]);
+    });
+
     test('FR-15/16: a click sends one sign-click event and navigates', async ({ page }, info) => {
+      test.skip(!GOATCOUNTER_CODE, ANALYTICS_OFF);
       test.skip(info.project.name === 'no-js', 'needs JS');
       await page.addInitScript(() => ((window as any).goatcounter = { allow_local: true }));
       await stubAtzuma(page);
@@ -109,6 +123,7 @@ for (const { path, lang } of pages) {
 
     for (const mode of ['hangs', 'is blocked', 'script is blocked'] as const) {
       test(`FR-16: navigation happens when analytics ${mode}`, async ({ page }, info) => {
+        test.skip(!GOATCOUNTER_CODE, ANALYTICS_OFF);
         test.skip(info.project.name === 'no-js', 'needs JS');
         await page.addInitScript(() => ((window as any).goatcounter = { allow_local: true }));
         await stubAtzuma(page);

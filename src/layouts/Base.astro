@@ -5,6 +5,7 @@ import Header from '../components/Header.astro';
 import Reveal from '../components/Reveal.astro';
 import StickySign from '../components/StickySign.astro';
 import { languages, otherLang, type Lang } from '../i18n';
+import { GOATCOUNTER_CODE } from '../config';
 import { absoluteUrl, metaDescription, ogImageAlt, pageUrls } from '../lib/seo';
 import '@fontsource-variable/noto-sans-hebrew/wdth.css';
 import hebrewFont from '@fontsource-variable/noto-sans-hebrew/files/noto-sans-hebrew-hebrew-wdth-normal.woff2?url';
@@ -47,7 +48,7 @@ const ogImage = absoluteUrl(Astro.site!, base, `og/${lang}.jpg`);
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:locale:alternate" content={languages[otherLang(lang)].ogLocale} />
     <meta name="twitter:card" content="summary_large_image" />
-    <Analytics />
+    {GOATCOUNTER_CODE && <Analytics code={GOATCOUNTER_CODE} />}
   </head>
   <body class="min-h-dvh bg-cream pb-16 text-ink antialiased md:pb-0">
     <Header lang={lang} />

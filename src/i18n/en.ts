@@ -108,12 +108,10 @@ export const en = {
 
   // Block 8
   footer: {
-    group: 'TODO',
-    contact: 'Contact',
     sourcesTitle: 'Sources',
     sourceRef: 'Source {n}',
     photosTitle: 'Photos',
-    accessed: 'accessed {date}',
+    accessed: 'All sources accessed {date}.',
     via: 'via {site}',
   },
 
@@ -127,7 +125,6 @@ export const en = {
 
   /** Source labels, keyed by id in src/data/sources.ts. */
   sources: {
-    petition: 'Full text of the petition (in Hebrew)',
     'city-policy': 'Tel Aviv-Yafo Municipality: policy document for the Central Bus Station (in Hebrew)',
     'calcalist-2020': 'Calcalist: Tel Aviv’s Central Bus Station, Chronicles of a White Elephant',
     'calcalist-2019': 'Calcalist: the station’s artists (in Hebrew)',

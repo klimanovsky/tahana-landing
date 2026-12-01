@@ -25,6 +25,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Unit tests
         run: pnpm test
+      - name: Launch check (no TODO left in src)
+        run: pnpm test:launch
       - name: Build
         run: pnpm build
       - name: Install Playwright browser
