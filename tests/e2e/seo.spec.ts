@@ -6,6 +6,7 @@ import { pages } from './helpers';
 const SITE = 'https://tahana-tarbutit-hadasha.github.io/';
 const absolute = { he: SITE, en: `${SITE}en/` };
 const locale = { he: 'he_IL', en: 'en_US' };
+const title = { he: 'התחנה התרבותית החדשה', en: 'The New Cultural Station' };
 
 for (const { path, lang } of pages) {
   test.describe(`SEO /${path === './' ? '' : path} (${lang})`, () => {
@@ -15,6 +16,19 @@ for (const { path, lang } of pages) {
 
     const meta = (page: import('@playwright/test').Page, key: string) =>
       page.locator(`meta[property="${key}"], meta[name="${key}"]`);
+
+    test('the page title is the project name', async ({ page }) => {
+      await expect(page).toHaveTitle(title[lang]);
+    });
+
+    test('the favicon is an SVG that is served', async ({ page, request }) => {
+      const icon = page.locator('link[rel="icon"]');
+      await expect(icon).toHaveCount(1);
+      await expect(icon).toHaveAttribute('type', 'image/svg+xml');
+      const res = await request.get(new URL((await icon.getAttribute('href'))!, page.url()).pathname);
+      expect(res.status()).toBe(200);
+      expect(res.headers()['content-type']).toContain('image/svg+xml');
+    });
 
     test('FR-8: exactly one canonical with the absolute URL', async ({ page }) => {
       const canonical = page.locator('link[rel="canonical"]');
