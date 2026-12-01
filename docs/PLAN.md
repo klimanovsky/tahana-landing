@@ -335,8 +335,10 @@ fonts and accent:
       (in Playwright, against the preview).
 
 **Done when**
-- [ ] Lighthouse SEO ≥ 95 and all tests are green on the deployed site
-      (green locally and in PR CI; the live check follows the deploy).
+- [x] Lighthouse SEO ≥ 95 and all tests are green on the deployed site
+      (checked on 2026-12-01 after the deploy: Playwright, all four projects,
+      and Lighthouse CI against the live URLs; SEO 1.00 and performance 0.99
+      on both pages).
 
 **You check by eye**
 - [ ] Paste both URLs into WhatsApp, the Facebook Sharing Debugger, X and
