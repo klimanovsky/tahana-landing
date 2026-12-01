@@ -3,10 +3,9 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// GitHub Pages project site. For a custom domain, change `site` and drop `base`.
+// GitHub Pages organisation site, served from the root. For a custom domain, change `site`.
 export default defineConfig({
-  site: 'https://klimanovsky.github.io',
-  base: '/tahana-landing',
+  site: 'https://tahana-tarbutit-hadasha.github.io',
   trailingSlash: 'always',
   i18n: {
     locales: ['he', 'en'],

@@ -4,25 +4,25 @@ import { dictFor } from '../../src/i18n';
 import { formatEventDate } from '../../src/lib/dates';
 import { metaDescription, ogImageAlt, pageUrls } from '../../src/lib/seo';
 
-const SITE = 'https://klimanovsky.github.io';
+const SITE = 'https://tahana-tarbutit-hadasha.github.io';
 
 describe('pageUrls (FR-8)', () => {
-  it('builds the canonical URL per language with the base path', () => {
-    expect(pageUrls(SITE, '/tahana-landing/', 'he').canonical).toBe(`${SITE}/tahana-landing/`);
-    expect(pageUrls(SITE, '/tahana-landing/', 'en').canonical).toBe(`${SITE}/tahana-landing/en/`);
+  it('builds the absolute canonical URL per language', () => {
+    expect(pageUrls(SITE, '/', 'he').canonical).toBe(`${SITE}/`);
+    expect(pageUrls(SITE, '/', 'en').canonical).toBe(`${SITE}/en/`);
   });
 
   it('lists he, en and x-default (Hebrew) as alternates', () => {
-    expect(pageUrls(SITE, '/tahana-landing/', 'en').alternates).toEqual([
-      { hreflang: 'he', href: `${SITE}/tahana-landing/` },
-      { hreflang: 'en', href: `${SITE}/tahana-landing/en/` },
-      { hreflang: 'x-default', href: `${SITE}/tahana-landing/` },
+    expect(pageUrls(SITE, '/', 'en').alternates).toEqual([
+      { hreflang: 'he', href: `${SITE}/` },
+      { hreflang: 'en', href: `${SITE}/en/` },
+      { hreflang: 'x-default', href: `${SITE}/` },
     ]);
   });
 
   it('accepts a base with or without slashes, and the root base', () => {
-    for (const base of ['/tahana-landing', 'tahana-landing/', '/tahana-landing/']) {
-      expect(pageUrls(`${SITE}/`, base, 'en').canonical).toBe(`${SITE}/tahana-landing/en/`);
+    for (const base of ['/sub', 'sub/', '/sub/']) {
+      expect(pageUrls(`${SITE}/`, base, 'en').canonical).toBe(`${SITE}/sub/en/`);
     }
     expect(pageUrls(SITE, '/', 'he').canonical).toBe(`${SITE}/`);
     expect(pageUrls(new URL(SITE), '/', 'en').canonical).toBe(`${SITE}/en/`);

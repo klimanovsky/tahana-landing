@@ -6,7 +6,7 @@ import { mkdirSync } from 'node:fs';
 import { chromium } from '@playwright/test';
 
 const PORT = 4322;
-const base = `http://localhost:${PORT}/tahana-landing/`;
+const base = `http://localhost:${PORT}/`;
 const server = spawn('pnpm', ['exec', 'astro', 'preview', '--port', String(PORT)], { stdio: 'ignore' });
 
 try {

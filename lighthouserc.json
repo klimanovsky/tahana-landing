@@ -4,8 +4,8 @@
       "startServerCommand": "pnpm preview",
       "startServerReadyPattern": "localhost:4321",
       "url": [
-        "http://localhost:4321/tahana-landing/",
-        "http://localhost:4321/tahana-landing/en/"
+        "http://localhost:4321/",
+        "http://localhost:4321/en/"
       ],
       "numberOfRuns": 3
     },

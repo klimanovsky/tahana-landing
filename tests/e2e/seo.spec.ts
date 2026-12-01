@@ -3,7 +3,7 @@ import { milestones } from '../../src/config';
 import { formatEventDate } from '../../src/lib/dates';
 import { pages } from './helpers';
 
-const SITE = 'https://klimanovsky.github.io/tahana-landing/';
+const SITE = 'https://tahana-tarbutit-hadasha.github.io/';
 const absolute = { he: SITE, en: `${SITE}en/` };
 const locale = { he: 'he_IL', en: 'en_US' };
 
@@ -57,7 +57,7 @@ for (const { path, lang } of pages) {
 }
 
 test.describe('crawling', () => {
-  test('the sitemap lists both pages with the base path and no OG templates', async ({ request }) => {
+  test('the sitemap lists both pages as absolute URLs, without the OG templates', async ({ request }) => {
     const index = await (await request.get('sitemap-index.xml')).text();
     const loc = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     expect(loc).toEqual([`${SITE}sitemap-0.xml`]);

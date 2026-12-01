@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { expectNoHorizontalOverflow, pages } from './helpers';
 
-const SITE = 'https://klimanovsky.github.io/tahana-landing/';
+const SITE = 'https://tahana-tarbutit-hadasha.github.io/';
 const absolute = { he: SITE, en: `${SITE}en/` };
 
 for (const { path, lang, dir } of pages) {
