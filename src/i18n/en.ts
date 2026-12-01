@@ -3,7 +3,7 @@ import type { Dict } from './he';
 /** English copy. Placeholders as in he.ts. */
 export const en = {
   meta: {
-    title: 'Tel Aviv New Central Bus Station: petition',
+    title: 'The New Cultural Station',
     description:
       'Keep Tel Aviv\'s New Central Bus Station, Ram Karmi\'s megastructure, and turn it into a place for culture. Sign before the public briefing {meeting}.',
     ogImageAlt: 'An aerial photo of the New Central Bus Station with the slogan: {slogan}',

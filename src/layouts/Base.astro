@@ -33,6 +33,7 @@ const ogImage = absoluteUrl(Astro.site!, base, `og/${lang}.jpg`);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" href={preloadFont} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <title>{dict.meta.title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
