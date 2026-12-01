@@ -2,8 +2,8 @@ import { en } from './en';
 import { he, type Dict } from './he';
 
 export const languages = {
-  he: { dict: he, dir: 'rtl' },
-  en: { dict: en, dir: 'ltr' },
+  he: { dict: he, dir: 'rtl', ogLocale: 'he_IL' },
+  en: { dict: en, dir: 'ltr', ogLocale: 'en_US' },
 } as const;
 
 export type Lang = keyof typeof languages;

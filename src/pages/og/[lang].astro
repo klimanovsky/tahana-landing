@@ -1,0 +1,49 @@
+---
+/**
+ * FR-14: the 1200×630 social card for each language. Not a page for people:
+ * scripts/og-images.mjs screenshots it into public/og/<lang>.jpg. No JS, not
+ * indexed, left out of the sitemap.
+ */
+import Photo from '../../components/Photo.astro';
+import { photos } from '../../data/images';
+import { dictFor, languages, type Lang } from '../../i18n';
+import '@fontsource-variable/noto-sans-hebrew/wdth.css';
+import '../../styles/global.css';
+
+export const getStaticPaths = () => Object.keys(languages).map((lang) => ({ params: { lang } }));
+
+const lang = Astro.params.lang as Lang;
+const t = dictFor(lang);
+const photo = photos['station-aerial'];
+---
+
+<!doctype html>
+<html lang={lang} dir={languages[lang].dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>{t.meta.title}</title>
+  </head>
+  <body class="m-0 bg-cream text-ink">
+    <div data-og-card class="grid h-[630px] w-[1200px] grid-cols-[640px_1fr] overflow-hidden">
+      <div class="flex flex-col justify-center gap-7 px-14">
+        <p class="text-3xl font-bold">{t.hero.title}</p>
+        <p class="text-[104px] font-display text-balance">{t.hero.slogan}</p>
+        <p class="self-start bg-accent px-8 py-4 text-3xl font-bold text-on-accent">{t.sign.label}</p>
+      </div>
+      <div class="relative">
+        <Photo
+          id="station-aerial"
+          lang={lang}
+          priority
+          widths={[1120]}
+          sizes="560px"
+          class="h-full w-full object-cover object-[50%_55%]"
+        />
+        <p class="absolute bottom-0 end-0 bg-ink px-3 py-1.5 text-base text-cream">
+          {t.meta.ogCredit.split(/\{(\w+)\}/).map((part, i) => (i % 2 ? <bdi>{photo[part as 'author' | 'licence']}</bdi> : part))}
+        </p>
+      </div>
+    </div>
+  </body>
+</html>
