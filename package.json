@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "lhci": "lhci autorun",
     "verify": "pnpm test && pnpm build && pnpm test:e2e && pnpm lhci",
-    "test:launch": "! grep -rn TODO src"
+    "test:launch": "! grep -rn TODO src",
+    "og": "pnpm build && node scripts/og-images.mjs"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.6",
     "@axe-core/playwright": "^4.14.1",
     "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.1",
