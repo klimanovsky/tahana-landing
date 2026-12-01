@@ -57,7 +57,7 @@ for (const { path, lang } of pages) {
 }
 
 test.describe('crawling', () => {
-  test('the sitemap lists both pages with the base path and no OG templates', async ({ request }) => {
+  test('the sitemap lists both pages as absolute URLs, without the OG templates', async ({ request }) => {
     const index = await (await request.get('sitemap-index.xml')).text();
     const loc = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
     expect(loc).toEqual([`${SITE}sitemap-0.xml`]);

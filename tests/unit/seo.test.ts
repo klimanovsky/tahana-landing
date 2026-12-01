@@ -7,7 +7,7 @@ import { metaDescription, ogImageAlt, pageUrls } from '../../src/lib/seo';
 const SITE = 'https://tahana-tarbutit-hadasha.github.io';
 
 describe('pageUrls (FR-8)', () => {
-  it('builds the canonical URL per language with the base path', () => {
+  it('builds the absolute canonical URL per language', () => {
     expect(pageUrls(SITE, '/', 'he').canonical).toBe(`${SITE}/`);
     expect(pageUrls(SITE, '/', 'en').canonical).toBe(`${SITE}/en/`);
   });

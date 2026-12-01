@@ -22,7 +22,7 @@ export default defineConfig({
     },
     { name: 'no-js', use: { ...devices['Desktop Chrome'], viewport: { width: 360, height: 640 }, javaScriptEnabled: false } },
   ],
-  // Serves the production build (`pnpm build` first), with the base path.
+  // Serves the production build (`pnpm build` first).
   webServer: {
     command: `pnpm preview`,
     url: baseURL,
