@@ -86,9 +86,9 @@ Status: draft v1, 2026-11-29. Launch target: **6 December 2026**.
   in the other language.
 - FR-8. Every page has `hreflang` links for he, en and x-default (Hebrew), plus
   a canonical URL.
-- FR-9. The MVP is hosted at `https://klimanovsky.github.io/tahana-landing/`
-  (Astro `base: '/tahana-landing'`). All links and assets respect the base
-  path. A custom domain can be added later
+- FR-9. The MVP is hosted at `https://tahana-tarbutit-hadasha.github.io/`
+  (GitHub Pages organisation site, served from the root, no Astro `base`).
+  All links and assets respect `import.meta.env.BASE_URL`. A custom domain can be added later
   without code changes beyond config.
 
 ### 6.3 Scroll effects

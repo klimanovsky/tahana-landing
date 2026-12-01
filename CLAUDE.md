@@ -54,11 +54,11 @@
 ## Project commands
 - `pnpm install` — install dependencies (Node ≥ 22.12, pnpm 10).
 - `pnpm exec playwright install chromium` — one-off, the browser for e2e tests.
-- `pnpm dev` — dev server at http://localhost:4321/tahana-landing/.
+- `pnpm dev` — dev server at http://localhost:4321/.
 - `pnpm test` — Vitest unit tests (`tests/unit/`).
 - `pnpm build` — `astro check` (types) + static build into `dist/` + the JS
   budget check (`scripts/js-budget.mjs`, ≤ 30 KB gzip).
-- `pnpm preview` — serve `dist/` at http://localhost:4321/tahana-landing/.
+- `pnpm preview` — serve `dist/` at http://localhost:4321/.
 - `pnpm test:e2e` — Playwright (`tests/e2e/`) against `pnpm preview`; run
   `pnpm build` first. Projects: mobile 360×640, desktop 1440×900,
   reduced-motion, no-js. One project: `pnpm test:e2e --project=mobile`.

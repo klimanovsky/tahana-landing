@@ -12,7 +12,7 @@ const HEBREW = /[֐-׿]/;
 for (const { path, lang } of pages) {
   const other = lang === 'he' ? 'en' : 'he';
   const t = languages[lang].dict;
-  const otherHref = { he: '/tahana-landing/', en: '/tahana-landing/en/' }[other];
+  const otherHref = { he: '/', en: '/en/' }[other];
 
   test.describe(`blocks /${path === './' ? '' : path} (${lang})`, () => {
     test.beforeEach(async ({ page }) => {

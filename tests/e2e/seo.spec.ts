@@ -3,7 +3,7 @@ import { milestones } from '../../src/config';
 import { formatEventDate } from '../../src/lib/dates';
 import { pages } from './helpers';
 
-const SITE = 'https://klimanovsky.github.io/tahana-landing/';
+const SITE = 'https://tahana-tarbutit-hadasha.github.io/';
 const absolute = { he: SITE, en: `${SITE}en/` };
 const locale = { he: 'he_IL', en: 'en_US' };
 

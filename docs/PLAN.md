@@ -1,7 +1,7 @@
 # Implementation plan
 
 Stages run in order. Each takes about 1–2 hours and ends with a working site
-deployed to `https://klimanovsky.github.io/tahana-landing/`.
+deployed to `https://tahana-tarbutit-hadasha.github.io/`.
 
 **Every stage follows the same loop** (from CLAUDE.md):
 1. Write the failing tests listed under "Tests first".
@@ -46,7 +46,7 @@ CI in stage 9.
 **What we do**
 - [x] Astro 6 project (pnpm, TypeScript strict), Tailwind CSS v4 through its
       Vite plugin.
-- [x] `astro.config.mjs`: `site`, `base: '/tahana-landing'`, built-in i18n
+- [x] `astro.config.mjs`: `site`, built-in i18n
       (`he` default without a prefix, `en` at `/en/`).
 - [x] `src/config.ts`: the petition URL, the GoatCounter code (`TODO`), and the
       upcoming dates as structured values (an exact date for the 16 Dec meeting,

@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4321;
-const baseURL = `http://localhost:${PORT}/tahana-landing/`;
+const baseURL = `http://localhost:${PORT}/`;
 
 export default defineConfig({
   testDir: 'tests/e2e',
