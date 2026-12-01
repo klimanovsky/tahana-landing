@@ -113,7 +113,7 @@ export const he = {
     sourcesTitle: 'מקורות',
     sourceRef: 'מקור {n}',
     photosTitle: 'צילומים',
-    accessed: 'נבדק ב־{date}',
+    accessed: 'כל המקורות נבדקו ב־{date}.',
     via: 'דרך {site}',
   },
 
@@ -127,7 +127,6 @@ export const he = {
 
   /** Source labels, keyed by id in src/data/sources.ts. */
   sources: {
-    petition: 'הנוסח המלא של העצומה',
     'city-policy': 'עיריית תל אביב-יפו: מסמך המדיניות לתחנה המרכזית',
     'calcalist-2020': 'כלכליסט: התחנה המרכזית, כרוניקה של פיל לבן',
     'calcalist-2019': 'כלכליסט: האמנים של התחנה המרכזית',

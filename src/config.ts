@@ -10,6 +10,9 @@ export const PETITION_URL = 'https://atzuma.co.il/sign/15BI0I-1';
  */
 export const GOATCOUNTER_CODE: string | null = null;
 
+/** When every link in `src/data/sources.ts` was last checked (ISO). */
+export const SOURCES_ACCESSED = '2026-11-30';
+
 /** Upcoming milestones, in chronological order. */
 export const milestones = {
   publicMeeting: { kind: 'day', date: '2026-12-16' },

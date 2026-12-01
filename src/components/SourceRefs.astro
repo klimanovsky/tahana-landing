@@ -20,9 +20,7 @@ const numbers = ids.map((id) => sourceOrder.indexOf(id) + 1).sort((a, b) => a - 
     const n = String(num);
     return (
       <sup class="ms-0.5">
-        <a href={`#src-${id}`} aria-label={fill(t.footer.sourceRef, { n })} class="text-muted hover:underline">
-          [{n}]
-        </a>
+        <a href={`#src-${id}`} aria-label={fill(t.footer.sourceRef, { n })} class="text-muted hover:underline">[{n}]</a>
       </sup>
     );
   })

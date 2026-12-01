@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test';
-import { PETITION_URL } from '../../src/config';
+import { PETITION_URL, SOURCES_ACCESSED } from '../../src/config';
 import { sources } from '../../src/data/sources';
 import { languages } from '../../src/i18n';
-import { leaves } from '../../src/lib/text';
+import { formatEventDate } from '../../src/lib/dates';
+import { fill, leaves } from '../../src/lib/text';
 import { pages } from './helpers';
 
 const BLOCKS = ['hero', 'petition', 'sign', 'timeline', 'final'];
@@ -103,6 +104,38 @@ for (const { path, lang } of pages) {
       }
       await expect(page.locator('#petition a[href^="#src-"]').first()).toBeAttached();
       await expect(page.locator('#timeline a[href^="#src-"]').first()).toBeAttached();
+    });
+
+    test('the source list has one "accessed" note, not one per source', async ({ page }) => {
+      const date = formatEventDate({ kind: 'day', date: SOURCES_ACCESSED }, lang, 'label');
+      await expect(page.locator('body > footer')).toContainText(fill(t.footer.accessed, { date }));
+      await expect(page.locator('body > footer li[id^="src-"]', { hasText: date })).toHaveCount(0);
+    });
+
+    test('external links open in a new tab, except the atzuma links', async ({ page }) => {
+      const origin = new URL(PETITION_URL).origin;
+      const external = page.locator(`a[href^="http"]:not([href^="${origin}"])`);
+      expect(await external.count()).toBeGreaterThan(0);
+      for (const a of await external.all()) {
+        await expect(a).toHaveAttribute('target', '_blank');
+        await expect(a).toHaveAttribute('rel', /\bnoopener\b/);
+      }
+      for (const a of await page.locator('a:not([href^="http"])').all()) {
+        await expect(a).not.toHaveAttribute('target', /.*/);
+      }
+    });
+
+    test('link texts have no edge spaces, and no space comes before punctuation', async ({ page }) => {
+      const padded = await page
+        .locator('a')
+        .filter({ visible: true })
+        .evaluateAll((els) => (els as HTMLElement[]).map((a) => a.innerText).filter((s) => s !== s.trim()));
+      expect(padded).toEqual([]);
+      const spaced = await page
+        .locator('main p, main li, footer li')
+        .filter({ visible: true })
+        .evaluateAll((els) => (els as HTMLElement[]).map((e) => e.innerText).filter((s) => /\s[,.;:!?]/.test(s)));
+      expect(spaced).toEqual([]);
     });
 
     test('citations are numbered in reading order, ascending within each group', async ({ page }) => {

@@ -88,7 +88,8 @@ CI in stage 9.
 - [x] Copy for blocks 1, 2, 3, 4, 7 and 8, drafted from the petition PDFs and
       public sources: slogan, hero ask, 3 facts, 5 demands, timeline entries,
       closing slogan, footer.
-- [x] `src/data/sources.ts`: a list of sources (title, URL, date accessed).
+- [x] `src/data/sources.ts`: a list of sources (title, URL); the single
+      date they were accessed is `SOURCES_ACCESSED` in `src/config.ts`.
       Each fact and timeline entry refers to source ids.
 - [x] A date-formatting helper that turns config dates into he/en phrases
       ("16 December 2026", "end of December 2026", "first half of 2027").
