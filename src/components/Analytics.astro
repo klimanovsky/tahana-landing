@@ -1,12 +1,15 @@
 ---
-import { GOATCOUNTER_CODE } from '../config';
+interface Props {
+  code: string;
+}
+const { code } = Astro.props;
 ---
 
 <!-- FR-15: cookieless GoatCounter; page views, referrers and UTM come from the page URL. -->
 <script
   is:inline
   async
-  data-goatcounter={`https://${GOATCOUNTER_CODE}.goatcounter.com/count`}
+  data-goatcounter={`https://${code}.goatcounter.com/count`}
   src="https://gc.zgo.at/count.js"></script>
 
 <script>

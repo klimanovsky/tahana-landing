@@ -108,8 +108,6 @@ export const en = {
 
   // Block 8
   footer: {
-    group: 'TODO',
-    contact: 'Contact',
     sourcesTitle: 'Sources',
     sourceRef: 'Source {n}',
     photosTitle: 'Photos',

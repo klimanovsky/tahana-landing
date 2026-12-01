@@ -110,8 +110,6 @@ export const he = {
 
   // Block 8
   footer: {
-    group: 'TODO',
-    contact: 'יצירת קשר',
     sourcesTitle: 'מקורות',
     sourceRef: 'מקור {n}',
     photosTitle: 'צילומים',

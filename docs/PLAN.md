@@ -19,10 +19,14 @@ CI in stage 9.
 - [ ] After stage 2: review the facts, sources and Hebrew copy.
 - [ ] During stage 3: pick the font pair and accent from 2–3 options.
 - [ ] Before stage 4: create a GoatCounter site and send its code.
+      Deferred (2026-12-01): the site launches without analytics; setting
+      `GOATCOUNTER_CODE` in `src/config.ts` turns it on.
 - [ ] Before stage 5: confirm the Hatahana photo permission; your own photos,
       if any.
-- [ ] Before stage 9: group name, contact email, final slogan and hero ask
+- [x] Before stage 9: group name, contact email, final slogan and hero ask
       (SPEC open questions 1–2), and the canonical 16,000 paragraph (question 3).
+      Answered 2026-12-01: no group name or email; the current slogans, hero
+      ask and 16,000 paragraph are final.
 
 ### Suggested calendar
 | Date | Stages |
@@ -178,7 +182,8 @@ fonts and accent:
 - [x] GoatCounter (FR-15): the async script; a click handler that sends a
       `sign-click/<position>/<lang>` event and never calls `preventDefault`
       (FR-16). UTM campaigns are recorded by GoatCounter from the page URL.
-      The site code is still `TODO` in `src/config.ts` until you send it.
+      `GOATCOUNTER_CODE` is `null` until you send it, and then nothing is
+      rendered (stage 9).
 - [x] A JS budget check after the build: total gzip of shipped JS ≤ 30 KB
       (excluding analytics).
 
@@ -347,15 +352,20 @@ fonts and accent:
 ## Stage 9. Polish and launch
 
 **What we do**
-- [ ] Replace every `TODO` with your answers; add `test:launch` to CI.
+- [x] Replace every `TODO` with your answers; add `test:launch` to CI.
+      The group name and contact email are removed from the footer; analytics
+      is off while `GOATCOUNTER_CODE` is `null` (no script is rendered).
 - [ ] Walk through SPEC §8 acceptance criteria 1–10, one by one.
 - [ ] Real devices: Safari iOS and Chrome Android; desktop Chrome, Firefox,
       Safari and Edge. Keyboard-only pass. `<bdi>` audit of mixed fragments.
 - [ ] Final Lighthouse numbers and JS size recorded in this file.
-- [ ] Update SPEC open questions with the decisions made.
+- [x] Update SPEC open questions with the decisions made.
 
 **Tests first**
-- [ ] `test:launch` in CI fails on any remaining `TODO`.
+- [x] `test:launch` in CI fails on any remaining `TODO`.
+- [x] Playwright FR-15: without a site code the page loads no analytics script
+      and makes no analytics request; the FR-15/16 event tests are skipped
+      until the code is set.
 - [ ] Any bug found in the device pass gets a regression test before its fix.
 
 **Done when**
