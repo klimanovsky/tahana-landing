@@ -1,18 +1,29 @@
 ---
+import { PETITION_URL } from '../config';
 import { dictFor, type Lang } from '../i18n';
 import SignButton from './SignButton.astro';
 
+/** Block 7: the closing call on an ink band. No dates here (SPEC §5). */
 interface Props {
   lang: Lang;
 }
 const t = dictFor(Astro.props.lang);
 ---
 
-<section id="final" aria-labelledby="final-title" class="bg-placeholder px-4 py-20 text-center md:py-28">
+<section id="final" aria-labelledby="final-title" class="bg-ink px-4 py-24 text-center text-cream md:py-36">
   <h2 id="final-title" data-reveal class="mx-auto max-w-4xl text-5xl font-display text-balance md:text-8xl">
     {t.final.slogan}
   </h2>
-  <p data-reveal class="mt-5 text-xl md:text-2xl">{t.final.tagline}</p>
-  <div data-reveal class="mt-8"><SignButton position="final" lang={Astro.props.lang} /></div>
-  <p class="mt-5 text-muted">{t.final.share}</p>
+  <p data-reveal class="mx-auto mt-6 max-w-2xl text-xl text-cream/80 md:text-2xl">{t.final.tagline}</p>
+  <div data-reveal class="mt-10"><SignButton position="final" lang={Astro.props.lang} /></div>
+  <p class="mt-6 text-sm text-cream/75">{t.sign.note}</p>
+  <p class="mt-2"><a href={PETITION_URL} class="text-sm underline underline-offset-4 hover:text-cream/80">{t.sign.fullText}</a></p>
+  <p class="mx-auto mt-10 max-w-xl text-sm text-cream/75">{t.final.share}</p>
 </section>
+
+<style>
+  /* The ink focus ring would vanish on the ink band. */
+  #final :global(:focus-visible) {
+    outline-color: var(--color-cream);
+  }
+</style>

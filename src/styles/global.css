@@ -1,14 +1,30 @@
 @import 'tailwindcss';
 
+/*
+ * Monospaced labels have no Hebrew glyphs, so system fonts would step in with a
+ * mismatched face. This alias covers only the Hebrew block, with the same file the
+ * text face already loads; digits and Latin stay monospaced.
+ */
+@font-face {
+  font-family: 'Hebrew in mono';
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  src: url('@fontsource-variable/noto-sans-hebrew/files/noto-sans-hebrew-hebrew-wdth-normal.woff2') format('woff2-variations');
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+
 @theme {
   --font-sans: 'Noto Sans Hebrew Variable', system-ui, sans-serif;
+  --font-mono: 'Hebrew in mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --color-cream: #f1eada;
+  /* Architectural Archive (SPEC §3): light stone, ink, one brick accent. */
+  --color-cream: #faf8f3;
   --color-ink: #101010;
-  --color-muted: #4a463f;
-  --color-accent: #ff5a1f;
-  --color-on-accent: #101010;
-  --color-placeholder: #d6cdb9;
+  --color-muted: #66645e;
+  --color-accent: #c83226;
+  --color-accent-strong: #a82a20; /* hover */
+  --color-on-accent: #ffffff;
 }
 
 /* Slogans and headings: the extra-condensed black cut of the same variable font. */
@@ -28,48 +44,5 @@
     outline: 3px solid var(--color-ink);
     outline-offset: 3px;
   }
-
-  /* Highlighted figure (SPEC §3): circled by hand, see [data-mark] below. */
-  mark {
-    position: relative;
-    padding-inline: 0.15em;
-    background: none;
-    color: inherit;
-  }
 }
 
-/*
- * Hand-drawn marks (SPEC §3, FR-11): inline SVGs whose paths have pathLength="1".
- * Drawn by default; they draw themselves only when motion is allowed. Mirrored in RTL.
- */
-[data-mark] {
-  overflow: visible;
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-}
-[dir='rtl'] [data-mark] {
-  transform: scaleX(-1);
-}
-@keyframes draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  #hero [data-mark] path {
-    animation: draw 500ms 600ms ease-out both;
-  }
-  #hero [data-mark] path + path {
-    animation-duration: 250ms;
-    animation-delay: 1100ms;
-  }
-  [data-reveal='shown'] [data-mark] path {
-    animation: draw 700ms 200ms ease-out both;
-  }
-}

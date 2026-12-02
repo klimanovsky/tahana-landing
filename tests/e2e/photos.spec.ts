@@ -10,7 +10,8 @@ for (const { path, lang } of pages) {
 
     test('every image has alt text, fixed dimensions and a footer credit', async ({ page }) => {
       const imgs = page.locator('main img');
-      expect(await imgs.count()).toBeGreaterThanOrEqual(2);
+      // Every registry photo is on the page (the photo strip shows them all).
+      for (const id of Object.keys(photos)) await expect(page.locator(`main img[data-photo="${id}"]`).first()).toBeAttached();
       for (const img of await imgs.all()) {
         expect((await img.getAttribute('alt'))?.trim()).toBeTruthy();
         await expect(img).toHaveAttribute('width', /^\d+$/);

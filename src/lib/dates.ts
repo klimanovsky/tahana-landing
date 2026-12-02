@@ -34,6 +34,15 @@ export function toRange(d: EventDate): [Date, Date] {
 }
 
 /**
+ * FR-12: the index of the next milestone, the first whose last possible day
+ * (`ends[i]`, null for past entries) has not ended by `now`; -1 once all have.
+ */
+export function nextIndex(ends: readonly (Date | null)[], now: Date): number {
+  const DAY = 86_400_000;
+  return ends.findIndex((end) => end !== null && end.getTime() + DAY > now.getTime());
+}
+
+/**
  * `label` stands alone ("End of December 2026"); `when` fits mid-sentence
  * ("at the end of December 2026", "בסוף דצמבר 2026").
  */

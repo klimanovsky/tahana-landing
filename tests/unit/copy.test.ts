@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PETITION_URL, milestones } from '../../src/config';
-import { demands, facts, timeline } from '../../src/data/content';
+import { demands, facts, location, timeline } from '../../src/data/content';
 import { sources } from '../../src/data/sources';
 import { languages, type Lang } from '../../src/i18n';
 import { formatEventDate } from '../../src/lib/dates';
@@ -53,6 +53,23 @@ describe('length limits (SPEC §5)', () => {
       for (const e of timeline) expect(wordCount(d.timeline.entries[e.id]), e.id).toBeLessThanOrEqual(30);
     });
   }
+});
+
+describe('fact labels (block 2)', () => {
+  it('every fact has a one-word label in each language', () => {
+    for (const lang of langs) for (const f of facts) expect(wordCount(dict(lang).facts[f.id].label), `${lang} ${f.id}`).toBe(1);
+  });
+});
+
+describe('hero line (block 1)', () => {
+  it('the coordinates match the cited source (Wikipedia, 2026-12-02)', () => {
+    expect(location.coordinates).toBe('32°03′21″N 34°46′48″E');
+    expect(location.sources).toContain('wikipedia-station');
+  });
+  it('the years run from the cornerstone to the opening in the timeline', () => {
+    const year = (id: string) => timeline.find((e) => e.id === id)!.when;
+    expect(location.years).toBe(`${year('cornerstone')}–${year('opening')}`);
+  });
 });
 
 describe('content structure and sources', () => {

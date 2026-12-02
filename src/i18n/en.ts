@@ -17,13 +17,14 @@ export const en = {
     title: 'The New Central Bus Station',
     slogan: 'Buses out. Building stays.',
     ask: 'Ask Tel Aviv-Yafo not to demolish the New Central Bus Station, but to turn it into a cultural hub.',
-    deadline:
-      'The city holds an online public briefing {meeting}, and the policy document goes to the local planning committee {committee}.',
+    // On the hero sheet, next to the years in src/data/content.ts.
+    architect: 'Ram Karmi',
   },
 
-  // Sign buttons (blocks 1, 3, 7 and sticky)
+  // Sign buttons (blocks 1, 7 and sticky); the note and the full-text link sit in block 7
   sign: {
     label: 'Sign the petition',
+    bar: 'Quick sign',
     note: 'It takes a minute: your full name and email address.',
     fullText: 'Read the full petition text',
     hint: 'The form is in Hebrew: enter your full name (שם מלא), then your email (כתובת אימייל), then press «חתימה על העצומה».',
@@ -36,14 +37,17 @@ export const en = {
   },
   facts: {
     landmark: {
+      label: 'Heritage',
       title: 'A building known worldwide',
       text: 'Israel Prize and Rechter Prize laureate Ram Karmi designed this brutalist megastructure: seven floors, about 230,000 m², one of the world’s largest bus stations. London’s Architectural Association archive calls it an “astonishing megastructure”.',
     },
     culture: {
+      label: 'Community',
       title: 'Culture already lives here',
       text: 'In 2019, three theatres worked on the fourth floor, with a gallery and an artists’ complex on the fifth. The Yung Yiddish library, with over 50,000 books, is still there.',
     },
     shelter: {
+      label: 'Safety',
       title: 'A shelter for 16,000 people',
       text: 'Deep inside the building is a public shelter for about 16,000 people, in a neighbourhood where many have no safe room or nearby shelter. Reopened in 2025 after decades, it already protects residents in emergencies.',
     },
@@ -77,6 +81,10 @@ export const en = {
   // Block 4
   timeline: {
     title: 'The building’s story',
+    hint: 'Scroll left for history, right for the next steps.',
+    earlier: 'Earlier',
+    later: 'Later',
+    kind: { past: 'History', next: 'Next step', later: 'Later' },
     entries: {
       plan: 'Ram Karmi’s first plan combines the bus station with housing, hotels, offices, shops and even a shared garden on the roof.',
       cornerstone:
@@ -97,6 +105,22 @@ export const en = {
       rampsDemolition:
         'The bus ramps over Neve Sha’anan are due to be demolished, starting with the central ramp from Levinsky Street.',
     },
+  },
+
+  // Block 5
+  gallery: {
+    title: 'Photos',
+    hint: 'The order changes on every visit. Tap a photo to enlarge it.',
+    viewer: 'Photo viewer',
+    close: 'Close',
+    prev: 'Previous',
+    next: 'Next',
+    circa: 'c. {year}',
+  },
+  /** Photo strip captions, keyed by id in src/data/images.ts. */
+  captions: {
+    'station-aerial': 'The rooftop platforms from the air',
+    'atrium-ramps': 'The atrium: concrete balconies and escalators',
   },
 
   // Block 7

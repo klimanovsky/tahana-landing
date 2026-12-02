@@ -58,5 +58,25 @@ describe('colour contrast (SPEC §3, WCAG AA)', () => {
   it('muted ink on cream ≥ 4.5:1', () => expect(ratio(color('muted'), color('cream'))).toBeGreaterThanOrEqual(4.5));
   it('button label on accent ≥ 4.5:1', () =>
     expect(ratio(color('on-accent'), color('accent'))).toBeGreaterThanOrEqual(4.5));
+  it('accent as text on cream ≥ 4.5:1', () =>
+    expect(ratio(color('accent'), color('cream'))).toBeGreaterThanOrEqual(4.5));
+  it('the palette is the Architectural Archive one (SPEC §3)', () =>
+    expect(['cream', 'ink', 'muted', 'accent', 'on-accent'].map(color)).toEqual([
+      '#faf8f3',
+      '#101010',
+      '#66645e',
+      '#c83226',
+      '#ffffff',
+    ]));
   it('ratio helper matches a known value', () => expect(ratio('#000000', '#ffffff')).toBeCloseTo(21, 5));
+});
+
+describe('monospaced labels (SPEC §3)', () => {
+  const css = readFileSync('src/styles/global.css', 'utf8');
+  it('Hebrew inside them uses the text face: a Hebrew-only alias leads the stack', () => {
+    expect(css).toMatch(/--font-mono:\s*'Hebrew in mono',\s*ui-monospace/);
+    const face = css.match(/@font-face\s*{[^}]*'Hebrew in mono'[^}]*}/)?.[0] ?? '';
+    expect(face).toContain('noto-sans-hebrew-hebrew-wdth-normal.woff2');
+    expect(face).toMatch(/unicode-range:\s*U\+0590-05FF, U\+FB1D-FB4F;/);
+  });
 });

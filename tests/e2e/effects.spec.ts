@@ -58,9 +58,9 @@ for (const { path, lang } of pages) {
 
       await block.evaluate((e) => e.scrollIntoView({ block: 'center' }));
       await expect(block).toHaveAttribute('data-reveal', 'shown');
-      await expect.poll(async () => (await state(block)).opacity).toBe('1');
+      // Opacity and transform finish on the same frame only roughly; wait for both.
+      await expect.poll(async () => ({ ...(await state(block)), durations: [] })).toEqual({ opacity: '1', transform: 'none', durations: [] });
       const s = await state(block);
-      expect(s.transform).toBe('none');
       for (const d of s.durations) {
         expect(d).toBeGreaterThan(0);
         expect(d).toBeLessThanOrEqual(400);

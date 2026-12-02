@@ -1,6 +1,6 @@
 /**
  * Hebrew copy. `{name}` placeholders are filled from config at render time:
- * {meeting} and {committee} with formatEventDate(…, 'when'), {date} with 'label'.
+ * {meeting} with formatEventDate(…, 'when'), {date} with 'label'.
  */
 export const he = {
   meta: {
@@ -18,13 +18,14 @@ export const he = {
     title: 'התחנה המרכזית החדשה',
     slogan: 'האוטובוסים יוצאים. הבניין נשאר.',
     ask: 'דרשו מעיריית תל אביב-יפו לא להרוס את התחנה המרכזית החדשה, אלא להפוך אותה למרכז תרבות.',
-    deadline:
-      'העירייה תקיים מפגש מקוון לציבור {meeting}, ו{committee} יובא מסמך המדיניות לאישור הוועדה המקומית.',
+    // On the hero sheet, next to the years in src/data/content.ts.
+    architect: 'רם כרמי',
   },
 
-  // Sign buttons (blocks 1, 3, 7 and sticky)
+  // Sign buttons (blocks 1, 7 and sticky); the note and the full-text link sit in block 7
   sign: {
     label: 'חתמו על העצומה',
+    bar: 'חתימה מהירה',
     note: 'זה לוקח דקה: שם מלא וכתובת אימייל.',
     fullText: 'לנוסח המלא של העצומה',
     // FR-5 shows the hint on /en/ only; kept here for key parity.
@@ -38,14 +39,17 @@ export const he = {
   },
   facts: {
     landmark: {
+      label: 'מורשת',
       title: 'מבנה עם שם בעולם',
       text: 'את המגה־מבנה הברוטליסטי תכנן רם כרמי, חתן פרס ישראל לאדריכלות ופרס רכטר: שבע קומות, כ־230 אלף מ"ר, אחת מתחנות האוטובוסים הגדולות בעולם. הארכיון של בית הספר לאדריכלות AA בלונדון מכנה אותו "מגה־מבנה מדהים".',
     },
     culture: {
+      label: 'קהילה',
       title: 'התרבות כבר חיה כאן',
       text: 'ב־2019 פעלו בקומה הרביעית שלושה תיאטראות, ובקומה החמישית גלריה ומתחם אמנים. ספריית "יונג יידיש", עם יותר מ־50 אלף ספרים, פועלת שם עד היום.',
     },
     shelter: {
+      label: 'ביטחון',
       title: 'מקלט ל־16,000 איש',
       text: 'בבטן הבניין יש מקלט ציבורי לכ־16,000 איש, בשכונה שבה לרבים אין ממ"ד או מקלט קרוב. ב־2025 הוא נפתח מחדש אחרי עשרות שנים, וכבר שימש את התושבים בשעת חירום.',
     },
@@ -79,6 +83,10 @@ export const he = {
   // Block 4
   timeline: {
     title: 'סיפורו של הבניין',
+    hint: 'גללו ימינה להיסטוריה ושמאלה לצעדים הבאים.',
+    earlier: 'מוקדם יותר',
+    later: 'מאוחר יותר',
+    kind: { past: 'היסטוריה', next: 'הצעד הבא', later: 'בהמשך' },
     entries: {
       plan: 'רם כרמי משרטט את התוכנית הראשונה: תחנה לצד מגורים, מלונאות, משרדים, מסחר ואפילו גן משותף על הגג.',
       cornerstone:
@@ -99,6 +107,22 @@ export const he = {
       rampsDemolition:
         'צפויה הריסת רמפות האוטובוסים המאפילות על נווה שאנן, החל ברמפה המרכזית מרחוב לוינסקי.',
     },
+  },
+
+  // Block 5
+  gallery: {
+    title: 'צילומים',
+    hint: 'הסדר מתחלף בכל ביקור. לחצו על צילום כדי להגדיל אותו.',
+    viewer: 'צפייה בצילום',
+    close: 'סגירה',
+    prev: 'הקודם',
+    next: 'הבא',
+    circa: 'בסביבות {year}',
+  },
+  /** Photo strip captions, keyed by id in src/data/images.ts. */
+  captions: {
+    'station-aerial': 'רציפי הגג מהאוויר',
+    'atrium-ramps': 'האטריום: מרפסות בטון ומדרגות נעות',
   },
 
   // Block 7

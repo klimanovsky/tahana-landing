@@ -2,11 +2,14 @@
 import type { Lang } from '../i18n';
 import LangSwitch from './LangSwitch.astro';
 
+/** FR-7: no navbar; the language switch floats over the top inline-end corner of the hero photo. */
 interface Props {
   lang: Lang;
 }
 ---
 
-<header class="mx-auto flex max-w-6xl justify-end px-4 py-2">
-  <LangSwitch lang={Astro.props.lang} />
+<header class="absolute inset-x-0 top-0 z-10">
+  <div class="mx-auto flex max-w-6xl justify-end px-4 pt-4 md:px-8">
+    <LangSwitch lang={Astro.props.lang} variant="overlay" />
+  </div>
 </header>

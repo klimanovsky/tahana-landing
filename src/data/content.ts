@@ -7,6 +7,17 @@ import { sources, type SourceId } from './sources';
  * The text for each id lives in the translation files.
  */
 
+/**
+ * Block 1, the monospaced line on the hero sheet: the station's position as given by
+ * the cited source (checked 2026-12-02), and the years from cornerstone to opening
+ * (sourced in the timeline).
+ */
+export const location = {
+  coordinates: '32°03′21″N 34°46′48″E',
+  years: '1967–1993',
+  sources: ['wikipedia-station'],
+} as const satisfies { coordinates: string; years: string; sources: readonly SourceId[] };
+
 /** Block 2: the three facts. */
 export const facts = [
   { id: 'landmark', sources: ['wikipedia-karmi', 'ynet-karmi', 'globes-2021', 'aa-karmi'] },

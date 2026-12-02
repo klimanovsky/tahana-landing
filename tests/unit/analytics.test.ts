@@ -3,8 +3,8 @@ import { languages, type Lang } from '../../src/i18n';
 import { SIGN_POSITIONS, signEventPath } from '../../src/lib/analytics';
 
 describe('signEventPath (FR-15)', () => {
-  it('covers the four Sign positions', () => {
-    expect(SIGN_POSITIONS).toEqual(['hero', 'petition', 'final', 'sticky']);
+  it('covers the three Sign positions', () => {
+    expect(SIGN_POSITIONS).toEqual(['hero', 'final', 'sticky']);
   });
 
   for (const lang of Object.keys(languages) as Lang[]) {

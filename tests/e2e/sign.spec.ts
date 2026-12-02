@@ -5,12 +5,18 @@ import { pages } from './helpers';
 
 const ATZUMA = `${new URL(PETITION_URL).origin}/**`;
 const COUNT = /goatcounter\.com\/count/;
-const INLINE = ['hero', 'petition', 'final'] as const;
+const INLINE = ['hero', 'final'] as const;
 const ANALYTICS_OFF = 'analytics is off until GOATCOUNTER_CODE is set';
 
 /** Atzuma is stubbed so a click lands on a local page instead of the real form. */
 const stubAtzuma = (page: Page) =>
   page.route(ATZUMA, (r) => r.fulfill({ contentType: 'text/html', body: '<title>atzuma</title>' }));
+
+/** Scrolls the page by dy pixels, then lets the scroll handler run. */
+const scrollBy = async (page: Page, dy: number) => {
+  await page.evaluate((y) => window.scrollBy(0, y), dy);
+  await page.evaluate(() => new Promise(requestAnimationFrame));
+};
 
 /** Puts the element's centre at the centre of the viewport. */
 const centre = (page: Page, sel: string) =>
@@ -23,29 +29,44 @@ for (const { path, lang } of pages) {
     test('FR-4: with UTM parameters in the page URL, the links still have none', async ({ page }) => {
       await page.goto(`${path}?utm_source=x&utm_campaign=y`);
       const hrefs = await page.locator('a[data-sign]').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
-      expect(hrefs.length).toBeGreaterThanOrEqual(3);
+      expect(hrefs.length).toBe(INLINE.length + 1); // plus the sticky one
       for (const href of hrefs) expect(href).toBe(PETITION_URL);
     });
 
-    test('FR-2: the sticky bar shows between blocks, hides near inline buttons', async ({ page }, info) => {
-      test.skip(info.project.name === 'no-js', 'needs JS');
+    test('FR-2 desktop: a top bar that appears only on scrolling up, never near an inline button', async ({ page }, info) => {
+      test.skip(info.project.name !== 'desktop', 'desktop only');
       await page.goto(path);
       const bar = page.locator('a[data-sign="sticky"]');
       await expect(bar).toHaveAttribute('href', PETITION_URL);
-      await expect(bar).toHaveText(t.sign.label);
+      await expect(bar).toContainText(t.sign.label); // hidden for now, so no accessible name yet
       await expect(bar).toBeHidden();
 
       await centre(page, '#timeline li:nth-child(5)');
-      await expect(bar).toBeVisible();
-      const box = (await bar.boundingBox())!;
-      const vp = page.viewportSize()!;
-      if (vp.width < 768) expect(box.y + box.height).toBeGreaterThan(vp.height - 80); // bottom bar
-      else expect(box.y).toBeLessThan(80); // top bar
+      await expect(bar, 'scrolling down: hidden while reading').toBeHidden();
+      await scrollBy(page, -200);
+      await expect(bar, 'scrolling up: shown').toBeVisible();
+      expect((await bar.boundingBox())!.y).toBeLessThan(80);
+      await expect(page.locator('aside[aria-label]', { has: bar })).toContainText(t.hero.title);
+      await scrollBy(page, 200);
+      await expect(bar, 'down again: hidden').toBeHidden();
 
-      await centre(page, 'a[data-sign="petition"]');
+      await centre(page, 'a[data-sign="final"]');
+      await scrollBy(page, -40);
+      await expect(bar, 'the final button is on screen').toBeHidden();
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await expect(bar, 'back at the hero').toBeHidden();
+    });
+
+    test('FR-2 mobile: a bottom bar once the hero is passed, hidden near inline buttons', async ({ page }, info) => {
+      test.skip(!['mobile', 'reduced-motion'].includes(info.project.name), 'phone viewports with JS');
+      await page.goto(path);
+      const bar = page.locator('a[data-sign="sticky"]');
       await expect(bar).toBeHidden();
-      await centre(page, '#timeline li:last-child');
-      await expect(bar).toBeVisible();
+      await centre(page, '#timeline li:nth-child(5)');
+      await expect(bar, 'shown on the way down too').toBeVisible();
+      const box = (await bar.boundingBox())!;
+      expect(box.y + box.height).toBeGreaterThan(page.viewportSize()!.height - 80);
+      expect(box.width).toBeGreaterThan(page.viewportSize()!.width - 48); // full width
       await centre(page, 'a[data-sign="final"]');
       await expect(bar).toBeHidden();
       await page.evaluate(() => window.scrollTo(0, 0));

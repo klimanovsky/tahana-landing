@@ -8,9 +8,11 @@ import { splitHebrew } from '../lib/text';
 interface Props {
   position: SignPosition;
   lang: Lang;
+  /** `compact` for the desktop sticky bar. */
+  size?: 'regular' | 'compact';
   class?: string;
 }
-const { position, lang, class: className } = Astro.props;
+const { position, lang, size = 'regular', class: className } = Astro.props;
 const t = dictFor(lang);
 const hintId = lang === 'en' ? `sign-hint-${position}` : undefined;
 ---
@@ -20,9 +22,14 @@ const hintId = lang === 'en' ? `sign-hint-${position}` : undefined;
     href={PETITION_URL}
     data-sign={position}
     aria-describedby={hintId}
-    class="inline-flex min-h-12 w-full items-center justify-center bg-accent px-7 py-3 text-lg font-bold text-on-accent transition-opacity hover:opacity-85 motion-reduce:transition-none"
+    class:list={[
+      'inline-flex min-h-12 w-full items-center justify-center gap-3 bg-accent px-7 py-3 text-lg font-bold tracking-wide text-on-accent transition-colors hover:bg-accent-strong motion-reduce:transition-none',
+      size === 'compact' && 'md:min-h-10 md:px-5 md:py-2 md:text-base',
+    ]}
   >
     {t.sign.label}
+    <!-- Drawn for LTR and mirrored in RTL, so it always points forward. -->
+    <span data-arrow aria-hidden="true" class="inline-block font-mono rtl:-scale-x-100">→</span>
   </a>
   {
     hintId && (
@@ -46,6 +53,8 @@ const hintId = lang === 'en' ? `sign-hint-${position}` : undefined;
     padding: 0.5rem 0.75rem;
     background: var(--color-ink);
     color: var(--color-cream);
+    /* Keeps its edge on the ink band of block 7. */
+    border: 1px solid color-mix(in srgb, var(--color-cream) 30%, transparent);
     font-size: 0.875rem;
     line-height: 1.4;
     text-align: start;
