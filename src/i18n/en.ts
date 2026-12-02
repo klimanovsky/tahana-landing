@@ -21,7 +21,7 @@ export const en = {
     architect: 'Ram Karmi',
   },
 
-  // Sign buttons (blocks 1, 3, 7 and sticky)
+  // Sign buttons (blocks 1, 7 and sticky); the note and the full-text link sit in block 7
   sign: {
     label: 'Sign the petition',
     note: 'It takes a minute: your full name and email address.',
@@ -36,14 +36,17 @@ export const en = {
   },
   facts: {
     landmark: {
+      label: 'Heritage',
       title: 'A building known worldwide',
       text: 'Israel Prize and Rechter Prize laureate Ram Karmi designed this brutalist megastructure: seven floors, about 230,000 m², one of the world’s largest bus stations. London’s Architectural Association archive calls it an “astonishing megastructure”.',
     },
     culture: {
+      label: 'Community',
       title: 'Culture already lives here',
       text: 'In 2019, three theatres worked on the fourth floor, with a gallery and an artists’ complex on the fifth. The Yung Yiddish library, with over 50,000 books, is still there.',
     },
     shelter: {
+      label: 'Safety',
       title: 'A shelter for 16,000 people',
       text: 'Deep inside the building is a public shelter for about 16,000 people, in a neighbourhood where many have no safe room or nearby shelter. Reopened in 2025 after decades, it already protects residents in emergencies.',
     },

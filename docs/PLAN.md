@@ -394,8 +394,9 @@ Branch `design-revision`. SPEC v2.5 (2026-12-02), based on the Lovable draft in
       flush to the top, the stone sheet with the monospaced line; the deadline
       line is removed; the Sign button in brick with an arrow. The photos chip
       comes with block 5 (step 5), so it never points at a missing anchor.
-- [ ] Step 3. The petition in brief (block 2): numbered facts and demand cards;
-      block 3 (the second Sign) is removed.
+- [x] Step 3. The petition in brief (block 2): numbered facts and demand cards;
+      block 3 (the second Sign) is removed, its note and full-text link move to
+      block 7; the atrium photo moves to the photo strip (step 5).
 - [ ] Step 4. Horizontal timeline (block 4, FR-12): opens on the nearest
       upcoming milestone, picked from the current date.
 - [ ] Step 5. Photo strip and lightbox (block 5, FR-17/18) with the photos we

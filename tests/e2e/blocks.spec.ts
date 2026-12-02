@@ -7,7 +7,7 @@ import { formatEventDate } from '../../src/lib/dates';
 import { fill, leaves } from '../../src/lib/text';
 import { pages } from './helpers';
 
-const BLOCKS = ['hero', 'petition', 'sign', 'timeline', 'final'];
+const BLOCKS = ['hero', 'petition', 'timeline', 'final'];
 const HEBREW = /[֐-׿]/;
 
 for (const { path, lang } of pages) {
@@ -20,7 +20,7 @@ for (const { path, lang } of pages) {
       await page.goto(path);
     });
 
-    test('has blocks 1, 2, 3, 4, 7 in SPEC order, then the footer', async ({ page }) => {
+    test('has blocks 1, 2, 4, 7 in SPEC order, then the footer', async ({ page }) => {
       const ids = await page.locator('main > section[id]').evaluateAll((els) => els.map((e) => e.id));
       expect(ids).toEqual(BLOCKS);
       await expect(page.locator('#hero h1')).toHaveText(t.hero.title);
@@ -32,10 +32,19 @@ for (const { path, lang } of pages) {
       await expect(page.locator('body > footer')).toContainText(t.footer.sourcesTitle);
     });
 
-    test('demands run down the columns: 1-2-3, then 4-5', async ({ page }, { project }) => {
-      const boxes = await page
-        .locator('#petition ol > li')
-        .evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map(({ x, y }) => ({ x, y })));
+    test('facts are numbered 01/02/03 with a label, in the accent and monospace', async ({ page }) => {
+      const ids = Object.keys(t.facts) as (keyof typeof t.facts)[];
+      const numbers = page.locator('#petition [data-fact-number]');
+      await expect(numbers).toHaveText(ids.map((id, i) => `0${i + 1} / ${t.facts[id].label}`));
+      const style = await numbers.first().evaluate((e) => ({ color: getComputedStyle(e).color, font: getComputedStyle(e).fontFamily }));
+      expect(style.color).toBe('rgb(200, 50, 38)');
+      expect(style.font).toMatch(/mono/i);
+    });
+
+    test('demands are numbered cards in rows: 1-2, 3-4, then 5 across', async ({ page }, { project }) => {
+      const items = page.locator('#petition ol > li');
+      await expect(items.locator('[data-demand-number]')).toHaveText(['01', '02', '03', '04', '05']);
+      const boxes = await items.evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map(({ x, y, width }) => ({ x, y, width })));
       expect(boxes).toHaveLength(5);
       // DOM order is petition order on every viewport.
       if (project.name !== 'desktop') {
@@ -43,13 +52,20 @@ for (const { path, lang } of pages) {
         return;
       }
       const [a, b, c, d, e] = boxes;
-      for (const p of [b, c]) expect(p.x).toBeCloseTo(a.x, 0);
-      expect(e.x).toBeCloseTo(d.x, 0);
-      expect(d.x).not.toBeCloseTo(a.x, 0);
-      expect(a.y).toBeLessThan(b.y);
-      expect(b.y).toBeLessThan(c.y);
-      expect(d.y).toBeCloseTo(a.y, 0);
-      expect(d.y).toBeLessThan(e.y);
+      expect(b.y).toBeCloseTo(a.y, 0);
+      expect(d.y).toBeCloseTo(c.y, 0);
+      expect(c.y).toBeGreaterThan(a.y);
+      expect(e.y).toBeGreaterThan(c.y);
+      // The first card of a row is on the inline-start side.
+      if (lang === 'he') expect(a.x).toBeGreaterThan(b.x);
+      else expect(a.x).toBeLessThan(b.x);
+      expect(e.width).toBeGreaterThan(a.width * 2);
+    });
+
+    test('block 7 carries the note and the link to the full petition text', async ({ page }) => {
+      await expect(page.locator('#final')).toContainText(t.sign.note);
+      const full = page.locator('#final a:not([data-sign])', { hasText: t.sign.fullText });
+      await expect(full).toHaveAttribute('href', PETITION_URL);
     });
 
     test('has header, main and footer landmarks', async ({ page }) => {
@@ -80,14 +96,10 @@ for (const { path, lang } of pages) {
       }
     });
 
-    test('has exactly 3 inline Sign links to the config URL, same tab', async ({ page }) => {
+    test('has exactly 2 inline Sign links to the config URL, same tab', async ({ page }) => {
       const signs = page.locator('main a[data-sign]');
-      await expect(signs).toHaveCount(3);
-      expect(await signs.evaluateAll((els) => els.map((e) => e.getAttribute('data-sign')))).toEqual([
-        'hero',
-        'petition',
-        'final',
-      ]);
+      await expect(signs).toHaveCount(2);
+      expect(await signs.evaluateAll((els) => els.map((e) => e.getAttribute('data-sign')))).toEqual(['hero', 'final']);
       for (const a of await signs.all()) {
         await expect(a).toHaveAttribute('href', PETITION_URL);
         await expect(a).toHaveAccessibleName(t.sign.label);

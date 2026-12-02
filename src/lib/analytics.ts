@@ -1,7 +1,7 @@
 import type { Lang } from '../i18n';
 
 /** Where a Sign button sits on the page (FR-15). */
-export const SIGN_POSITIONS = ['hero', 'petition', 'final', 'sticky'] as const;
+export const SIGN_POSITIONS = ['hero', 'final', 'sticky'] as const;
 export type SignPosition = (typeof SIGN_POSITIONS)[number];
 
 /** The GoatCounter event path for a Sign click. */

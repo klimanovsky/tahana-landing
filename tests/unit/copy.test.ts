@@ -55,6 +55,12 @@ describe('length limits (SPEC §5)', () => {
   }
 });
 
+describe('fact labels (block 2)', () => {
+  it('every fact has a one-word label in each language', () => {
+    for (const lang of langs) for (const f of facts) expect(wordCount(dict(lang).facts[f.id].label), `${lang} ${f.id}`).toBe(1);
+  });
+});
+
 describe('hero line (block 1)', () => {
   it('the coordinates match the cited source (Wikipedia, 2026-12-02)', () => {
     expect(location.coordinates).toBe('32°03′21″N 34°46′48″E');

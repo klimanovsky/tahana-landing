@@ -1,4 +1,5 @@
 ---
+import { PETITION_URL } from '../config';
 import { dictFor, type Lang } from '../i18n';
 import SignButton from './SignButton.astro';
 
@@ -14,5 +15,7 @@ const t = dictFor(Astro.props.lang);
   </h2>
   <p data-reveal class="mt-5 text-xl md:text-2xl">{t.final.tagline}</p>
   <div data-reveal class="mt-8"><SignButton position="final" lang={Astro.props.lang} /></div>
+  <p class="mt-5">{t.sign.note}</p>
+  <p class="mt-2"><a href={PETITION_URL} class="underline underline-offset-4">{t.sign.fullText}</a></p>
   <p class="mt-5 text-muted">{t.final.share}</p>
 </section>

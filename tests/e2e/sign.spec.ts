@@ -5,7 +5,7 @@ import { pages } from './helpers';
 
 const ATZUMA = `${new URL(PETITION_URL).origin}/**`;
 const COUNT = /goatcounter\.com\/count/;
-const INLINE = ['hero', 'petition', 'final'] as const;
+const INLINE = ['hero', 'final'] as const;
 const ANALYTICS_OFF = 'analytics is off until GOATCOUNTER_CODE is set';
 
 /** Atzuma is stubbed so a click lands on a local page instead of the real form. */
@@ -23,7 +23,7 @@ for (const { path, lang } of pages) {
     test('FR-4: with UTM parameters in the page URL, the links still have none', async ({ page }) => {
       await page.goto(`${path}?utm_source=x&utm_campaign=y`);
       const hrefs = await page.locator('a[data-sign]').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
-      expect(hrefs.length).toBeGreaterThanOrEqual(3);
+      expect(hrefs.length).toBe(INLINE.length + 1); // plus the sticky one
       for (const href of hrefs) expect(href).toBe(PETITION_URL);
     });
 
@@ -42,10 +42,6 @@ for (const { path, lang } of pages) {
       if (vp.width < 768) expect(box.y + box.height).toBeGreaterThan(vp.height - 80); // bottom bar
       else expect(box.y).toBeLessThan(80); // top bar
 
-      await centre(page, 'a[data-sign="petition"]');
-      await expect(bar).toBeHidden();
-      await centre(page, '#timeline li:last-child');
-      await expect(bar).toBeVisible();
       await centre(page, 'a[data-sign="final"]');
       await expect(bar).toBeHidden();
       await page.evaluate(() => window.scrollTo(0, 0));
