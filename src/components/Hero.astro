@@ -35,8 +35,8 @@ const t = dictFor(lang);
     >
       <bdi dir="ltr">{location.coordinates}</bdi>
       <span>
-        <!-- Hebrew has no monospaced cut and must not be letter-spaced. -->
-        <span class="font-sans font-bold tracking-normal">{t.hero.architect}</span> · <bdi dir="ltr">{location.years}</bdi>
+        <!-- Hebrew must not be letter-spaced. -->
+        <span class="font-bold tracking-normal">{t.hero.architect}</span> · <bdi dir="ltr">{location.years}</bdi>
       </span>
     </p>
     <h1 id="hero-title" class="mt-3 text-sm font-bold md:mt-5 md:text-base">{t.hero.title}</h1>

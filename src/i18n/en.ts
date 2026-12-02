@@ -80,6 +80,10 @@ export const en = {
   // Block 4
   timeline: {
     title: 'The building’s story',
+    hint: 'Scroll left for history, right for the next steps.',
+    earlier: 'Earlier',
+    later: 'Later',
+    kind: { past: 'History', next: 'Next step', later: 'Later' },
     entries: {
       plan: 'Ram Karmi’s first plan combines the bus station with housing, hotels, offices, shops and even a shared garden on the roof.',
       cornerstone:

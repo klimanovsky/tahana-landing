@@ -29,8 +29,7 @@ const highlight = (text: string) => splitAround(text, '16,000');
       facts.map((f, i) => (
         <li data-reveal class="border-t-2 border-ink pt-6">
           <p data-fact-number class="font-mono text-sm font-bold text-accent">
-            {/* The monospace stack has no Hebrew, so the label keeps the text face. */}
-            {num(i)} / <span class="font-sans">{t.facts[f.id].label}</span>
+            {num(i)} / {t.facts[f.id].label}
           </p>
           <h3 class="mt-2 text-xl font-bold">
             {(() => {

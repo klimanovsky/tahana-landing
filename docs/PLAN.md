@@ -397,8 +397,9 @@ Branch `design-revision`. SPEC v2.5 (2026-12-02), based on the Lovable draft in
 - [x] Step 3. The petition in brief (block 2): numbered facts and demand cards;
       block 3 (the second Sign) is removed, its note and full-text link move to
       block 7; the atrium photo moves to the photo strip (step 5).
-- [ ] Step 4. Horizontal timeline (block 4, FR-12): opens on the nearest
-      upcoming milestone, picked from the current date.
+- [x] Step 4. Horizontal timeline (block 4, FR-12): opens on the nearest
+      upcoming milestone, picked from the current date. Hebrew inside
+      monospaced labels uses the text face through a Hebrew-only alias.
 - [ ] Step 5. Photo strip and lightbox (block 5, FR-17/18) with the photos we
       have.
 - [ ] Step 6. Smart sticky bar (FR-2): on desktop only on scrolling up.

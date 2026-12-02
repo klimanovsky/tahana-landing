@@ -1,7 +1,22 @@
 @import 'tailwindcss';
 
+/*
+ * Monospaced labels have no Hebrew glyphs, so system fonts would step in with a
+ * mismatched face. This alias covers only the Hebrew block, with the same file the
+ * text face already loads; digits and Latin stay monospaced.
+ */
+@font-face {
+  font-family: 'Hebrew in mono';
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  src: url('@fontsource-variable/noto-sans-hebrew/files/noto-sans-hebrew-hebrew-wdth-normal.woff2') format('woff2-variations');
+  unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+
 @theme {
   --font-sans: 'Noto Sans Hebrew Variable', system-ui, sans-serif;
+  --font-mono: 'Hebrew in mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Architectural Archive (SPEC §3): light stone, ink, one brick accent. */
   --color-cream: #faf8f3;

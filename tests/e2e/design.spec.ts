@@ -65,12 +65,5 @@ for (const { path, lang } of pages) {
       await expect(page.locator('[data-mark]')).toHaveCount(0);
     });
 
-    test('upcoming timeline entries have accent markers, past ones ink', async ({ page }) => {
-      const colors = await page
-        .locator('#timeline li > span[aria-hidden]')
-        .evaluateAll((els) => els.map((e) => getComputedStyle(e).backgroundColor));
-      expect(colors.slice(-3)).toEqual([ACCENT, ACCENT, ACCENT]);
-      expect(colors[0]).toBe('rgb(16, 16, 16)');
-    });
   });
 }

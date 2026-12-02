@@ -70,3 +70,13 @@ describe('colour contrast (SPEC §3, WCAG AA)', () => {
     ]));
   it('ratio helper matches a known value', () => expect(ratio('#000000', '#ffffff')).toBeCloseTo(21, 5));
 });
+
+describe('monospaced labels (SPEC §3)', () => {
+  const css = readFileSync('src/styles/global.css', 'utf8');
+  it('Hebrew inside them uses the text face: a Hebrew-only alias leads the stack', () => {
+    expect(css).toMatch(/--font-mono:\s*'Hebrew in mono',\s*ui-monospace/);
+    const face = css.match(/@font-face\s*{[^}]*'Hebrew in mono'[^}]*}/)?.[0] ?? '';
+    expect(face).toContain('noto-sans-hebrew-hebrew-wdth-normal.woff2');
+    expect(face).toMatch(/unicode-range:\s*U\+0590-05FF, U\+FB1D-FB4F;/);
+  });
+});

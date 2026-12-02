@@ -2,9 +2,15 @@
 import { milestones } from '../config';
 import { timeline } from '../data/content';
 import { dictFor, type Lang } from '../i18n';
-import { formatEventDate } from '../lib/dates';
+import { formatEventDate, nextIndex, toRange } from '../lib/dates';
 import SourceRefs from './SourceRefs.astro';
 
+/**
+ * FR-12: a horizontal, typographic timeline in chronological order. Each card is
+ * past, next (the nearest upcoming milestone) or later. The build date sets the
+ * states, so they are right without JS; the script re-checks them against today
+ * and opens the track on the next card.
+ */
 interface Props {
   lang: Lang;
 }
@@ -12,100 +18,142 @@ const { lang } = Astro.props;
 const t = dictFor(lang);
 
 const entries = timeline.map((e) => {
-  if (typeof e.when === 'number') return { ...e, label: String(e.when), datetime: String(e.when), upcoming: false };
+  if (typeof e.when === 'number') return { ...e, label: String(e.when), datetime: String(e.when), end: null };
   const m = milestones[e.when];
   return {
     ...e,
     label: formatEventDate(m, lang, 'label'),
     datetime: m.kind === 'day' ? m.date : undefined,
-    upcoming: true,
+    end: toRange(m)[1],
   };
 });
+const next = nextIndex(
+  entries.map((e) => e.end),
+  new Date(),
+);
+const state = (i: number) => (next === -1 || i < next ? 'past' : i === next ? 'next' : 'later');
+const kinds = ['past', 'next', 'later'] as const;
 ---
 
-<section id="timeline" aria-labelledby="timeline-title" class="mx-auto max-w-3xl px-4 py-16 md:py-24">
-  <h2 id="timeline-title" data-reveal class="text-4xl font-display md:text-6xl">{t.timeline.title}</h2>
-  <div class="relative mt-10">
-    <span aria-hidden="true" data-timeline-fill class="absolute inset-y-0 -start-px w-1 bg-accent"></span>
-    <ol class="border-s-2 border-ink">
+<section id="timeline" aria-labelledby="timeline-title" class="py-20 md:py-32">
+  <div class="mx-auto max-w-6xl px-4 md:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink pb-6">
+      <div>
+        <h2 id="timeline-title" data-reveal class="text-4xl font-display md:text-6xl">{t.timeline.title}</h2>
+        <p class="mt-2 text-sm text-muted">{t.timeline.hint}</p>
+      </div>
+      <div class="flex gap-2">
+        {
+          (['earlier', 'later'] as const).map((dir) => (
+            <button
+              type="button"
+              hidden
+              data-timeline-step={dir}
+              aria-label={t.timeline[dir]}
+              class="min-h-11 min-w-11 border border-ink/20 font-mono hover:bg-ink hover:text-cream"
+            >
+              {/* Drawn for LTR (earlier = left) and mirrored in RTL. */}
+              <span aria-hidden="true" class="inline-block rtl:-scale-x-100">{dir === 'earlier' ? '←' : '→'}</span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <ol
+    tabindex="0"
+    aria-labelledby="timeline-title"
+    class="mx-auto mt-2 flex max-w-6xl snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-4 motion-safe:scroll-smooth py-6 [scrollbar-width:thin] md:gap-6 md:px-8"
+  >
     {
-      entries.map((e) => (
-        <li data-reveal class="relative pb-8 ps-6 last:pb-0">
-          <span
-            aria-hidden="true"
-            data-dot
-            class:list={[
-              'absolute -start-[9px] top-1.5 size-4 rounded-full border-2 border-ink',
-              e.upcoming ? 'bg-accent' : 'bg-ink',
-            ]}
-          />
-          <p class="text-2xl font-display">
+      entries.map((e, i) => (
+        <li
+          data-state={state(i)}
+          data-end={e.end?.toISOString().slice(0, 10)}
+          class="flex w-[17.5rem] shrink-0 snap-center flex-col border bg-white/70 p-6 sm:w-80"
+        >
+          <p class="font-mono text-xs text-muted">
+            {kinds.map((k) => (
+              <span data-kind={k}>• {t.timeline.kind[k]}</span>
+            ))}
+          </p>
+          <p class="mt-3 text-2xl font-display">
             <time datetime={e.datetime}>{e.label}</time>
           </p>
-          <p class="mt-1">
+          <p class="mt-3 text-sm leading-relaxed">
             {t.timeline.entries[e.id]}
             <SourceRefs ids={e.sources} lang={lang} />
           </p>
         </li>
       ))
     }
-    </ol>
-  </div>
+  </ol>
 </section>
 
 <style>
-  /* FR-12: the script sets --fill (0–1); without it the line stays plain ink. */
-  [data-timeline-fill] {
-    transform-origin: top;
-    transform: scaleY(var(--fill, 0));
+  /* Past: solid hairline. Next: framed in the accent. Later: dashed. */
+  li[data-state='past'] {
+    border-color: color-mix(in srgb, var(--color-ink) 15%, transparent);
   }
-  [data-active] [data-dot] {
-    scale: 1.5;
+  li[data-state='next'] {
+    border: 2px solid var(--color-accent);
+    background: #fff;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 10%, transparent);
   }
-  [data-active] time {
-    box-shadow: inset 0 -0.35em 0 var(--color-accent);
+  li[data-state='next'] time,
+  li[data-state='next'] [data-kind] {
+    color: var(--color-accent);
+    font-weight: 700;
   }
-  @media (prefers-reduced-motion: no-preference) {
-    [data-dot] {
-      transition: scale 200ms ease-out;
-    }
+  li[data-state='later'] {
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--color-ink) 30%, transparent);
+    background: color-mix(in srgb, var(--color-ink) 3%, transparent);
+  }
+  /* Only the label of the card's own state is shown. */
+  li:not([data-state='past']) [data-kind='past'],
+  li:not([data-state='next']) [data-kind='next'],
+  li:not([data-state='later']) [data-kind='later'] {
+    display: none;
   }
 </style>
 
 <script>
-  // FR-12: fill the line down to the viewport centre and mark the entry nearest it. Off under reduced motion.
-  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    const fill = document.querySelector<HTMLElement>('[data-timeline-fill]')!;
-    const entries = [...document.querySelectorAll('#timeline li')];
-    let active: Element | undefined;
-    let queued = false;
-    const update = () => {
-      queued = false;
-      // All layout reads first, then the writes: no forced style recalc per frame.
-      const mid = innerHeight / 2;
-      const r = fill.parentElement!.getBoundingClientRect();
-      let next: Element | undefined;
-      if (r.bottom > 0 && r.top < innerHeight) {
-        let best = Infinity;
-        for (const e of entries) {
-          const b = e.getBoundingClientRect();
-          const d = Math.abs(b.top + b.height / 2 - mid);
-          if (d < best) [best, next] = [d, e];
-        }
-      }
-      fill.style.setProperty('--fill', String(Math.min(Math.max((mid - r.top) / r.height, 0), 1)));
-      if (next === active) return;
-      active?.removeAttribute('data-active');
-      next?.setAttribute('data-active', '');
-      active = next;
-    };
-    const schedule = () => {
-      if (!queued) requestAnimationFrame(update);
-      queued = true;
-    };
-    // Resize too: rotation, a viewport change or a late font swap moves the centre without a scroll.
-    addEventListener('scroll', schedule, { passive: true });
-    addEventListener('resize', schedule, { passive: true });
-    update();
+  import { nextIndex } from '../lib/dates';
+
+  // FR-12: re-pick the states for today, open the track on the next card (or the
+  // last one once all have passed) and show the paging buttons. Only the track
+  // scrolls, never the page.
+  const track = document.querySelector<HTMLOListElement>('#timeline ol')!;
+  const cards = [...track.children] as HTMLElement[];
+  const next = nextIndex(
+    cards.map((c) => (c.dataset.end ? new Date(`${c.dataset.end}T00:00:00Z`) : null)),
+    new Date(),
+  );
+  cards.forEach((c, i) => (c.dataset.state = next === -1 || i < next ? 'past' : i === next ? 'next' : 'later'));
+
+  // The delta is in screen pixels, so it is right in RTL too; smoothness comes from CSS (motion-safe).
+  const centreOn = (card: Element) => {
+    const c = card.getBoundingClientRect();
+    const r = track.getBoundingClientRect();
+    track.scrollLeft += c.left + c.width / 2 - (r.left + r.width / 2);
+  };
+  centreOn(cards[next === -1 ? cards.length - 1 : next]);
+
+  /** The card nearest the track's centre. */
+  const current = () => {
+    const r = track.getBoundingClientRect();
+    const mid = r.left + r.width / 2;
+    const d = cards.map((c) => Math.abs(c.getBoundingClientRect().left + c.offsetWidth / 2 - mid));
+    return d.indexOf(Math.min(...d));
+  };
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-timeline-step]')) {
+    const step = button.dataset.timelineStep === 'later' ? 1 : -1;
+    button.addEventListener('click', () => {
+      const i = Math.min(Math.max(current() + step, 0), cards.length - 1);
+      centreOn(cards[i]);
+    });
+    button.hidden = false;
   }
 </script>
