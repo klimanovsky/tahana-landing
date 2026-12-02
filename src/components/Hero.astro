@@ -38,6 +38,10 @@ const t = dictFor(lang);
         <!-- Hebrew must not be letter-spaced. -->
         <span class="font-bold tracking-normal">{t.hero.architect}</span> · <bdi dir="ltr">{location.years}</bdi>
       </span>
+      <!-- FR-12b: to block 5; the arrow points up and forward, mirrored in RTL. -->
+      <a href="#photos" class="tracking-normal underline underline-offset-4 hover:text-accent">
+        [{t.gallery.title} <span aria-hidden="true" class="inline-block rtl:-scale-x-100">↗</span>]
+      </a>
     </p>
     <h1 id="hero-title" class="mt-3 text-sm font-bold md:mt-5 md:text-base">{t.hero.title}</h1>
     <p class="mt-1 text-5xl font-display text-balance md:text-8xl">{t.hero.slogan}</p>

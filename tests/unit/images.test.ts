@@ -25,6 +25,22 @@ describe('photo registry (SPEC §5, criterion 10)', () => {
     }
   });
 
+  it('every entry has a year, a tile shape and a caption in both languages (FR-17)', () => {
+    for (const [id, p] of entries) {
+      expect(p.year, id).toBeGreaterThanOrEqual(1960);
+      expect(['wide', 'portrait', 'square'], id).toContain(p.aspect);
+    }
+    for (const lang of Object.keys(languages) as Lang[]) {
+      const captions = languages[lang].dict.captions as Record<string, string>;
+      expect(Object.keys(captions).sort(), lang).toEqual(entries.map(([id]) => id).sort());
+    }
+  });
+
+  it('the dates are the ones on the source pages (checked 2026-12-02)', () => {
+    expect([photos['station-aerial'].year, 'circa' in photos['station-aerial']]).toEqual([2023, false]);
+    expect([photos['atrium-ramps'].year, photos['atrium-ramps'].circa]).toEqual([2015, true]);
+  });
+
   it('every file in src/assets/photos is in the registry, and the other way round', () => {
     const files = readdirSync('src/assets/photos').filter((f) => !f.startsWith('.'));
     expect(files.sort()).toEqual(entries.map(([, p]) => p.file).sort());

@@ -108,6 +108,22 @@ export const he = {
     },
   },
 
+  // Block 5
+  gallery: {
+    title: 'צילומים',
+    hint: 'הסדר מתחלף בכל ביקור. לחצו על צילום כדי להגדיל אותו.',
+    viewer: 'צפייה בצילום',
+    close: 'סגירה',
+    prev: 'הקודם',
+    next: 'הבא',
+    circa: 'בסביבות {year}',
+  },
+  /** Photo strip captions, keyed by id in src/data/images.ts. */
+  captions: {
+    'station-aerial': 'רציפי הגג מהאוויר',
+    'atrium-ramps': 'האטריום: מרפסות בטון ומדרגות נעות',
+  },
+
   // Block 7
   final: {
     slogan: 'מוציאים את האוטובוסים. משאירים את הבניין.',

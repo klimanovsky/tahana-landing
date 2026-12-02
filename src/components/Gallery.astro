@@ -1,0 +1,190 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import { photos, type PhotoId } from '../data/images';
+import { dictFor, type Lang } from '../i18n';
+import { fill } from '../lib/text';
+import Photo from './Photo.astro';
+
+/**
+ * FR-17/18: a horizontal strip of every registry photo. Each tile is a link to
+ * the large image, so it works without JS; the script shuffles the tiles and
+ * opens them in a lightbox (a native modal <dialog>) instead.
+ */
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = dictFor(lang);
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*', { eager: true });
+
+/** Tile width per shape, at the strip's height (h-72, md:h-96). */
+const shapes = {
+  wide: { class: 'aspect-video', sizes: '(min-width: 48rem) 683px, 512px', widths: [512, 683, 1024, 1366] },
+  portrait: { class: 'aspect-[3/4]', sizes: '(min-width: 48rem) 288px, 216px', widths: [216, 288, 432, 576] },
+  square: { class: 'aspect-square', sizes: '(min-width: 48rem) 384px, 288px', widths: [288, 384, 576, 768] },
+};
+
+const items = await Promise.all(
+  (Object.entries(photos) as [PhotoId, (typeof photos)[PhotoId]][]).map(async ([id, p]) => {
+    const full = await getImage({ src: files[`../assets/photos/${p.file}`].default, width: 1600, format: 'webp', quality: 70 });
+    const year = 'circa' in p ? fill(t.gallery.circa, { year: String(p.year) }) : String(p.year);
+    return { id, p, full, year, shape: shapes[p.aspect] };
+  }),
+);
+---
+
+<section id="photos" aria-labelledby="photos-title" class="py-20 md:py-32">
+  <div class="mx-auto max-w-6xl px-4 md:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink pb-6">
+      <div>
+        <h2 id="photos-title" data-reveal class="text-4xl font-display md:text-6xl">{t.gallery.title}</h2>
+        <p class="mt-2 text-sm text-muted">{t.gallery.hint}</p>
+      </div>
+      <span aria-hidden="true" class="font-mono text-xs tracking-widest text-muted">
+        [ <bdi dir="ltr">{String(items.length).padStart(2, '0')}</bdi> ]
+      </span>
+    </div>
+  </div>
+
+  <ul
+    tabindex="0"
+    aria-labelledby="photos-title"
+    class="mx-auto mt-2 flex max-w-6xl snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-4 py-6 [scrollbar-width:thin] md:px-8"
+  >
+    {
+      items.map(({ id, p, full, year, shape }) => (
+        <li class="shrink-0 snap-center">
+          <a
+            href={full.src}
+            data-photo-link={id}
+            data-full={full.src}
+            data-caption={t.captions[id]}
+            data-year={year}
+            data-author={p.author}
+            data-licence={p.licence}
+            class:list={['block h-72 cursor-zoom-in bg-ink/5 md:h-96', shape.class]}
+          >
+            <Photo id={id} lang={lang} widths={shape.widths} sizes={shape.sizes} class="h-full w-full object-cover" />
+          </a>
+          <p class="mt-2 text-xs text-muted">
+            <bdi class="font-mono">{year}</bdi> · {t.captions[id]} · <bdi>{p.author}</bdi>
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <dialog
+    aria-label={t.gallery.viewer}
+    class="m-0 h-dvh max-h-none w-full max-w-none bg-ink/95 p-4 text-cream backdrop:bg-ink/80 open:flex open:flex-col md:p-8"
+  >
+    <div class="flex items-center justify-between border-b border-cream/20 pb-4">
+      <span data-counter dir="ltr" class="font-mono text-xs tracking-widest text-cream/80"></span>
+      <button
+        type="button"
+        data-close
+        class="min-h-11 border border-cream/30 px-4 font-mono text-sm hover:bg-cream hover:text-ink focus-visible:outline-cream"
+      >
+        <span aria-hidden="true">✕ </span>{t.gallery.close}
+      </button>
+    </div>
+    <div data-stage class="flex min-h-0 flex-1 items-center justify-center py-4"></div>
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-cream/20 pt-4">
+      <div>
+        <p data-caption class="font-bold"></p>
+        <!-- Each part isolated, so mixed Hebrew and Latin keep their order in RTL. -->
+        <p class="font-mono text-xs text-cream/80">
+          <bdi data-year></bdi> · <bdi data-author></bdi> · <bdi data-licence></bdi>
+        </p>
+      </div>
+      <div class="flex gap-2">
+        {
+          (['prev', 'next'] as const).map((dir) => (
+            <button
+              type="button"
+              data-step={dir}
+              aria-label={t.gallery[dir]}
+              class="min-h-11 min-w-11 border border-cream/30 font-mono hover:bg-cream hover:text-ink focus-visible:outline-cream"
+            >
+              {/* Drawn for LTR and mirrored in RTL. */}
+              <span aria-hidden="true" class="inline-block rtl:-scale-x-100">{dir === 'prev' ? '←' : '→'}</span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </dialog>
+</section>
+
+<script>
+  import { shuffle } from '../lib/shuffle';
+
+  const section = document.getElementById('photos')!;
+  const track = section.querySelector('ul')!;
+  // FR-17: a new order on every visit. The strip keeps its size, so nothing shifts.
+  track.append(...shuffle([...track.children]));
+
+  // FR-12b: the hero chip glides here when motion is allowed; without JS it simply jumps.
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    for (const a of document.querySelectorAll('a[href="#photos"]')) {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        section.scrollIntoView({ behavior: 'smooth' });
+        history.pushState(null, '', '#photos');
+      });
+    }
+  }
+
+  const dialog = section.querySelector('dialog')!;
+  const stage = dialog.querySelector<HTMLElement>('[data-stage]')!;
+  const counter = dialog.querySelector<HTMLElement>('[data-counter]')!;
+  const caption = dialog.querySelector<HTMLElement>('[data-caption]')!;
+  const parts = (['year', 'author', 'licence'] as const).map((k) => [k, dialog.querySelector<HTMLElement>(`[data-${k}]`)!] as const);
+  const links = () => [...track.querySelectorAll<HTMLAnchorElement>('[data-photo-link]')];
+  const pad = (n: number) => String(n).padStart(2, '0');
+  let index = 0;
+
+  const show = (i: number) => {
+    const all = links();
+    index = (i + all.length) % all.length;
+    const link = all[index];
+    const img = new Image();
+    img.src = link.dataset.full!;
+    img.alt = link.querySelector('img')!.alt;
+    img.className = 'max-h-full max-w-full object-contain'; // the stage is ≤ 85vh between header and footer
+    stage.replaceChildren(img);
+    counter.textContent = `[ ${pad(index + 1)} / ${pad(all.length)} ]`;
+    caption.textContent = link.dataset.caption!;
+    for (const [k, el] of parts) el.textContent = link.dataset[k]!;
+  };
+
+  track.addEventListener('click', (e) => {
+    const link = (e.target as Element).closest<HTMLAnchorElement>('[data-photo-link]');
+    if (!link) return;
+    e.preventDefault();
+    show(links().indexOf(link));
+    // Focus returns to the tile when the dialog closes (native showModal behaviour).
+    dialog.showModal();
+  });
+  dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+  for (const b of dialog.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+    b.addEventListener('click', () => show(index + (b.dataset.step === 'next' ? 1 : -1)));
+  }
+  // A click on the backdrop or the empty stage closes it; so does Esc (native).
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog || e.target === stage) dialog.close();
+  });
+  // Arrow keys page in reading direction.
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const forward = (e.key === 'ArrowRight') === (document.dir !== 'rtl');
+    show(index + (forward ? 1 : -1));
+  });
+  // A swipe down closes it.
+  let startY = 0;
+  dialog.addEventListener('touchstart', (e) => (startY = e.touches[0].clientY), { passive: true });
+  dialog.addEventListener('touchend', (e) => {
+    if (e.changedTouches[0].clientY - startY > 80) dialog.close();
+  });
+</script>

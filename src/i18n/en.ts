@@ -106,6 +106,22 @@ export const en = {
     },
   },
 
+  // Block 5
+  gallery: {
+    title: 'Photos',
+    hint: 'The order changes on every visit. Tap a photo to enlarge it.',
+    viewer: 'Photo viewer',
+    close: 'Close',
+    prev: 'Previous',
+    next: 'Next',
+    circa: 'c. {year}',
+  },
+  /** Photo strip captions, keyed by id in src/data/images.ts. */
+  captions: {
+    'station-aerial': 'The rooftop platforms from the air',
+    'atrium-ramps': 'The atrium: concrete balconies and escalators',
+  },
+
   // Block 7
   final: {
     slogan: 'Buses out. Building stays.',

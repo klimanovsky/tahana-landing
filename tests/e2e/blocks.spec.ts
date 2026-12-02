@@ -7,7 +7,7 @@ import { formatEventDate } from '../../src/lib/dates';
 import { fill, leaves } from '../../src/lib/text';
 import { pages } from './helpers';
 
-const BLOCKS = ['hero', 'petition', 'timeline', 'final'];
+const BLOCKS = ['hero', 'petition', 'timeline', 'photos', 'final'];
 const HEBREW = /[֐-׿]/;
 
 for (const { path, lang } of pages) {
@@ -20,7 +20,7 @@ for (const { path, lang } of pages) {
       await page.goto(path);
     });
 
-    test('has blocks 1, 2, 4, 7 in SPEC order, then the footer', async ({ page }) => {
+    test('has blocks 1, 2, 4, 5, 7 in SPEC order, then the footer', async ({ page }) => {
       const ids = await page.locator('main > section[id]').evaluateAll((els) => els.map((e) => e.id));
       expect(ids).toEqual(BLOCKS);
       await expect(page.locator('#hero h1')).toHaveText(t.hero.title);
