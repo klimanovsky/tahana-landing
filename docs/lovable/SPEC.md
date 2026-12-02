@@ -1,3 +1,7 @@
+> **Archived. Kept only as a record of what the Lovable draft v2.4 proposed.**
+> It is not the specification: `docs/SPEC.md` (v2.5) is, and it wins wherever
+> the two differ. Do not take requirements, facts or dates from this file.
+
 # Tahana Merkazit petition landing: specification
 
 Status: draft v2.4, 2026-12-02. Launch target: **6 December 2026**.
