@@ -1,13 +1,13 @@
 ---
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
-import { photos, type PhotoId } from '../data/images';
+import { photos, stripIds } from '../data/images';
 import { dictFor, type Lang } from '../i18n';
-import { fill } from '../lib/text';
 import Photo from './Photo.astro';
 
 /**
- * FR-17/18: a horizontal strip of every registry photo. Each tile is a link to
+ * FR-17/18: a horizontal strip of the photos (the hero's is not repeated), one height,
+ * each in its own proportions, with no captions (own photos). Each tile is a link to
  * the large image, so it works without JS; the script shuffles the tiles and
  * opens them in a lightbox (a native modal <dialog>) instead.
  */
@@ -18,18 +18,21 @@ const { lang } = Astro.props;
 const t = dictFor(lang);
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*', { eager: true });
 
-/** Tile width per shape, at the strip's height (h-72, md:h-96). */
-const shapes = {
-  wide: { class: 'aspect-video', sizes: '(min-width: 48rem) 683px, 512px', widths: [512, 683, 1024, 1366] },
-  portrait: { class: 'aspect-[3/4]', sizes: '(min-width: 48rem) 288px, 216px', widths: [216, 288, 432, 576] },
-  square: { class: 'aspect-square', sizes: '(min-width: 48rem) 384px, 288px', widths: [288, 384, 576, 768] },
-};
+/** Strip heights in px (h-72, md:h-96); each tile is as wide as its photo's own proportions allow. */
+const H = { base: 288, md: 384 };
 
 const items = await Promise.all(
-  (Object.entries(photos) as [PhotoId, (typeof photos)[PhotoId]][]).map(async ([id, p]) => {
-    const full = await getImage({ src: files[`../assets/photos/${p.file}`].default, width: 1600, format: 'webp', quality: 70 });
-    const year = 'circa' in p ? fill(t.gallery.circa, { year: String(p.year) }) : String(p.year);
-    return { id, p, full, year, shape: shapes[p.aspect] };
+  stripIds.map(async (id) => {
+    const src = files[`../assets/photos/${photos[id].file}`].default;
+    const full = await getImage({ src, width: 1600, format: 'webp', quality: 70 });
+    const w = (h: number) => Math.round((h * src.width) / src.height);
+    return {
+      id,
+      full,
+      ratio: `${src.width} / ${src.height}`,
+      sizes: `(min-width: 48rem) ${w(H.md)}px, ${w(H.base)}px`,
+      widths: [w(H.base), w(H.md), w(H.base * 2), w(H.md * 2)],
+    };
   }),
 );
 ---
@@ -53,23 +56,17 @@ const items = await Promise.all(
     class="mx-auto mt-2 flex max-w-6xl snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-4 py-6 [scrollbar-width:thin] md:px-8"
   >
     {
-      items.map(({ id, p, full, year, shape }) => (
+      items.map(({ id, full, ratio, sizes, widths }) => (
         <li class="shrink-0 snap-center">
           <a
             href={full.src}
             data-photo-link={id}
             data-full={full.src}
-            data-caption={t.captions[id]}
-            data-year={year}
-            data-author={p.author}
-            data-licence={p.licence}
-            class:list={['block h-72 cursor-zoom-in bg-ink/5 md:h-96', shape.class]}
+            style={`aspect-ratio: ${ratio}`}
+            class="block h-72 cursor-zoom-in bg-ink/5 md:h-96"
           >
-            <Photo id={id} lang={lang} widths={shape.widths} sizes={shape.sizes} class="h-full w-full object-cover" />
+            <Photo id={id} lang={lang} widths={widths} sizes={sizes} class="h-full w-full" />
           </a>
-          <p class="mt-2 text-xs text-muted">
-            <bdi class="font-mono">{year}</bdi> · {t.captions[id]} · <bdi>{p.author}</bdi>
-          </p>
         </li>
       ))
     }
@@ -90,14 +87,7 @@ const items = await Promise.all(
       </button>
     </div>
     <div data-stage class="flex min-h-0 flex-1 items-center justify-center py-4"></div>
-    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-cream/20 pt-4">
-      <div>
-        <p data-caption class="font-bold"></p>
-        <!-- Each part isolated, so mixed Hebrew and Latin keep their order in RTL. -->
-        <p class="font-mono text-xs text-cream/80">
-          <bdi data-year></bdi> · <bdi data-author></bdi> · <bdi data-licence></bdi>
-        </p>
-      </div>
+    <div class="flex items-center justify-end border-t border-cream/20 pt-4">
       <div class="flex gap-2">
         {
           (['prev', 'next'] as const).map((dir) => (
@@ -139,8 +129,6 @@ const items = await Promise.all(
   const dialog = section.querySelector('dialog')!;
   const stage = dialog.querySelector<HTMLElement>('[data-stage]')!;
   const counter = dialog.querySelector<HTMLElement>('[data-counter]')!;
-  const caption = dialog.querySelector<HTMLElement>('[data-caption]')!;
-  const parts = (['year', 'author', 'licence'] as const).map((k) => [k, dialog.querySelector<HTMLElement>(`[data-${k}]`)!] as const);
   const links = () => [...track.querySelectorAll<HTMLAnchorElement>('[data-photo-link]')];
   const pad = (n: number) => String(n).padStart(2, '0');
   let index = 0;
@@ -155,8 +143,6 @@ const items = await Promise.all(
     img.className = 'max-h-full max-w-full object-contain'; // the stage is ≤ 85vh between header and footer
     stage.replaceChildren(img);
     counter.textContent = `[ ${pad(index + 1)} / ${pad(all.length)} ]`;
-    caption.textContent = link.dataset.caption!;
-    for (const [k, el] of parts) el.textContent = link.dataset[k]!;
   };
 
   track.addEventListener('click', (e) => {

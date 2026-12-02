@@ -1,4 +1,5 @@
 import { milestones } from '../config';
+import { HERO } from '../data/images';
 import { dictFor, languages, type Lang } from '../i18n';
 import { formatEventDate } from './dates';
 import { fill } from './text';
@@ -24,5 +25,8 @@ export function pageUrls(site: string | URL, base: string, lang: Lang) {
 export const metaDescription = (lang: Lang): string =>
   fill(dictFor(lang).meta.description, { meeting: formatEventDate(milestones.publicMeeting, lang, 'when') });
 
-/** Alt text of the OG card; quotes the hero slogan, which the card shows (FR-14). */
-export const ogImageAlt = (lang: Lang): string => fill(dictFor(lang).meta.ogImageAlt, { slogan: dictFor(lang).hero.slogan });
+/** Alt text of the OG card: the hero photo's alt and the slogan, both shown on the card (FR-14). */
+export const ogImageAlt = (lang: Lang): string => {
+  const t = dictFor(lang);
+  return fill(t.meta.ogImageAlt, { photo: t.photos[HERO], slogan: t.hero.slogan });
+};
