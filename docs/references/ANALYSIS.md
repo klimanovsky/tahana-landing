@@ -260,3 +260,34 @@ Context that shapes every recommendation below:
    right way, and a display face that has a matching Hebrew design.
 10. No menus, search, or account icons. At most an in-page anchor list and a
     language switch.
+
+---
+
+## Revision 2026-12-02: Architectural Archive
+
+The design was revised on the basis of a Lovable draft (`docs/lovable/`). The
+structure from designboom stays: the pinned photo with a sheet rising over it.
+The voice moves from a campaign poster towards an architectural archive.
+
+- **Palette.** Signal orange on cream read as a protest flyer. A light stone
+  background (`#FAF8F3`) with a brick-red accent (`#C83226`) is quieter and
+  closer to the building's materials. It still keeps a single strong colour
+  for the Sign buttons and the one date that matters now. White on brick is
+  5.3:1.
+- **No hand-drawn marks.** The arrow and the circle around "16,000" came from
+  jailhouselawyers and felt casual next to a concrete megastructure. Thick
+  ink rules, numbering (01/02/03) and the accent colour now do the pointing.
+- **Monospaced labels.** Coordinates, numbering, years and counters set in
+  the system monospace stack read as an archive index and cost no download.
+- **Horizontal timeline.** NOTES.md disliked jailhouselawyers' two-way
+  scrolling because vertical scroll drove it. Here the timeline is a
+  self-contained horizontal track that the visitor swipes or pages with
+  buttons. The page itself always scrolls vertically, and the track opens on
+  the nearest upcoming date, so the current moment is visible without
+  searching.
+- **Autonomy.** The hero no longer states the deadline; dates live only in the
+  timeline, which picks its focus from today's date. Nothing on the page goes
+  stale after December.
+- **Rule 7 above** ("the deadline is visible near the form") is replaced by
+  this autonomy rule; rule 3 (a second form after the demands) is replaced by
+  the sticky bar and the final call.

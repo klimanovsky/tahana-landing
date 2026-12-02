@@ -380,25 +380,64 @@ fonts and accent:
 
 ---
 
+## Stage 10. Design revision: Architectural Archive
+
+Branch `design-revision`. SPEC v2.5 (2026-12-02), based on the Lovable draft in
+`docs/lovable/`. Only the design and structure come from the draft; the copy in
+`src/i18n/` stays final. Each step is shown before the next one starts.
+
+- [x] Step 0. SPEC v2.5, the revision note in `docs/references/ANALYSIS.md`,
+      this stage.
+- [ ] Step 1. Design tokens: stone, brick, muted, rules, the system monospace
+      stack; the hand-drawn marks are removed; favicon and OG cards recoloured.
+- [ ] Step 2. Hero (block 1): the floating language switch, the sticky photo
+      flush to the top, the stone sheet with the monospaced line and the photos
+      chip; the deadline line is removed; the Sign button in brick with an arrow.
+- [ ] Step 3. The petition in brief (block 2): numbered facts and demand cards;
+      block 3 (the second Sign) is removed.
+- [ ] Step 4. Horizontal timeline (block 4, FR-12): opens on the nearest
+      upcoming milestone, picked from the current date.
+- [ ] Step 5. Photo strip and lightbox (block 5, FR-17/18) with the photos we
+      have.
+- [ ] Step 6. Smart sticky bar (FR-2): on desktop only on scrolling up.
+- [ ] Step 7. Final call on ink and the footer as a colophon (blocks 7, 8).
+
+**Tests first (per step):** see the plan of each step; old tests for the
+vertical timeline and the hand-drawn marks are replaced, not kept.
+
+**Done when**
+- [ ] SPEC §8 criteria 2–7 and 9 hold; `pnpm verify` is green; one PR into
+      `main`.
+
+**You check by eye**
+- [ ] Both pages on a phone and on desktop after each step.
+
+---
+
 ## After launch
 
-## Stage 10. Then / now gallery (block 5)
+## Stage 11. More photos and margin fragments (block 5, FR-11)
 - [ ] Find archival photos and check their licences (SPEC open question 5);
-      add them to the image registry.
-- [ ] Tests first: registry and alt-text tests cover the new images; pairs
-      render in order in both languages; no overflow at 360 px.
-- [ ] Done when: the gallery is live and every image has a credit.
-- [ ] You check: the pairing and captions.
+      add them to the image registry. They appear in the photo strip.
+- [ ] Photo fragments in the page margins reveal on scroll.
+- [ ] Tests first: registry and alt-text tests cover the new images; no
+      overflow at 360 px; fragments are static under reduced motion.
+- [ ] Done when: every image has a credit.
+- [ ] You check: the captions and the fragments.
 
-## Stage 11. The future and the video focus (block 6, FR-13)
-- [ ] Reuse ideas, precedents (Preston, Mäusebunker, the fish-market building)
-      with sources.
-- [ ] One muted video with a poster, lazy-loaded. When it reaches the centre of
-      the viewport (IntersectionObserver), the background darkens and the video
-      goes from tinted to full colour. Paused under reduced motion.
-- [ ] Tests first: the focus state turns on and off with scroll position;
-      under reduced motion the video does not play; the video is not fetched
-      before it nears the viewport.
-- [ ] Done when: the block is live; Lighthouse and the JS budget are still
-      green.
-- [ ] You check: the effect on a phone and on desktop.
+## Stage 12. Ambient video pauses (block 3, FR-19)
+- [ ] One or two muted loops with a poster, lazy-loaded, paused under reduced
+      motion.
+- [ ] Tests first: the video is not fetched before it nears the viewport; it
+      does not play under reduced motion.
+- [ ] Done when: Lighthouse and the JS budget are still green.
+- [ ] You check: the pauses on a phone and on desktop.
+
+## Stage 13. Video carousel (block 6, FR-20)
+- [ ] A curated list of YouTube videos with sources (SPEC open question 5).
+- [ ] Each card is a poster until activated (`youtube-nocookie.com`); the card
+      in view may play a muted preview with an unmute control.
+- [ ] Tests first: no YouTube request before activation; keyboard access;
+      mirrored in RTL.
+- [ ] Done when: Lighthouse and the JS budget are still green.
+- [ ] You check: the selection and the previews.
