@@ -419,6 +419,34 @@ vertical timeline and the hand-drawn marks are replaced, not kept.
 
 ---
 
+## Stage 10b. Own photos: hero and photo strip
+
+Branch `own-photos`. SPEC v2.6 (2026-12-02). The user's photos of 2026-11-29
+(originals in `docs/photos-all/`, not committed) replace both CC photos.
+
+- [x] Step 1. 27 photos graded with `scripts/grade-photo.mjs` into
+      `src/assets/photos/`: the hero (`towers-facade`) and 26 for the strip;
+      duplicates, blurred frames and close-ups of other artists' murals left
+      out. The CC photos are removed.
+- [x] Step 2. The registry keeps only the file; `HERO` and `stripIds`; alt
+      texts for all 27 in both languages; captions removed.
+- [x] Step 3. Hero and OG cards use the new photo; the strip shows each tile
+      in its own proportions at one height, with no captions; the lightbox
+      shows only the counter; the footer has no photo credits.
+- [x] Step 4. SPEC v2.6, CLAUDE.md, this stage.
+
+**Tests first:** the registry test (hero not in the strip, 20–30 strip
+photos, alt in both languages, no captions); e2e for tile proportions and one
+height, no caption or credit in the lightbox or the footer, the hero photo.
+
+**Done when**
+- [x] `pnpm verify` is green; one PR into `main`.
+
+**You check by eye**
+- [ ] Hero crop and the strip on a phone and on desktop.
+
+---
+
 ## After launch
 
 ## Stage 11. More photos and margin fragments (block 5, FR-11)
@@ -427,7 +455,7 @@ vertical timeline and the hand-drawn marks are replaced, not kept.
 - [ ] Photo fragments in the page margins reveal on scroll.
 - [ ] Tests first: registry and alt-text tests cover the new images; no
       overflow at 360 px; fragments are static under reduced motion.
-- [ ] Done when: every image has a credit.
+- [ ] Done when: every archival image has a credit and a licence.
 - [ ] You check: the captions and the fragments.
 
 ## Stage 12. Ambient video pauses (block 3, FR-19)

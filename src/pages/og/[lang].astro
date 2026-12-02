@@ -5,7 +5,7 @@
  * indexed, left out of the sitemap.
  */
 import Photo from '../../components/Photo.astro';
-import { photos } from '../../data/images';
+import { HERO } from '../../data/images';
 import { dictFor, languages, type Lang } from '../../i18n';
 import '@fontsource-variable/noto-sans-hebrew/wdth.css';
 import '../../styles/global.css';
@@ -14,7 +14,6 @@ export const getStaticPaths = () => Object.keys(languages).map((lang) => ({ para
 
 const lang = Astro.params.lang as Lang;
 const t = dictFor(lang);
-const photo = photos['station-aerial'];
 ---
 
 <!doctype html>
@@ -33,16 +32,13 @@ const photo = photos['station-aerial'];
       </div>
       <div class="relative">
         <Photo
-          id="station-aerial"
+          id={HERO}
           lang={lang}
           priority
           widths={[1120]}
           sizes="560px"
           class="h-full w-full object-cover object-[50%_55%]"
         />
-        <p class="absolute bottom-0 end-0 bg-ink px-3 py-1.5 text-base text-cream">
-          {t.meta.ogCredit.split(/\{(\w+)\}/).map((part, i) => (i % 2 ? <bdi>{photo[part as 'author' | 'licence']}</bdi> : part))}
-        </p>
       </div>
     </div>
   </body>

@@ -1,5 +1,6 @@
 ---
 import { location } from '../data/content';
+import { HERO } from '../data/images';
 import { dictFor, type Lang } from '../i18n';
 import Photo from './Photo.astro';
 import SignButton from './SignButton.astro';
@@ -16,7 +17,7 @@ const t = dictFor(lang);
 <section id="hero" aria-labelledby="hero-title">
   <div data-hero-media class="motion-safe:sticky motion-safe:top-0">
     <Photo
-      id="station-aerial"
+      id={HERO}
       lang={lang}
       priority
       quality={45}

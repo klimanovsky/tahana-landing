@@ -8,7 +8,6 @@ export const en = {
       'Keep Tel Aviv\'s New Central Bus Station, Ram Karmi\'s megastructure, and turn it into a place for culture. Sign before the public briefing {meeting}.',
     ogImageAlt: 'An aerial photo of the New Central Bus Station with the slogan: {slogan}',
     // On the OG card itself (CC BY-SA attribution).
-    ogCredit: 'Photo: {author}, {licence}',
   },
   lang: { name: 'English', short: 'EN' },
 
@@ -115,12 +114,6 @@ export const en = {
     close: 'Close',
     prev: 'Previous',
     next: 'Next',
-    circa: 'c. {year}',
-  },
-  /** Photo strip captions, keyed by id in src/data/images.ts. */
-  captions: {
-    'station-aerial': 'The rooftop platforms from the air',
-    'atrium-ramps': 'The atrium: concrete balconies and escalators',
   },
 
   // Block 7
@@ -134,17 +127,65 @@ export const en = {
   footer: {
     sourcesTitle: 'Sources',
     sourceRef: 'Source {n}',
-    photosTitle: 'Photos',
     accessed: 'All sources accessed {date}.',
-    via: 'via {site}',
   },
 
   /** Alt texts, keyed by id in src/data/images.ts. */
   photos: {
-    'station-aerial':
-      'Aerial view of the New Central Bus Station: long curved roofs over the bus platforms, buses on the ramps, and the low houses of south Tel Aviv around it.',
-    'atrium-ramps':
-      'Inside the station: curved concrete balconies, escalators and stairs rising through a multi-storey atrium above the shops.',
+    'towers-facade':
+      'The station’s concrete facade from below: deep cantilevered floors on angled supports and two tiled stair towers against a pale blue sky.',
+    'towers-portrait':
+      'Two tall stair towers clad in weathered white tiles rise beside the station’s stepped concrete facade.',
+    'ramp-lamp':
+      'Looking up at the edge of a bus ramp: a concrete slab on angled piers, with a lone lamp post against the clouds.',
+    'coffered-underpass':
+      'Under the bus ramps: a deep coffered concrete ceiling curves over a taxi rank, with office towers in the distance.',
+    'colonnade-people':
+      'A covered walkway under the station: a row of thick concrete piers with graffiti, people pulling shopping trolleys, taxis at the kerb.',
+    'ramp-tree':
+      'Two levels of concrete bus ramps with loudspeakers under the edge; a fig tree grows out of a crack in the upper ramp.',
+    'bus-ramps':
+      'The upper bus decks from the street: layered concrete ramps, a bus on the ramp, lamp posts and the curved roof above.',
+    'vent-tower-buses':
+      'A concrete ventilation tower with a curved metal cowl above the ramps, intercity buses on the deck and red tiled walls with white murals below.',
+    'vent-tower':
+      'Close-up of a concrete ventilation tower topped with a rusted, curved metal cowl, above a wall with painted cartoon faces.',
+    'red-tile-balcony':
+      'A rounded concrete balcony on slim piers beside a wall of red mosaic tiles, with rust streaks and a bent handrail.',
+    'red-tile-boxes':
+      'Boxes clad in red mosaic tiles jut out between angled concrete columns and narrow windows.',
+    'red-wall-palm':
+      'A long wall of red tiled bays under the concrete deck, with a palm and fig branches against the sky beside it.',
+    'mural-facade':
+      'A row of red tiled bays along the street, each painted with a large white mural, under the concrete edge of the bus deck.',
+    'ramp-mural':
+      'Looking up at the underside of a bus ramp with floodlights, above a red tiled wall painted with a woman in sunglasses among stars.',
+    'mall-sign':
+      'A rusted steel post holding the old “Tel Aviv Mall at the New Central Bus Station” sign and its colourful logo against a blue sky.',
+    'entrance-sign':
+      'A steel sign over a door reads “Entrance, Levinski St.” in Hebrew and English, with the station’s striped logo.',
+    'cinemas-sign':
+      'An old red sign reading “Cinemas” in Hebrew, under a red rail and a rough concrete ceiling.',
+    'posters-colonnade':
+      'A covered walkway along the station wall, lined with weathered paste-up portraits and graffiti; two men walk in the distance.',
+    'empty-arcade':
+      'An empty shopping arcade inside the station: closed glass shopfronts, a shiny tiled floor and strip lights fading into darkness.',
+    'arcade-fan':
+      'A long arcade of shuttered shops under a slatted ceiling, a big extractor fan in front and daylight at the far end.',
+    'tube-light':
+      'A fluorescent tube glowing faint orange on a metal beam under a perforated ceiling.',
+    'atrium-lamp':
+      'Inside the atrium: a lamp pole with a ring of floodlights in front of a red wall, under a steel truss and a ribbed roof.',
+    'round-window':
+      'A round window with a ring-shaped frame set in a deep red wall between white concrete beams.',
+    'atrium-stair':
+      'A white concrete stair winds up beside ochre and red walls in the atrium, under a white tiled ceiling with a green stripe.',
+    'bronze-runner':
+      'A blue metal figure of a running man on a column under a copper-toned tiled canopy, next to a hand-written sale sign.',
+    'climbers-groceries':
+      'High on a white atrium wall: two cut-out figures climbing a pole to a clock, and a giant bag of groceries with bread and bananas.',
+    'skylight-ladder':
+      'A blue metal figure on a ladder under a curved, translucent skylight, with a round window in the peeling white wall.',
   },
 
   /** Source labels, keyed by id in src/data/sources.ts. */

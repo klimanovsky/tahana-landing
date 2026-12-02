@@ -48,8 +48,9 @@
   per-language translation files, and both languages have the same keys.
 - The petition URL and all dates (deadlines, meetings) live only in
   `src/config.ts`. Import them; never repeat them elsewhere.
-- Every fact in the copy has a source. Every image has a credit, a licence
-  and alt text in both languages.
+- Every fact in the copy has a source. Every image has alt text in both
+  languages; third-party images also need a credit and a licence. The user's
+  own photos carry no caption or credit.
 
 ## Project commands
 - `pnpm install` — install dependencies (Node ≥ 22.12, pnpm 10).

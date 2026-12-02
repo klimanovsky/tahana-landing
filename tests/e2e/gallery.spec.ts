@@ -1,10 +1,9 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { photos, type PhotoId } from '../../src/data/images';
+import { stripIds as ids } from '../../src/data/images';
 import { languages } from '../../src/i18n';
 import { expectNoHorizontalOverflow, pages } from './helpers';
 
-const ids = Object.keys(photos) as PhotoId[];
 const TILES = '#photos [data-photo-link]';
 const DIALOG = '#photos dialog';
 const order = (page: Page) => page.locator(TILES).evaluateAll((els) => els.map((e) => e.getAttribute('data-photo-link')));
@@ -14,15 +13,22 @@ for (const { path, lang } of pages) {
   const t = languages[lang].dict;
 
   test.describe(`photos block /${path === './' ? '' : path} (${lang})`, () => {
-    test('FR-17: every registry photo is a tile with a monospaced caption, in one snap track', async ({ page }) => {
+    test('FR-17: every strip photo is an uncaptioned tile of one height in its own proportions, in one snap track', async ({ page }) => {
       await page.goto(path);
       await expect(page.locator(TILES)).toHaveCount(ids.length);
+      const heights = new Set<number>();
       for (const id of ids) {
         const tile = page.locator(`#photos li:has([data-photo-link="${id}"])`);
-        await expect(tile.locator('img')).toHaveAttribute('alt', t.photos[id]);
-        await expect(tile).toContainText(t.captions[id]);
-        await expect(tile).toContainText(photos[id].author);
+        const img = tile.locator('img');
+        await expect(img).toHaveAttribute('alt', t.photos[id]);
+        await expect(tile).toHaveText('');
+        // Uncropped: the tile has the photo's own aspect ratio (4:3 or 3:4).
+        const box = (await tile.locator('[data-photo-link]').boundingBox())!;
+        const ratio = Number(await img.getAttribute('width')) / Number(await img.getAttribute('height'));
+        expect(Math.abs(box.width / box.height - ratio), id).toBeLessThan(0.02);
+        heights.add(Math.round(box.height));
       }
+      expect(heights.size, 'one height band').toBe(1);
       const track = page.locator('#photos ul');
       expect(await track.evaluate((e) => getComputedStyle(e).scrollSnapType)).toBe('x mandatory');
       await expect(track).toHaveAttribute('tabindex', '0');
@@ -56,7 +62,7 @@ for (const { path, lang } of pages) {
       expect(res.headers()['content-type']).toMatch(/^image\/(webp|avif)/);
     });
 
-    test('FR-18: a tile opens the lightbox with counter, caption, credit and paging', async ({ page }, info) => {
+    test('FR-18: a tile opens the lightbox with a counter and paging, no caption or credit', async ({ page }, info) => {
       test.skip(info.project.name === 'no-js', 'needs JS');
       await page.addInitScript(() => (Math.random = () => 0.999)); // registry order
       await page.goto(path);
@@ -68,11 +74,8 @@ for (const { path, lang } of pages) {
       await expect(dialog).toBeVisible();
       await expect(dialog.locator('[data-counter]')).toHaveText(`[ ${pad(1)} / ${pad(ids.length)} ]`);
       await expect(dialog.locator('[data-counter]')).toHaveAttribute('dir', 'ltr'); // reads 01 / 02 in RTL too
-      await expect(dialog.locator('bdi[data-author]')).toHaveText(photos[ids[0]].author);
       await expect(dialog.locator('img')).toHaveAttribute('alt', t.photos[ids[0]]);
-      await expect(dialog).toContainText(t.captions[ids[0]]);
-      await expect(dialog).toContainText(photos[ids[0]].author);
-      await expect(dialog).toContainText(photos[ids[0]].licence);
+      await expect(dialog.locator('[data-caption], [data-year], [data-author], [data-licence]')).toHaveCount(0);
       expect(page.url()).not.toMatch(/\.(webp|avif)$/);
       // Uncropped and inside the stage, between the header and the footer, at most 85vh.
       await expect(dialog.locator('img')).toHaveJSProperty('complete', true);

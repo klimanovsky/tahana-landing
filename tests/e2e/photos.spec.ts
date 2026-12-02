@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { photos, type PhotoId } from '../../src/data/images';
+import { HERO, photos, type PhotoId } from '../../src/data/images';
 import { pages } from './helpers';
 
 for (const { path, lang } of pages) {
@@ -8,22 +8,22 @@ for (const { path, lang } of pages) {
       await page.goto(path);
     });
 
-    test('every image has alt text, fixed dimensions and a footer credit', async ({ page }) => {
+    test('every image has alt text and fixed dimensions; own photos carry no footer credit', async ({ page }) => {
       const imgs = page.locator('main img');
-      // Every registry photo is on the page (the photo strip shows them all).
+      // Every registry photo is on the page: the hero plus the photo strip.
       for (const id of Object.keys(photos)) await expect(page.locator(`main img[data-photo="${id}"]`).first()).toBeAttached();
       for (const img of await imgs.all()) {
         expect((await img.getAttribute('alt'))?.trim()).toBeTruthy();
         await expect(img).toHaveAttribute('width', /^\d+$/);
         await expect(img).toHaveAttribute('height', /^\d+$/);
         const id = (await img.getAttribute('data-photo')) as PhotoId;
-        const p = photos[id];
-        expect(p, `registry entry for ${id}`).toBeTruthy();
-        const credit = page.locator(`body > footer [data-credit="${id}"]`);
-        await expect(credit).toContainText(p.author);
-        await expect(credit.locator(`a[href="${p.sourceUrl}"]`)).toHaveCount(1);
-        await expect(credit.locator(`a[href="${p.licenceUrl}"]`)).toHaveText(p.licence);
+        expect(photos[id], `registry entry for ${id}`).toBeTruthy();
       }
+      await expect(page.locator('body > footer [data-credit]')).toHaveCount(0);
+    });
+
+    test('the hero shows the hero photo', async ({ page }) => {
+      await expect(page.locator('#hero img')).toHaveAttribute('data-photo', HERO);
     });
 
     test('the hero image loads eagerly with high priority; the others lazily', async ({ page }) => {

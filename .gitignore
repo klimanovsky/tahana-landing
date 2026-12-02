@@ -9,3 +9,6 @@ test-results/
 
 # Editor swap files
 *.swp
+
+# Source photos (originals, not committed)
+docs/photos-all/

@@ -1,10 +1,11 @@
 # Tahana Merkazit petition landing: specification
 
-Status: draft v2.5, 2026-12-02. Launch target: **6 December 2026**.
+Status: draft v2.6, 2026-12-02. Launch target: **6 December 2026**.
 
 v2.5 merges the "Architectural Archive" design revision (Lovable draft v2.4,
 kept in `docs/lovable/` as a reference) with the decisions already made in v1.
-Where the two differ, this file wins.
+Where the two differ, this file wins. v2.6 replaces the CC photos with the
+user's own photos (hero and block 5), shown without captions or credits.
 
 ## 1. Goal
 - **Primary goal:** the visitor reaches a "Sign" button and goes to the
@@ -56,7 +57,7 @@ Direction: **Architectural Archive** (confirmed 2026-12-01, revised in
 | 5 | Photos | Horizontal filmstrip of archival and current photos in random order, with a fullscreen lightbox | MVP (with the photos we have); more photos and margin fragments after launch |
 | 6 | Videos | Horizontal carousel of curated documentaries and news reports | After launch |
 | 7 | Final call | Closing slogan, **Sign**, a link to the full petition text on atzuma | MVP |
-| 8 | Footer | Sources, photo credits (CC attribution), language switch | MVP |
+| 8 | Footer | Sources, photo credits when a third-party photo is used, language switch | MVP |
 
 ## 5. Content rules
 - **Autonomous site:** no countdowns, status badges or widgets that need
@@ -74,7 +75,10 @@ Direction: **Architectural Archive** (confirmed 2026-12-01, revised in
   CMS.
 - **Photos:** CC photos from the petition's credit list, the user's own current
   photos, archival photos (which must be found and licence-checked), and video.
-  Each image needs a credit, a licence and alt text in both languages.
+  Each image needs alt text in both languages. Third-party images also need a
+  credit and a licence; the user's own photos carry neither (decided
+  2026-12-02). Murals by other artists appear only as part of a wider view of
+  the building, never as close-ups.
 
 ## 6. Functional requirements
 ### 6.1 Sign buttons
@@ -141,9 +145,10 @@ every effect is off and the content is shown in its final state.
 - FR-12b. The hero's photos chip jumps to block 5 (`#photos`).
 
 ### 6.4 Photos (block 5)
-- FR-17. **Filmstrip:** a horizontal scroll-snap track with mixed aspect
-  ratios (3:4, 16:9, 1:1) in one height band and monospaced captions (year,
-  caption, author).
+- FR-17. **Filmstrip:** a horizontal scroll-snap track of 20–30 photos in one
+  height band; each tile keeps its photo's own proportions (4:3 or 3:4,
+  uncropped). The user's own photos have no captions; the hero photo is not
+  repeated in the strip.
   - The order is shuffled (Fisher–Yates) on every visit before the strip is
     shown, with no layout shift (CLS ≤ 0.05).
   - Without JS the strip is visible in registry order, and each photo links to
@@ -151,7 +156,7 @@ every effect is off and the content is shown in its final state.
 - FR-18. **Lightbox:** tapping a photo opens it fullscreen in a modal dialog
   without leaving the page.
   - It shows a counter (`[ 05 / 12 ]`), a close button, the uncropped image
-    (≤ 85vh), the caption, year, credit and licence, and previous/next.
+    (≤ 85vh) and previous/next; no caption or credit for the user's own photos.
   - It closes with the button, a backdrop click, a swipe down or `Esc`.
     Focus returns to the photo and the page keeps its scroll position.
 
@@ -237,7 +242,8 @@ every effect is off and the content is shown in its final state.
     360 px.
 12. The CI pipeline runs Vitest, Playwright and Lighthouse, and deploys only when
     they are green.
-13. Photo credits and licences are listed for every image used.
+13. Every third-party image has a credit and a licence; the user's own photos
+    have alt text in both languages and no credit.
 
 **After launch:** blocks 3 and 6 (FR-19, FR-20), more photos in block 5 and
 the margin photo fragments (FR-11).
@@ -266,8 +272,9 @@ the margin photo fragments (FR-11).
 4. ~~The accent colour and the font pair.~~ Decided 2026-11-30 (Noto Sans
    Hebrew, ExtraCondensed Black + regular); the accent was revised on
    2026-12-02 to brick red `#C83226` (see §3).
-5. Archival photos: sources and licences. Whether the user's own photos and
-   video are ready, and when. The list of YouTube videos for block 6.
+5. Archival photos: sources and licences. ~~Whether the user's own photos are
+   ready.~~ Decided 2026-12-02: 27 own photos (taken 2026-11-29) replace the CC
+   photos. Still open: the video and the list of YouTube videos for block 6.
 6. Accessibility: Israeli regulations (IS 5568 / WCAG AA) may apply to public
    websites. Axe checks are in (2026-11-29); confirm whether an accessibility
    statement is needed.
