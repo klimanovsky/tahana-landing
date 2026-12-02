@@ -16,7 +16,7 @@ CI in stage 9.
 
 ### Inputs needed from you
 - [x] Before stage 1: OK to enable GitHub Pages (source: GitHub Actions).
-- [ ] After stage 2: review the facts, sources and Hebrew copy.
+- [x] After stage 2: review the facts, sources and Hebrew copy (2026-12-03).
 - [ ] During stage 3: pick the font pair and accent from 2–3 options.
 - [ ] Before stage 4: create a GoatCounter site and send its code.
       Deferred (2026-12-01): the site launches without analytics; setting
@@ -123,10 +123,10 @@ CI in stage 9.
       Playwright FR-3, FR-7, landmarks and focus ring (see stage 3).
 
 **Done when**
-- [ ] Both pages show the full MVP copy in the right order; CI is green.
+- [x] Both pages show the full MVP copy in the right order; CI is green.
 
 **You check by eye**
-- [ ] Read both pages: facts, numbers, dates, sources, Hebrew wording.
+- [x] Read both pages: facts, numbers, dates, sources, Hebrew wording.
       Corrections go into a follow-up commit within this stage.
 
 ## Stage 3. MVP layout
@@ -348,7 +348,7 @@ fonts and accent:
       on both pages).
 
 **You check by eye**
-- [ ] Paste both URLs into WhatsApp, the Facebook Sharing Debugger, X and
+- [x] Paste both URLs into WhatsApp, the Facebook Sharing Debugger, X and
       Telegram: right image, title and description per language.
 
 ## Stage 9. Polish and launch
@@ -357,10 +357,26 @@ fonts and accent:
 - [x] Replace every `TODO` with your answers; add `test:launch` to CI.
       The group name and contact email are removed from the footer; analytics
       is off while `GOATCOUNTER_CODE` is `null` (no script is rendered).
-- [ ] Walk through SPEC §8 acceptance criteria 1–10, one by one.
-- [ ] Real devices: Safari iOS and Chrome Android; desktop Chrome, Firefox,
-      Safari and Edge. Keyboard-only pass. `<bdi>` audit of mixed fragments.
-- [ ] Final Lighthouse numbers and JS size recorded in this file.
+- [x] Walk through SPEC §8 acceptance criteria 1–13, one by one (2026-12-03,
+      on the live site): the whole Playwright suite (all four projects) and
+      Lighthouse CI against the live URLs, plus manual checks. All hold except
+      10 (analytics, deferred until the GoatCounter code exists); 2 and 8 were
+      confirmed by eye (facts reviewed; previews in WhatsApp and Facebook).
+      Note: a full-speed Playwright run against GitHub Pages trips its rate
+      limit (HTTP 429, empty pages); rerun the failed tests with one worker.
+- [x] Real devices: Safari iOS and Chrome Android; desktop Chrome, Firefox,
+      Safari and Edge (2026-12-03).
+- [ ] Keyboard-only pass. `<bdi>` audit of mixed fragments.
+- [x] Final Lighthouse numbers and JS size recorded in this file.
+
+  Live site, 2026-12-03, Lighthouse mobile (median of 3 runs):
+
+  | Page | Perf | SEO | A11y | BP | LCP | CLS | TBT | Weight |
+  |---|---|---|---|---|---|---|---|---|
+  | `/` | 0.95 | 1.00 | 1.00 | 1.00 | 1216 ms | 0 | 273 ms | 297 KB |
+  | `/en/` | 1.00 | 1.00 | 1.00 | 1.00 | 1261 ms | 0 | 59 ms | 398 KB |
+
+  Shipped JS: 3.8 KB gzip of the 30 KB budget.
 - [x] Update SPEC open questions with the decisions made.
 
 **Tests first**
@@ -368,11 +384,12 @@ fonts and accent:
 - [x] Playwright FR-15: without a site code the page loads no analytics script
       and makes no analytics request; the FR-15/16 event tests are skipped
       until the code is set.
-- [ ] Any bug found in the device pass gets a regression test before its fix.
+- [x] Any bug found in the device pass gets a regression test before its fix
+      (none reported).
 
 **Done when**
-- [ ] All acceptance criteria hold on the live site; CI is green including
-      `test:launch`.
+- [x] All acceptance criteria hold on the live site; CI is green including
+      `test:launch`. Criterion 10 (analytics) is deferred.
 
 **You check by eye**
 - [ ] The full page on your phone in both languages, from the first screen to
