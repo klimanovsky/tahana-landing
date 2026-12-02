@@ -25,6 +25,7 @@ export const he = {
   // Sign buttons (blocks 1, 7 and sticky); the note and the full-text link sit in block 7
   sign: {
     label: 'חתמו על העצומה',
+    bar: 'חתימה מהירה',
     note: 'זה לוקח דקה: שם מלא וכתובת אימייל.',
     fullText: 'לנוסח המלא של העצומה',
     // FR-5 shows the hint on /en/ only; kept here for key parity.

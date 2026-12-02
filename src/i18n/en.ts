@@ -24,6 +24,7 @@ export const en = {
   // Sign buttons (blocks 1, 7 and sticky); the note and the full-text link sit in block 7
   sign: {
     label: 'Sign the petition',
+    bar: 'Quick sign',
     note: 'It takes a minute: your full name and email address.',
     fullText: 'Read the full petition text',
     hint: 'The form is in Hebrew: enter your full name (שם מלא), then your email (כתובת אימייל), then press «חתימה על העצומה».',

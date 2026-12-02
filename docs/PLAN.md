@@ -403,7 +403,7 @@ Branch `design-revision`. SPEC v2.5 (2026-12-02), based on the Lovable draft in
 - [x] Step 5. Photo strip and lightbox (block 5, FR-17/18) with the photos we
       have, and the hero chip to it (FR-12b). Photo dates from the source
       pages (2026-12-02): 2023 and circa 2015.
-- [ ] Step 6. Smart sticky bar (FR-2): on desktop only on scrolling up.
+- [x] Step 6. Smart sticky bar (FR-2): on desktop only on scrolling up.
 - [ ] Step 7. Final call on ink and the footer as a colophon (blocks 7, 8).
 
 **Tests first (per step):** see the plan of each step; old tests for the
