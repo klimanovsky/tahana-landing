@@ -240,6 +240,37 @@ for (const { path, lang } of pages) {
       expect(sign.y + sign.height).toBeLessThanOrEqual(vh);
     });
 
+    test('block 7 is set on ink, with a stone focus ring so it stays visible', async ({ page }) => {
+      const final = page.locator('#final');
+      const colours = await final.evaluate((e) => ({ bg: getComputedStyle(e).backgroundColor, fg: getComputedStyle(e.querySelector('h2')!).color }));
+      expect(colours).toEqual({ bg: 'rgb(16, 16, 16)', fg: 'rgb(250, 248, 243)' });
+      const link = final.locator('a:not([data-sign])');
+      await link.focus();
+      await page.keyboard.press('Shift+Tab');
+      await page.keyboard.press('Tab');
+      await expect(link).toBeFocused();
+      expect(await link.evaluate((e) => getComputedStyle(e).outlineColor)).toBe('rgb(250, 248, 243)');
+    });
+
+    test('the footer is a colophon: monospaced section labels', async ({ page }) => {
+      for (const h of await page.locator('body > footer h2').all()) {
+        expect(await h.evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/mono/i);
+      }
+    });
+
+    test('on desktop blocks are 120–160 px apart (SPEC §3)', async ({ page }, { project }) => {
+      test.skip(project.name !== 'desktop', 'desktop only');
+      // Between the plain stone blocks; the hero sheet and the ink band set their own edges.
+      const gaps = await page.locator('#petition, #timeline, #photos').evaluateAll((els) =>
+        els.slice(1).map((e, i) => parseFloat(getComputedStyle(els[i]).paddingBottom) + parseFloat(getComputedStyle(e).paddingTop)),
+      );
+      expect(gaps).toHaveLength(2);
+      for (const g of gaps) {
+        expect(g).toBeGreaterThanOrEqual(120);
+        expect(g).toBeLessThanOrEqual(160);
+      }
+    });
+
     test('every link shows a visible focus ring when tabbed to', async ({ page }) => {
       // Counted at the top of the page, so the hidden sticky bar is left out.
       const count = await page.locator('a[href]:visible, button:visible').count();

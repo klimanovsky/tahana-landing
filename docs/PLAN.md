@@ -404,7 +404,8 @@ Branch `design-revision`. SPEC v2.5 (2026-12-02), based on the Lovable draft in
       have, and the hero chip to it (FR-12b). Photo dates from the source
       pages (2026-12-02): 2023 and circa 2015.
 - [x] Step 6. Smart sticky bar (FR-2): on desktop only on scrolling up.
-- [ ] Step 7. Final call on ink and the footer as a colophon (blocks 7, 8).
+- [x] Step 7. Final call on ink and the footer as a colophon (blocks 7, 8);
+      one section rhythm: 160 px apart on desktop, 96 px on phones.
 
 **Tests first (per step):** see the plan of each step; old tests for the
 vertical timeline and the hand-drawn marks are replaced, not kept.
