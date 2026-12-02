@@ -8,6 +8,7 @@
   --color-ink: #101010;
   --color-muted: #66645e;
   --color-accent: #c83226;
+  --color-accent-strong: #a82a20; /* hover */
   --color-on-accent: #ffffff;
 }
 

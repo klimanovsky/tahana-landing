@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { PETITION_URL, SOURCES_ACCESSED } from '../../src/config';
+import { PETITION_URL, SOURCES_ACCESSED, milestones } from '../../src/config';
+import { location } from '../../src/data/content';
 import { sources } from '../../src/data/sources';
 import { languages } from '../../src/i18n';
 import { formatEventDate } from '../../src/lib/dates';
@@ -89,7 +90,7 @@ for (const { path, lang } of pages) {
       ]);
       for (const a of await signs.all()) {
         await expect(a).toHaveAttribute('href', PETITION_URL);
-        await expect(a).toHaveText(t.sign.label);
+        await expect(a).toHaveAccessibleName(t.sign.label);
       }
       const atzuma = page.locator(`a[href^="${new URL(PETITION_URL).origin}"]`);
       for (const a of await atzuma.all()) await expect(a).not.toHaveAttribute('target', /.*/);
@@ -177,6 +178,54 @@ for (const { path, lang } of pages) {
         await expect(a).toHaveAttribute('href', otherHref);
         await expect(a).toHaveAttribute('lang', other);
       }
+    });
+
+    test('FR-7: the switch floats over the top inline-end corner of the hero photo, with no navbar', async ({ page }) => {
+      const header = page.locator('body > header');
+      expect(await header.evaluate((e) => getComputedStyle(e).position)).toBe('absolute');
+      const sw = (await header.locator(`a[hreflang="${other}"]`).boundingBox())!;
+      const photo = (await page.locator('#hero [data-hero-media]').boundingBox())!;
+      expect(sw.y).toBeGreaterThanOrEqual(photo.y);
+      expect(sw.y + sw.height).toBeLessThanOrEqual(photo.y + 80);
+      const mid = photo.x + photo.width / 2;
+      if (lang === 'he') expect(sw.x + sw.width).toBeLessThan(mid);
+      else expect(sw.x).toBeGreaterThan(mid);
+      expect(Math.min(sw.width, sw.height)).toBeGreaterThanOrEqual(44);
+    });
+
+    test('the hero sheet opens with a monospaced line: coordinates and the architect', async ({ page }) => {
+      const meta = page.locator('#hero [data-hero-meta]');
+      await expect(meta).toContainText(location.coordinates);
+      await expect(meta).toContainText(t.hero.architect);
+      // The year range reads left to right in both languages.
+      await expect(meta.locator('bdi[dir="ltr"]', { hasText: location.years })).toHaveCount(1);
+      expect(await meta.evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/mono/i);
+    });
+
+    test('the hero states no upcoming date (SPEC §5, autonomous site)', async ({ page }) => {
+      const text = await page.locator('#hero').innerText();
+      for (const m of Object.values(milestones)) {
+        for (const style of ['when', 'label'] as const) expect(text).not.toContain(formatEventDate(m, lang, style));
+      }
+    });
+
+    test('Sign buttons carry an arrow that follows the reading direction', async ({ page }) => {
+      const arrow = page.locator('a[data-sign="hero"] [data-arrow]');
+      await expect(arrow).toHaveAttribute('aria-hidden', 'true');
+      // Tailwind v4 mirrors with the `scale` property, not `transform`.
+      const scale = await arrow.evaluate((e) => getComputedStyle(e).scale);
+      expect(scale).toBe(lang === 'he' ? '-1 1' : 'none');
+    });
+
+    test('on desktop the hero photo fills 70–75% of the viewport height', async ({ page }, { project }) => {
+      test.skip(project.name !== 'desktop', 'desktop only');
+      const h = (await page.locator('#hero [data-hero-media]').boundingBox())!.height;
+      const vh = page.viewportSize()!.height;
+      expect(h / vh).toBeGreaterThanOrEqual(0.7);
+      expect(h / vh).toBeLessThanOrEqual(0.75);
+      // The sheet overlaps the photo far enough that the Sign button is in the first screen too.
+      const sign = (await page.locator('a[data-sign="hero"]').boundingBox())!;
+      expect(sign.y + sign.height).toBeLessThanOrEqual(vh);
     });
 
     test('every link shows a visible focus ring when tabbed to', async ({ page }) => {

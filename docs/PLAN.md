@@ -390,9 +390,10 @@ Branch `design-revision`. SPEC v2.5 (2026-12-02), based on the Lovable draft in
       this stage.
 - [x] Step 1. Design tokens: stone, brick, muted, rules, the system monospace
       stack; the hand-drawn marks are removed; favicon and OG cards recoloured.
-- [ ] Step 2. Hero (block 1): the floating language switch, the sticky photo
-      flush to the top, the stone sheet with the monospaced line and the photos
-      chip; the deadline line is removed; the Sign button in brick with an arrow.
+- [x] Step 2. Hero (block 1): the floating language switch, the sticky photo
+      flush to the top, the stone sheet with the monospaced line; the deadline
+      line is removed; the Sign button in brick with an arrow. The photos chip
+      comes with block 5 (step 5), so it never points at a missing anchor.
 - [ ] Step 3. The petition in brief (block 2): numbered facts and demand cards;
       block 3 (the second Sign) is removed.
 - [ ] Step 4. Horizontal timeline (block 4, FR-12): opens on the nearest

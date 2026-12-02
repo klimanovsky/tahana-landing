@@ -17,8 +17,8 @@ export const en = {
     title: 'The New Central Bus Station',
     slogan: 'Buses out. Building stays.',
     ask: 'Ask Tel Aviv-Yafo not to demolish the New Central Bus Station, but to turn it into a cultural hub.',
-    deadline:
-      'The city holds an online public briefing {meeting}, and the policy document goes to the local planning committee {committee}.',
+    // On the hero sheet, next to the years in src/data/content.ts.
+    architect: 'Ram Karmi',
   },
 
   // Sign buttons (blocks 1, 3, 7 and sticky)

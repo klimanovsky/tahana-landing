@@ -1,6 +1,6 @@
 /**
  * Hebrew copy. `{name}` placeholders are filled from config at render time:
- * {meeting} and {committee} with formatEventDate(…, 'when'), {date} with 'label'.
+ * {meeting} with formatEventDate(…, 'when'), {date} with 'label'.
  */
 export const he = {
   meta: {
@@ -18,8 +18,8 @@ export const he = {
     title: 'התחנה המרכזית החדשה',
     slogan: 'האוטובוסים יוצאים. הבניין נשאר.',
     ask: 'דרשו מעיריית תל אביב-יפו לא להרוס את התחנה המרכזית החדשה, אלא להפוך אותה למרכז תרבות.',
-    deadline:
-      'העירייה תקיים מפגש מקוון לציבור {meeting}, ו{committee} יובא מסמך המדיניות לאישור הוועדה המקומית.',
+    // On the hero sheet, next to the years in src/data/content.ts.
+    architect: 'רם כרמי',
   },
 
   // Sign buttons (blocks 1, 3, 7 and sticky)

@@ -20,9 +20,11 @@ const hintId = lang === 'en' ? `sign-hint-${position}` : undefined;
     href={PETITION_URL}
     data-sign={position}
     aria-describedby={hintId}
-    class="inline-flex min-h-12 w-full items-center justify-center bg-accent px-7 py-3 text-lg font-bold text-on-accent transition-opacity hover:opacity-85 motion-reduce:transition-none"
+    class="inline-flex min-h-12 w-full items-center justify-center gap-3 bg-accent px-7 py-3 text-lg font-bold tracking-wide text-on-accent transition-colors hover:bg-accent-strong motion-reduce:transition-none"
   >
     {t.sign.label}
+    <!-- Drawn for LTR and mirrored in RTL, so it always points forward. -->
+    <span data-arrow aria-hidden="true" class="inline-block font-mono rtl:-scale-x-100">→</span>
   </a>
   {
     hintId && (
