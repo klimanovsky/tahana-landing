@@ -80,3 +80,14 @@ describe('monospaced labels (SPEC §3)', () => {
     expect(face).toMatch(/unicode-range:\s*U\+0590-05FF, U\+FB1D-FB4F;/);
   });
 });
+
+describe('favicon (the tav mark)', () => {
+  const css = readFileSync('src/styles/global.css', 'utf8');
+  const token = (name: string) => css.match(new RegExp(`--color-${name}:\\s*(#[0-9a-fA-F]{6})`))![1].toLowerCase();
+  const svg = readFileSync('public/favicon.svg', 'utf8').toLowerCase();
+  const fills = [...svg.matchAll(/fill="(#[0-9a-f]{6})"/g)].map((m) => m[1]);
+
+  it('is an ink tile with a cream letter and a brick rule, all from the design tokens', () => {
+    expect(fills).toEqual([token('ink'), token('cream'), token('accent')]);
+  });
+});
