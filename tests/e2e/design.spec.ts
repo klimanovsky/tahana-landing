@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { pages } from './helpers';
 
 const FAMILY = 'Noto Sans Hebrew Variable';
-const ACCENT = 'rgb(255, 90, 31)'; // #FF5A1F
+const ACCENT = 'rgb(200, 50, 38)'; // #C83226, brick (SPEC §3)
 
 for (const { path, lang } of pages) {
   test.describe(`design /${path === './' ? '' : path} (${lang})`, () => {
@@ -46,18 +46,23 @@ for (const { path, lang } of pages) {
       for (const origin of fonts) expect(origin).toBe(new URL(page.url()).origin);
     });
 
-    test('Sign buttons use the accent with an ink label', async ({ page }) => {
+    test('Sign buttons use the brick accent with a white label', async ({ page }) => {
       for (const a of await page.locator('a[data-sign]').all()) {
         const c = await a.evaluate((el) => ({ bg: getComputedStyle(el).backgroundColor, fg: getComputedStyle(el).color }));
-        expect(c).toEqual({ bg: ACCENT, fg: 'rgb(16, 16, 16)' });
+        expect(c).toEqual({ bg: ACCENT, fg: 'rgb(255, 255, 255)' });
       }
     });
 
-    test('"16,000" is circled with the accent', async ({ page }) => {
-      const mark = page.locator('#petition mark');
-      await expect(mark).toHaveText('16,000');
-      const stroke = await mark.locator('[data-mark="circle"]').evaluate((el) => getComputedStyle(el).stroke);
-      expect(stroke).toBe(ACCENT);
+    test('the page background is light stone', async ({ page }) => {
+      const bg = await page.locator('html').evaluate((el) => getComputedStyle(el).backgroundColor);
+      expect(bg).toBe('rgb(250, 248, 243)'); // #FAF8F3
+    });
+
+    test('"16,000" is set in the accent colour, with no hand-drawn marks', async ({ page }) => {
+      const figure = page.locator('#petition [data-figure]');
+      await expect(figure).toHaveText('16,000');
+      expect(await figure.evaluate((el) => getComputedStyle(el).color)).toBe(ACCENT);
+      await expect(page.locator('[data-mark]')).toHaveCount(0);
     });
 
     test('upcoming timeline entries have accent markers, past ones ink', async ({ page }) => {

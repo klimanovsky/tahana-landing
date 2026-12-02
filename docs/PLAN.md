@@ -388,7 +388,7 @@ Branch `design-revision`. SPEC v2.5 (2026-12-02), based on the Lovable draft in
 
 - [x] Step 0. SPEC v2.5, the revision note in `docs/references/ANALYSIS.md`,
       this stage.
-- [ ] Step 1. Design tokens: stone, brick, muted, rules, the system monospace
+- [x] Step 1. Design tokens: stone, brick, muted, rules, the system monospace
       stack; the hand-drawn marks are removed; favicon and OG cards recoloured.
 - [ ] Step 2. Hero (block 1): the floating language switch, the sticky photo
       flush to the top, the stone sheet with the monospaced line and the photos
