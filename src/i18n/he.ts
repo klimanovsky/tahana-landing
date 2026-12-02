@@ -7,8 +7,8 @@ export const he = {
     title: 'התחנה התרבותית החדשה',
     description:
       'עצומה לשימור התחנה המרכזית החדשה בתל אביב, המגה־מבנה של רם כרמי, ולהפיכתה למרחב לתרבות ולקהילה. חתמו לפני המפגש הציבורי {meeting}.',
-    ogImageAlt: 'צילום אוויר של התחנה המרכזית החדשה והסיסמה: {slogan}',
-    // On the OG card itself (CC BY-SA attribution).
+    // {photo} is the hero photo's alt text (photos.<HERO>).
+    ogImageAlt: '{photo} לצדה הסיסמה: {slogan}',
   },
   lang: { name: 'עברית', short: 'עב' },
 

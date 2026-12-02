@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { milestones } from '../../src/config';
+import { HERO } from '../../src/data/images';
 import { dictFor } from '../../src/i18n';
 import { formatEventDate } from '../../src/lib/dates';
 import { metaDescription, ogImageAlt, pageUrls } from '../../src/lib/seo';
@@ -47,6 +48,10 @@ describe('ogImageAlt (FR-14)', () => {
       const alt = ogImageAlt(lang);
       expect(alt).toContain(dictFor(lang).hero.slogan);
       expect(alt).not.toMatch(/\{\w+\}/);
+    });
+
+    it(`${lang}: describes the photo the OG card actually shows (the hero)`, () => {
+      expect(ogImageAlt(lang)).toContain(dictFor(lang).photos[HERO]);
     });
   }
 });

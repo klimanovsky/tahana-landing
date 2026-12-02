@@ -6,8 +6,8 @@ export const en = {
     title: 'The New Cultural Station',
     description:
       'Keep Tel Aviv\'s New Central Bus Station, Ram Karmi\'s megastructure, and turn it into a place for culture. Sign before the public briefing {meeting}.',
-    ogImageAlt: 'An aerial photo of the New Central Bus Station with the slogan: {slogan}',
-    // On the OG card itself (CC BY-SA attribution).
+    // {photo} is the hero photo's alt text (photos.<HERO>).
+    ogImageAlt: '{photo} Beside it, the slogan: {slogan}',
   },
   lang: { name: 'English', short: 'EN' },
 
